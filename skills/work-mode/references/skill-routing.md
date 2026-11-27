@@ -31,5 +31,3 @@ Select technical knowledge by the actual question: ownership/contract decisions 
 ## Unavailable methodology
 
 If a selected external skill cannot be located or read, name the missing methodology and its effect. Do not fabricate its instructions, copy an entire workflow into this gateway, or silently claim equivalent review coverage. Use an explicitly available project equivalent when it meets the requested lens and report the substitution. Otherwise recover context and gather safe, relevant evidence that remains useful; report the dependent stage as blocked and identify the source/access needed. Ask the user only for a material choice that cannot be resolved from available context.
-
-Brainstorming and bounded prototyping are bundled here with adapted decision guidance from the existing standalone skills. Their source skills remain independent and unchanged. Review and retrospective intentionally reuse `continuous-improvement` rather than maintaining a second methodology. No external skill is declared as a metadata dependency or installed automatically.
