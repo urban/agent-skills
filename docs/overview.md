@@ -130,5 +130,3 @@ The brief includes the assignment and relevant context as well as these reading 
 - Do not assume folder placement propagates instructions to delegates; pass the relevant entrypoint and file paths.
 - Extract an independently useful job into its own skill; keep a workflow-specific branch as a playbook.
 - Validate frontmatter, local links, and executable helpers when they change. Behavioral checks should test useful outcomes, not prescribed wording.
-
-This convention draws on [pstack's routing](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md) and [principles](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md), with local examples in [work-mode](../skills/work-mode/SKILL.md), [interface-first](../skills/interface-first/SKILL.md) and [effect-best-practices](../skills/effect-best-practices/SKILL.md).

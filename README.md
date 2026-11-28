@@ -143,4 +143,4 @@ See the [overview](docs/overview.md) for the library's structure, design rationa
 
 ## License
 
-See [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).

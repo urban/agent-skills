@@ -21,6 +21,3 @@ Before final review, apply the revised vision to a fresh proposal.
 Explain the likely judgment using the document alone; ask the owner if the result remains uncertain.
 Stop adding hypotheticals when they no longer reveal consequential gaps.
 This is a review technique, not a permanent test suite or additional project artifact.
-
-Method adapted from [Kun Chen's vision skill](https://github.com/kunchenguid/vision) and its [demonstration](https://www.youtube.com/watch?v=X3bhjQbxnMg).
-This version uses a concise entrypoint, bundled review guidance, and the owner's available review surface rather than requiring a particular board tool.
