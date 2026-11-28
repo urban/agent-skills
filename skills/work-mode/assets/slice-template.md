@@ -12,4 +12,4 @@ Real now, becoming real, remaining simulated and existing seams. Ownership and a
 
 ## Delivery and evidence
 
-Integration owner, focused checks and their claims, mandatory project gates, demonstration and any required human feedback. Name necessary owning-record updates. For UI changes, link Interface First's reviewed states, target/source revisions and module/review implications. Link tracker handoffs only when task creation is authorized; create no competing task list.
+Integration owner, focused checks and their claims, applicable existing project gates (if any), and demonstration. Include human feedback or checkpoints only when explicitly required by the user or project. Name necessary owning-record updates. For UI changes, link Interface First's reviewed states, target/source revisions and module/review implications. Link tracker handoffs only when task creation is authorized; create no competing task list.

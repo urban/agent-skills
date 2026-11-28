@@ -19,7 +19,7 @@ For each shortlisted change:
 - **Simpler target:** proposed change and a small before/after sketch when useful.
 - **Delete / migrate / retain:** obsolete implementations, abstractions, examples, exports, instructions, or process steps to remove; consumers to migrate; useful boundaries or compatibility to preserve. Explain retention when deletion would not help.
 - **Expected benefit and tradeoffs:** work made easier, recurring impact, effort, dependencies, migration/ownership cost, risk, and confidence.
-- **Validation:** evidence already obtained versus the focused check or bounded experiment still needed; relevant behavior/mandatory gates to preserve; recurrence prevention where practical.
+- **Validation:** evidence already obtained versus the focused check or bounded experiment still needed; relevant behavior and existing mandatory gates to preserve; recurrence prevention where practical.
 
 ## Preserve and do next
 
