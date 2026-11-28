@@ -1,7 +1,7 @@
 # Refactoring Signals
 
 Refactor only after tests are green, and keep behavior stable.
-These signals assume an Effect codebase that uses public Effect APIs, `Layer` wiring, and tagged errors.
+These signals assume an Effect v4 codebase that uses public APIs, `Layer` wiring, and tagged errors. Follow the entrypoint's TypeScript and Effect guidance for the current installed version.
 
 ## Common signals
 
@@ -21,7 +21,7 @@ These signals assume an Effect codebase that uses public Effect APIs, `Layer` wi
 ## Typical refactor moves
 
 - Extract repeated effectful logic into a named `Effect.fn("...")`.
-- Move boundary wiring into `ServiceMap.Service` + static `Layer`.
+- Keep boundary implementations in the owning `Layer`; use `Context.Service` when the dependency needs contextual identity.
 - Replace untyped schema-backed failures with self-typed `Schema.TaggedError` classes.
 - Collapse branching into focused domain operations with `Effect.catchTag`.
 - Use `Effect.acquireRelease` for resource lifecycles instead of manual cleanup.

@@ -1,39 +1,18 @@
 # Test Quality
 
-Use these checks to keep Effect tests behavior-first and resilient to refactors.
+Use these checks to keep Effect v4 tests behavior-first and resilient to refactors. Apply the entrypoint's TypeScript and Effect guidance when writing code.
 
 ## Strong behavior tests
 
 A strong behavior test:
 
 - Verifies user- or caller-visible outcomes from a public Effect API.
-- Uses `it.effect` + `Effect.gen` (no `Effect.runSync` test wrappers).
+- Runs the Effect to completion through the project's compatible test integration; asynchronous tests await completion so failures reach the runner.
 - Mocks only external boundaries via `Layer`, not internal modules.
 - Uses typed errors and `catchTag` assertions for failure paths.
 - Survives internal refactors that preserve behavior.
 
-Example:
-
-```ts
-import { assert, it } from "@effect/vitest";
-import { Effect, Layer } from "effect";
-
-it.effect("checkout confirms a valid cart", () =>
-  Effect.gen(function* () {
-    const cart = createCart([product("sku-1", 2000)]);
-
-    const result = yield* checkout(cart).pipe(
-      Effect.provide(
-        Layer.succeed(Payments, {
-          charge: () => Effect.succeed({ id: "ch_123" }),
-        }),
-      ),
-    );
-
-    assert.strictEqual(result.status, "confirmed");
-  }),
-);
-```
+For a complete success-path example, read [Mocking boundaries](mocking-boundaries.md). For typed failure translation through a production layer, read [Effect testing](../../effect-best-practices/topics/testing.md) and follow its applicable guidance. Both retain the production capability and replace only its external edge.
 
 ## Weak implementation-coupled tests
 
@@ -61,4 +40,4 @@ Ask: "If internals change but behavior stays the same, should this test still pa
 
 - If `yes`, test design is likely healthy.
 - If `no`, move assertions to behavior at the public interface.
-- If timing is involved, use `TestClock` to make the behavior deterministic.
+- If timing is involved, use `TestClock` from `effect/testing` and explicit coordination to make the behavior deterministic.

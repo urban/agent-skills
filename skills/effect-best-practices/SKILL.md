@@ -1,6 +1,6 @@
 ---
 name: effect-best-practices
-description: Apply Effect-specific design judgment for capability boundaries, runtime ownership, failure contracts, replay safety, and behavioral evidence. Use when writing, refactoring, or reviewing Effect code and the decision goes beyond API usage or TypeScript style.
+description: Apply Effect v4 design judgment for capability boundaries, runtime ownership, failure contracts, replay safety, and behavioral evidence. Use when writing, refactoring, or reviewing Effect code and the decision goes beyond API usage or TypeScript style.
 paths: ["**/*.ts", "**/*.tsx"]
 disable-model-invocation: true
 ---
@@ -17,12 +17,13 @@ disable-model-invocation: true
 - Do not infer product requirements from a library feature, example, or default. Preserve the project's accepted contracts and architecture.
 - Do not prescribe workflows, deliverables, new dependencies, or configuration changes merely to apply these standards.
 - Do not reproduce API manuals, constructor catalogs, framework setup, or behavior directly answerable from Effect's documentation, source, and tests. Keep this skill focused on choosing the intended application behavior among valid implementations.
+- Use supported public APIs from the installed Effect v4 packages. Do not introduce deprecated or removed APIs. If the project uses another major version, report the mismatch and keep migration outside the task unless already authorized.
 
 ## Knowledge Boundaries
 
 This skill owns Effect-specific architectural preferences and tradeoffs that can remain wrong after code compiles: capability cohesion, captured identity, resource ownership, public failure vocabulary, replay boundaries, and evidence for those contracts.
 
-Effect itself owns API facts. Start with the consuming project's `.dotai/repos/effect/LLMS.md` when available, then follow only the relevant documentation and source/test links. Resolve another checkout location from project guidance. Confirm that it matches the installed packages; installed definitions and implementation determine available behavior when versions differ. If no checkout is available, use the installed package's available documentation and source rather than inventing signatures or requiring a new clone.
+Effect itself owns API facts. Start with the consuming project's installed v4 package, including its bundled `AGENTS.md` and `ai-docs/` when available, then follow only the relevant documentation, declarations, and source/test links. Resolve a matching source checkout from project guidance when needed. Confirm the exact package version and public export before adopting an example; installed definitions and implementation determine available behavior when versions differ. Do not substitute older prerelease migration notes or v3 examples for current v4 source, invent signatures, or require a new clone.
 
 General TypeScript style belongs to `typescript-best-practices`; framework-neutral architecture and project execution policy belong to their existing owners. These standards apply inside implementation, review, and design tasks without introducing an ordered procedure.
 

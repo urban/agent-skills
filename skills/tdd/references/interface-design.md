@@ -1,11 +1,11 @@
 # Interface Design for Effect Testability
 
-Prefer interfaces that make behavior tests straightforward through public Effect APIs.
+Prefer interfaces that make behavior tests straightforward through public Effect v4 APIs. Apply the entrypoint's TypeScript and Effect guidance before adapting this example.
 
 ## Guidelines
 
 1. Define reusable effectful operations with `Effect.fn("name")`, not ad-hoc `Promise` helpers.
-2. Inject collaborators through `ServiceMap.Service` + `Layer`, never by constructing dependencies inside business logic.
+2. Supply genuine external collaborators through `Context.Service` and `Layer`; retain real internal composition and keep dependency construction at the owning composition boundary.
 3. Return domain values with `Effect.Effect<Success, Error, Requirements>` and typed errors.
 4. Keep service interfaces small and intention-revealing (few focused methods over one generic method).
 5. Use `return yield*` for terminal failures so control flow stays explicit in `Effect.gen`.
@@ -13,7 +13,7 @@ Prefer interfaces that make behavior tests straightforward through public Effect
 ## Example
 
 ```ts
-import { Effect, Layer, Schema, ServiceMap } from "effect";
+import { Context, Effect, Layer, Schema } from "effect";
 
 type Invoice = {
   readonly id: string;
@@ -25,7 +25,7 @@ export class InvalidInvoiceError extends Schema.TaggedError<InvalidInvoiceError>
   { message: Schema.String },
 ) {}
 
-export class TaxRules extends ServiceMap.Service<
+export class TaxRules extends Context.Service<
   TaxRules,
   {
     readonly forInvoice: (

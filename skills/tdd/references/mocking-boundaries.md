@@ -1,12 +1,12 @@
 # Mocking Boundaries in Effect
 
-Mock only true boundaries outside your control, and do it with `Layer`.
+Supply controlled implementations only at true external boundaries through Effect `Layer` composition. Apply the entrypoint's TypeScript and Effect guidance before adapting this example.
 
 ## Good places to mock
 
 - External APIs and third-party SaaS systems.
 - Database, network, and filesystem boundaries.
-- Time and randomness (use `TestClock`, deterministic services).
+- Time and randomness (use `TestClock` from `effect/testing` and deterministic services when those semantics matter).
 
 ## Avoid mocking
 
@@ -16,19 +16,19 @@ Mock only true boundaries outside your control, and do it with `Layer`.
 
 ## Design for easy boundary mocks
 
-1. Model boundaries as focused `ServiceMap.Service` contracts.
+1. Model boundaries as focused `Context.Service` contracts.
 2. Provide test implementations with `Layer.succeed` or `Layer.effect`.
 3. Assert on public outcomes (`Success` / tagged `Error`), not collaborator call counts.
 
-Example:
+This self-contained Effect 4 example uses `@effect/vitest` so the test runs inside the Effect runtime and uses its assertion helpers. Keep the consuming project's compatible test setup; the behavior and dependency boundary are the contract.
 
 ```ts
 import { assert, it } from "@effect/vitest";
-import { Effect, Layer, ServiceMap } from "effect";
+import { Context, Effect, Layer } from "effect";
 
 type Order = { readonly id: string; readonly totalCents: number };
 
-class Payments extends ServiceMap.Service<
+class Payments extends Context.Service<
   Payments,
   {
     readonly charge: (amountCents: number) => Effect.Effect<{ readonly id: string }>;

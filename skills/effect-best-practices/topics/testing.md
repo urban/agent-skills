@@ -17,8 +17,7 @@ Use properties for named domain laws, with an independent oracle and input space
 This example uses Effect 4.1.0. Check the consuming project's installed source before adapting APIs. The contract is that provider unavailability becomes a caller-actionable `SummaryUnavailable` identifying the document. `Summary.layer` is the production implementation; only `TextProvider` is replaced. In an application test, import the production contract and layer rather than copying them into the test.
 
 ```ts
-import assert from "node:assert/strict"
-import { test } from "node:test"
+import { assert, it } from "@effect/vitest"
 import { Context, Effect, Layer, Schema } from "effect"
 
 class ProviderUnavailable extends Schema.TaggedError<ProviderUnavailable>()("ProviderUnavailable", {}) {}
@@ -44,21 +43,21 @@ class Summary extends Context.Service<Summary, {
   }))
 }
 
-test("provider unavailability identifies the document in the public failure", async () => {
-  const provider = Layer.succeed(TextProvider, {
-    generate: () => Effect.fail(new ProviderUnavailable({}))
-  })
-  const application = Summary.layer.pipe(Layer.provide(provider))
+it.effect("provider unavailability identifies the document in the public failure", () =>
+  Effect.gen(function*() {
+    const provider = Layer.succeed(TextProvider, {
+      generate: () => Effect.fail(new ProviderUnavailable({}))
+    })
+    const application = Summary.layer.pipe(Layer.provide(provider))
 
-  await Effect.runPromise(Effect.gen(function*() {
     const summary = yield* Summary
     const error = yield* Effect.flip(summary.create("doc-7", "Meeting transcript"))
     assert.ok(error instanceof SummaryUnavailable)
     assert.equal(error.documentId, "doc-7")
-  }).pipe(Effect.provide(application)))
-})
+  }).pipe(Effect.provide(application))
+)
 ```
 
 `Effect.flip` exchanges success and typed failure channels: an expected failure becomes a value to inspect, while unexpected success fails the test. Defects and interruption require their own cause/exit observations. The fixture supplies a provider failure, but the production capability must perform the translation; passing the provider error through would fail this test. This does not prove provider protocol compatibility, model quality, or resource cleanup.
 
-Source basis: the consuming project's installed `effect/AGENTS.md`, `ai-docs/src/09_testing/20_layer-tests.ts`, and `src/Effect.ts` (`flip`); these are library-relative paths. API facts remain with that source, not this example.
+Check the consuming project's installed `@effect/vitest` documentation for harness setup. The Effect API source basis is the installed `effect/AGENTS.md`, `ai-docs/src/09_testing/20_layer-tests.ts`, and `src/Effect.ts` (`flip`); these are library-relative paths. API facts remain with those sources, not this example.

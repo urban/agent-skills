@@ -19,7 +19,7 @@ disable-model-invocation: true
 - Do not batch all tests first and implementation later within a selected cycle, or mix refactoring into the red step.
 - Do not assert private methods, incidental call order, or interaction counts unless they are the observable contract.
 - Do not claim a failing-then-passing cycle without demonstrating it. When a practical failing-first path is unavailable, report that limit and the closest useful verification instead.
-- Use this skill for Effect-oriented codebases that expose services, Layers, or public Effect APIs.
+- Use this skill for Effect codebases that expose services, Layers, or public Effect APIs.
 
 ## Requirements
 
@@ -32,6 +32,8 @@ Inputs:
 In scope: deliberate red-green-refactor work, cheap behavior-first regression tests, and post-green refactoring.
 
 Out of scope: universal test-first mandates, implementation-detail tests, coverage targets, broad benchmarking, and creating an expensive test environment for a small fix.
+
+Before writing or refactoring TypeScript, read [TypeScript Best Practices](../typescript-best-practices/SKILL.md) in full and follow its applicable guidance. For Effect code, read [Effect Best Practices](../effect-best-practices/SKILL.md) in full, follow its API and design guidance, and read only the principles/topics required by the current decision. That skill owns API-source and version checks; use the consuming project's compatible test runner without adding a runner merely for these examples.
 
 For test boundaries, production composition, substitute fidelity, or evidence selection, read [Test Capabilities](../principle-test-capabilities/SKILL.md) in full and follow its applicable guidance. This skill owns the selected red-green-refactor cycle.
 
