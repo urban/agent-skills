@@ -4,21 +4,60 @@
 
 Use for source/contracts/tests/configuration quality, maintainability, simplification, or ease of future changes in a selected subsystem or whole project. The object is the existing codebase, not just a patch. If the request concerns a PR/diff, use patch-review guidance instead; a related architectural question does not authorize a broader audit.
 
-This playbook selects `continuous-improvement`'s codebase-review lens; that skill owns the review methodology, principle discovery/reading, standards, investigation, and improvement report.
+Work Mode owns this review methodology and its prioritized improvement report.
+
+## Rules
+
+- Investigate the cost of understanding, changing, coordinating, and verifying real work. Use standards to inform judgment, not as a compliance scorecard.
+- Discover and read every available `principle-*` skill and its bundled instructional resources in full using the procedure below; do not filter these reads by perceived relevance.
+- Make subtraction explicit: identify bad abstractions, obsolete implementations, and misleading examples agents could copy. Name the supported replacement, callers to migrate, and stale exports or guidance to remove. Preserve useful boundaries and required behavior.
+- Distinguish source absence, observed failure, missing access, inferred causes, and expected benefits. Static evidence can support structural findings; measured speed claims require measurements.
+
+## Constraints
+
+- Review alone grants no implementation, deletion, tracker mutation, or shared-skill authority. Retain any implementation authorization the user already gave.
+- Do not equate unfamiliar code, high churn, file size, package count, or a passing checker with a design conclusion. Follow callers, obligations, and actual behavior.
+- Keep investigation bounded to the selected scope. Reuse existing evidence and tools; run focused checks only to resolve a consequential question. Live models, broad suites, and new benchmark infrastructure are not routine review prerequisites.
+- Do not copy standards into the review or turn every correction into another instruction. Propose structural prevention for objective recurring mistakes and retain prose for judgment.
+
+## Required reading
+
+Use project instructions, goals, accepted decisions, and the requested project/code scope. Principles are required inputs; other standards are selected by the decision. These references are review guidance, not authorization to execute their implementation workflows.
+
+| Standard | Read when |
+| --- | --- |
+| `architecture` | Module depth, state ownership, contracts, dependencies, or composition need examination. |
+| `typescript-best-practices` | TypeScript readability, domain representations, inference, or failures matter. |
+| `project-hygiene` | Module ownership, initialization, compiler or analyzer policy, or diagnostics matter in any language. |
+| `effect-best-practices` | Effect capability, lifetime, failure, replay, or evidence decisions matter. |
+| `principle-test-capabilities` | Test boundaries, production composition, substitute fidelity, or verification cost matters. |
+
+Resolve these skill names to their actual `SKILL.md` through host discovery or the available library inventory, rather than assuming a category or absolute path. Inspect directory entries and resolve symlinks before reporting a skill missing; a file search that skips symlinked directories is not an availability check. Read the selected entrypoints and only their applicable leaves. Use additional project-specific skills where relevant; verify API facts against installed guidance/source when those facts affect a recommendation.
 
 ## Procedure
 
-1. **Recover review scope.** Establish project/subsystem, goals or reported pain, relevant revision, accepted decisions, and requested output. Ground the scope in the current code. Change history is a lead, not proof of poor design. Review alone grants no implementation/deletion/tracker authority; retain any implementation authorization the user already gave.
-2. **Load the methodology.** Locate and read `continuous-improvement` through [skill routing](../references/skill-routing.md). Select its codebase-review playbook and follow its required principle/input discovery. Do not substitute a remembered summary or a generic checklist. Name unread/inaccessible requirements as coverage gaps.
-3. **Execute the selected lens.** Follow its broad mapping, selective tracing of real behavior and callers, and evidence-backed simplification guidance within the requested scope. Keep source absence, observed failure, missing access, and inferred benefit distinct. Do not run retrospective unless process analysis is also requested.
-4. **Return one ranked result.** Use its improvement-report contract, adapting existing project records. Include concrete evidence, the simpler target, migration/removal or justified retention, benefits versus effort/risk/confidence, focused verification, and useful code to preserve. Merge shared causes if both lenses were requested. State actual coverage and relevant gaps.
+1. **Recover review scope.** Establish project/subsystem, goals or reported pain, relevant revision, accepted decisions, and requested output. Ground the scope in current code. Infer routine scope from available context; ask only for a material unresolved choice. Change history is a lead, not proof of poor design.
+2. **Read principles.** Read project instructions. Discover all skill directories named `principle-*` and catalog entries whose skill name starts with `principle-`, across available sibling skill libraries and category folders. Include symlinked skill directories and resolve their actual files. Use host discovery and bounded filesystem inventory; do not stop at this skill's immediate parent or a hard-coded list. Read each complete `SKILL.md` and all its bundled instructional resources, following local instruction links. Metadata, excerpts, summaries, or a prior agent's account do not substitute for full reads. Deduplicate aliases, not distinct principles. If output is truncated, retrieve the remainder. Name inaccessible material as a gap; do not claim the required principle reading is complete while anything remains unread.
+3. **Map broadly, inspect selectively.** Locate product capabilities, ownership, supported entrypoints, dependencies, checks, and representative behavior. A whole-codebase request needs a broad map before choosing deeper investigations; state what remains uninspected. Use reported pain, likely upcoming work, and change history as leads, not proof of poor design.
+4. **Trace a representative change.** Follow actual callers, domain decisions, authoritative state, external dependencies, and verification. Record where readers reconstruct unrelated internals, repeat obligations, edit scattered policy, or pay for unrelated checks. Ask what the capability does, guarantees, and owns.
+5. **Find simpler alternatives.** Consider names, deletion, consolidation, valid-state modeling, deeper modules, clearer ownership, and narrower supported contracts. Identify hidden ordering, recovery, cancellation, or resource obligations. A useful boundary reduces caller knowledge; adding an interface or package alone does not establish that benefit.
+6. **Weed out misleading paths.** Inspect implementations and the examples, exports, fixtures, and instructions agents imitate. For each obsolete or bad path, identify the supported alternative and all affected consumers. Distinguish intentionally invalid tests, necessary compatibility, and useful rationale from misleading production examples. Propose migration and removal together; do not preserve a known bad path merely to reduce the diff.
+7. **Check the recommendation.** Show concrete locations and a small before/after sketch for shortlisted changes. Explain the future change made easier, which complexity disappears, migration obligations, and behavior that must remain. Static evidence is sufficient for a demonstrated structural issue; use the cheapest focused check for uncertain behavioral claims. Keep source absence, failed behavior, and missing access distinct.
+8. **Prioritize and deliver.** Use the [codebase review report](../assets/codebase-review-report.md), adapting an existing project record rather than creating duplicate tracking. Rank recurring benefit and change relevance against effort, migration risk, ownership cost, and confidence. Include code worth retaining and recommend the best next change. Prefer a few grounded proposals over exhaustive speculative redesign; do not invent opportunities to fill categories or construct a complete migration for every candidate. Suggest enforceable prevention using existing tools first. Merge shared causes if a retrospective was also requested.
 
 ## Completion criteria
 
-A prioritized, evidence-backed result addresses the requested codebase scope and recommends the next useful change. Whole-codebase coverage includes an initial broad map, with deeper inspected areas and uninspected areas disclosed. Expected benefits are not reported as measured gains. Recommendations remain distinct from executed changes.
+A prioritized, evidence-backed result addresses the requested codebase scope and recommends the next useful change. Whole-codebase coverage includes an initial broad map, with deeper inspected areas and uninspected areas disclosed. Report all principle skills and instructional resources read, selected standards, and any access or evidence gaps. Expected benefits are not reported as measured gains. Recommendations remain distinct from executed changes.
+
+## Gotchas
+
+- If discovery checks only the current category, it misses principles elsewhere. Inventory available skill roots and read every matching skill and its instructional resources in full.
+- If a review reports rule violations without a consequence, it becomes cosmetic migration work. Explain what understanding or change becomes easier.
+- If a new abstraction leaves the obsolete path and examples behind, the next agent copies them. Include caller migration and explicit deletion in the same proposal.
+- If subtraction removes a real ownership boundary, complexity spreads to callers. Show what disappears and what merely moves.
 
 ## Conditional transitions
 
-- A requested process inquiry adds [retrospective](retrospective.md) evidence to the same backlog; do not initiate it merely because history exists.
+- A requested process inquiry calls [retrospective routing](retrospective.md) and incorporates its evidence into the same backlog; do not initiate it merely because history exists.
 - If the user already authorized fixes, continue with the covered changes and focused verification; a ranked backlog alone does not fulfill that request. Otherwise report proposed next work without creating tickets or implementing it.
 - An uncertain remedy may warrant a [bounded experiment](bounded-prototyping.md). Consequential contract changes use [specification](specification.md), and engineering rationale follows [project decision records](../references/context-and-handoff.md#preserve-rationale-where-it-belongs), preserving accepted choices and authority.

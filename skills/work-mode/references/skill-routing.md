@@ -12,8 +12,6 @@ These are instructions at the step that needs expertise, not a required agent/ch
 2. Follow the specialist's procedure within that assignment. Return the actual decision/approval state, source/revision/artifact references, evidence and simulations/limits, unresolved questions and next implications in proportion to the task. Reuse existing owning records; no universal schema or handoff file is required.
 3. Resume the caller's playbook. Assess what the result establishes, incorporate it into the owned plan/task/change, resolve remaining dependencies and continue covered work. A blocked specialist may leave independent caller work possible. Specialist success does not expand authorization or replace overall integration/verification.
 
-For example, planning asks Interface First to resolve one flow, consumes its proposed or accepted design and limits, then finishes scope/dependencies. Execution asks for fidelity against the accepted target, consumes findings or authorized repairs, then completes integration and verification. Direct use of Interface First ends at its requested UI result unless the user also authorized broader work.
-
 ## Specialist boundaries
 
 | Decision / requested result | Route |
@@ -21,12 +19,13 @@ For example, planning asks Interface First to resolve one flow, consumes its pro
 | Product/feature contract or specification | Bundled [specification playbook](../playbooks/specification.md); consume existing design and experiment findings rather than restarting discovery |
 | Consequential engineering rationale, alternatives, acceptance, supersession | [Project decision records](context-and-handoff.md#preserve-rationale-where-it-belongs); keep proposed and accepted records distinct |
 | UI design iteration, matched comparison, scoped feedback, UI review readiness or fidelity assessment/repair | `interface-first`; return its result to the calling playbook. General setup, planning, task creation and execution stay in Work Mode |
-| Codebase quality or development-process improvement | `continuous-improvement`; select the codebase-review or retrospective lens as directed by the Work Mode playbook |
+| Codebase quality or ease of future change | Bundled [codebase-review playbook](../playbooks/codebase-review.md); Work Mode owns the review methodology |
+| Lessons from actual development work | `retrospective`; use the bundled [routing playbook](../playbooks/retrospective.md) to supply context and incorporate the result |
 | Patch/PR regressions and correctness | Project/host patch-review guidance; no automatic codebase-review transition |
 | Creating or changing a skill | Host skill-authoring guidance and applicable repository conventions |
 | Reusing, extending, or introducing a variant, wrapper, component, service, adapter, or tool | `principle-reuse-before-reinventing` when available; read it before choosing a new implementation. Keep existing configuration and supported composition among the options |
 
-Select technical knowledge by the actual question: ownership/contract decisions may need architecture, language modeling may need TypeScript, and Effect lifetime/failure/composition may need the relevant Effect skill. Resolve available names rather than assuming aliases. Do not load them all because the project happens to use those technologies. A selected methodology can require broader inputs: for example, `continuous-improvement` owns its full principle-discovery and reading contract. Follow that contract without turning it into Work Mode's default for unrelated work.
+Select technical knowledge by the actual question: ownership/contract decisions may need architecture, language modeling may need TypeScript, and Effect lifetime/failure/composition may need the relevant Effect skill. Resolve available names rather than assuming aliases. Do not load them all because the project happens to use those technologies. A selected methodology can require broader inputs: for example, the bundled codebase-review playbook and standalone `retrospective` skill each require full principle discovery and reading for their respective inquiry. Follow that contract without turning it into Work Mode's default for unrelated work.
 
 ## Unavailable methodology
 

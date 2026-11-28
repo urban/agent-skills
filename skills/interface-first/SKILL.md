@@ -13,7 +13,7 @@ description: Iterate on UI design and assess or repair fidelity using the actual
 
 ## Constraints
 
-- Own UI design iteration and fidelity assessment/authorized repair. General project setup, planning, tracker task creation, execution and overall integration/completion belong to the caller (for example Work Mode). UI iteration may edit operable proposals and fidelity may report or repair within the assignment's authorization; these are valid specialist work.
+- Own UI design iteration and fidelity assessment/authorized repair. General project setup, planning, tracker task creation, execution and overall integration/completion belong to the caller. UI iteration may edit operable proposals and fidelity may report or repair within the assignment's authorization; these are valid specialist work.
 - Do not require Work Mode, a ticket, a new document pack, a whole-project foundation, or a separate agent/chat to use this skill. Missing prerequisites justify focused preparation only; a broad UI foundation must be within the request.
 - Do not infer new authority from prototype success, passing checks, silence or a saved target. Reuse existing approval within its actual scope; ask only for a consequential unresolved choice or additional authorization.
 - Label simulations. Operable UI does not establish provider feasibility, persistence, real device behavior or production acceptance. Review-only dependencies and controls stay out of production interfaces/navigation and runtime outputs.

@@ -1,10 +1,10 @@
-# Improvement backlog
+# Codebase improvement backlog
 
 Adapt to the project's existing record. Keep one backlog; expand only shortlisted proposals. Omit empty fields rather than manufacturing content.
 
 ## Scope and evidence
 
-- Project/work reviewed; playbooks used; relevant revision or session context.
+- Project/subsystem reviewed; relevant revision or session context.
 - Principle skills and all bundled instructional resources read in full; other standards used.
 - Inspected areas, available evidence, and uninspected/inaccessible material.
 
@@ -15,7 +15,7 @@ Adapt to the project's existing record. Keep one backlog; expand only shortliste
 
 For each shortlisted change:
 
-- **Evidence and cause:** concrete paths/symbols, session events, or executed results. Separate observations from interpretation; combine both playbooks' evidence for shared causes.
+- **Evidence and cause:** concrete paths/symbols, executed results, and session events when a retrospective was also requested. Separate observations from interpretation; combine structural and retrospective evidence for shared causes when both were requested.
 - **Simpler target:** proposed change and a small before/after sketch when useful.
 - **Delete / migrate / retain:** obsolete implementations, abstractions, examples, exports, instructions, or process steps to remove; consumers to migrate; useful boundaries or compatibility to preserve. Explain retention when deletion would not help.
 - **Expected benefit and tradeoffs:** work made easier, recurring impact, effort, dependencies, migration/ownership cost, risk, and confidence.

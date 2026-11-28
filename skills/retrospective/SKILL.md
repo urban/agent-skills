@@ -1,0 +1,62 @@
+---
+name: retrospective
+description: Learn from completed development work using conversations, session records, tool results, diffs, checks, handoffs, and feedback. Use when asked for a retrospective or lessons about execution, coordination, tools, or guidance; return prioritized, evidence-backed improvements.
+---
+
+## Rules
+
+- Investigate the cost of understanding, changing, coordinating, and verifying actual work. Use standards to inform judgment, not as a process scorecard.
+- Discover and read every available `principle-*` skill and its bundled instructional resources in full using the procedure below; do not filter these reads by perceived relevance.
+- Separate observed friction, causal hypotheses, and expected benefits. Use recorded timings/counts when available; measured speed claims require measurements.
+- Make subtraction explicit: name obsolete instructions, duplicate gates, workarounds, handoffs, or misleading examples to remove, their supported replacement, and useful practices to preserve.
+- Prefer structural prevention for objective recurring mistakes. Use prose for contextual judgment rather than adding another reminder by default.
+
+## Constraints
+
+- A retrospective request alone does not authorize code/tooling changes, deletions, tracker mutations, shared-skill edits, or new acceptance gates. Honor implementation authorization already given without adding confirmation rounds.
+- Keep the inquiry bounded to the requested work. Inspect code or tooling to resolve a cause question; do not initiate a whole-codebase audit merely because source or history is available.
+- Do not infer delays, motives, or process history from source code alone, or promote one incident into a universal rule.
+- Reuse existing evidence and tools. Broad suites, live models, new benchmark infrastructure, and orchestration layers require a concrete need.
+
+## Requirements
+
+Use the intended result, constraints, project instructions, accepted decisions, actual outcome, and available development evidence: conversations, task/session records, tool results, diffs, checks, handoffs, corrections, and user feedback. Infer routine scope from context; ask only for a material unresolved choice. Missing history supports a limited retrospective, not a fabricated account.
+
+Principles are required inputs; select other standards only for the cause being investigated. These references provide judgment, not authorization to execute implementation workflows.
+
+| Standard | Read when |
+| --- | --- |
+| `architecture` | Module depth, state ownership, contracts, dependencies, or composition need examination. |
+| `typescript-best-practices` | TypeScript readability, domain representations, inference, or failures matter. |
+| `project-hygiene` | Module ownership, initialization, compiler or analyzer policy, or diagnostics matter in any language. |
+| `effect-best-practices` | Effect capability, lifetime, failure, replay, or evidence decisions matter. |
+| `principle-test-capabilities` | Test boundaries, production composition, substitute fidelity, or verification cost matters. |
+
+Resolve these skill names to their actual `SKILL.md` through host discovery or the available library inventory, rather than assuming a category or absolute path. Inspect directory entries and resolve symlinks before reporting a skill missing; a file search that skips symlinked directories is not an availability check. Read the selected entrypoints and only their applicable leaves. Use additional project-specific skills where relevant; verify API facts against installed guidance/source when those facts affect a recommendation.
+
+## Workflow
+
+1. **Establish scope and read principles.** Read project instructions. Discover all skill directories named `principle-*` and catalog entries whose skill name starts with `principle-`, across available sibling skill libraries and category folders. Include symlinked skill directories and resolve their actual files. Use host discovery and bounded filesystem inventory; do not stop at this skill's immediate parent or a hard-coded list. Read each complete `SKILL.md` and all its bundled instructional resources, following local instruction links. Metadata, excerpts, summaries, or a prior agent's account do not substitute for full reads. Deduplicate aliases, not distinct principles. If output is truncated, retrieve the remainder. Name inaccessible material as a gap; do not claim the required principle reading is complete while anything remains unread.
+2. **Frame the completed work.** Identify the intended result, constraints, available evidence, and actual outcome. Sketch only the sequence needed to explain consequential decisions. Separate a completed slice from unfinished work and name missing history.
+3. **Find recurring effort and effective practices.** Trace orientation, information access, editing, feedback, diagnosis, verification, coordination, and human steering. Look for repeated rediscovery, misleading examples, expensive/noisy tools, unnecessary waits or handoffs, setup/reset friction, and repeated checks without a relevant change. Retain what helped; do not invent velocity measurements.
+4. **Explain causes.** Distinguish symptoms from causes and observations from hypotheses. Inspect relevant code, commands, configuration, or guidance where needed. Check whether a useful capability already exists but was undiscoverable or unwired before recommending a replacement. Prefer a few grounded proposals over speculative process redesign.
+5. **Propose durable changes.** Name the supported path and what obsolete instruction, duplicate gate, handoff, workaround, or misleading example should disappear. Prefer better APIs, examples, deterministic feedback, and runnable/inspectable/resettable behavior where they address the cause. Preserve mandatory gates and meaningful evidence; faster verification must still support its claim.
+6. **Prioritize and return.** Identify each proposal's owner: project code/tooling, project guidance, shared standards/skills, or coordination practice. Rank recurring benefit and change relevance against effort, migration risk, ownership cost, and confidence. State what subsequent work would show if the change helped. Use a bounded experiment when the cause or remedy is uncertain; a new harness, platform, or orchestration layer needs evidence that simpler mechanisms are insufficient. Reuse the project's existing record and stop at the agreed scope.
+
+## Gotchas
+
+- If discovery checks only the current category, it misses principles elsewhere. Inventory available skill roots and read every matching skill and its instructional resources in full.
+- If source code becomes the only account of the work, plausible delays and motives become invented history. Cite session evidence or mark the explanation as a hypothesis.
+- If every friction point produces another instruction, guidance becomes another source of work. Prefer a supported path that removes the recurring obligation where practical.
+- If faster checks stop supporting the same claim, apparent velocity hides lost evidence. Preserve meaningful verification and mandatory gates.
+- If a recommendation crosses owners, a retrospective can silently become a policy change. Preserve existing authorization and distinguish proposed, executed, and verified changes.
+
+## Deliverables
+
+Return one prioritized improvement backlog, adapting existing records rather than creating duplicate tracking:
+
+- Scope, revision/session context, available evidence, missing history, all principle skills and instructional resources read, selected standards, and access gaps.
+- For each shortlisted proposal: concrete events/results and likely cause; proposed change and supported path; what to delete, migrate, or retain; owner; expected benefit, effort, dependencies, risk, and confidence; evidence already obtained and the focused check or experiment still needed.
+- Useful practices to preserve, the recommended next improvement, and how subsequent work could assess it. Distinguish expected gains from measurements and recommendations from changes already authorized, executed, or verified.
+
+If codebase review was also requested, return process evidence for consolidation with its structural findings into one backlog, merging shared causes. A caller retains ownership of any broader outcome and resumes after consuming this result. When used directly, complete the requested retrospective and any improvements already authorized; otherwise end at recommendations.
