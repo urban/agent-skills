@@ -50,22 +50,21 @@ skills/
     scripts/                    Executable helpers and checks
     assets/                     Templates and files used in output
   principle-<name>/SKILL.md      Shared decision rule
-in-progress/                    Drafts awaiting promotion into skills/
 ```
 
 Create only the directories a skill needs. A short skill can be one `SKILL.md`. Keep generated work and project-specific records in the consuming project.
 
 ## Taxonomy
 
-| Role | Use when | Home |
-| --- | --- | --- |
-| Workflow skill | A reusable job requires a procedure or produces a defined result. | `skills/<name>/SKILL.md` |
-| Knowledge/capability skill | Standards and judgment apply within many possible tasks. | `skills/<name>/SKILL.md` |
-| Mode skill | Working conventions and routing coordinate several capabilities; Work Mode recovers intent and owns overall completion. | A normal skill, optionally owning playbooks |
-| Playbook | One task variant needs a particular sequence; Work Mode owns setup, planning, task creation and execution alongside its other playbooks. | `<skill>/playbooks/<task>.md` |
-| Local principle | A durable decision rule depends on one skill's domain or contract. | Inline if short; otherwise `<skill>/principles/<name>.md` |
-| Shared principle skill | The same durable judgment applies across capabilities and deserves a stable name. | `skills/principle-<name>/SKILL.md` |
-| Reference or topic | Supporting detail needs conditional reading, without independent invocation. | The owning skill's `references/` or `topics/` |
+| Role                       | Use when                                                                                                                                                | Home                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Workflow skill             | A reusable job requires a procedure or produces a defined result.                                                                                       | `skills/<name>/SKILL.md`                                  |
+| Knowledge/capability skill | Standards and judgment apply within many possible tasks.                                                                                                | `skills/<name>/SKILL.md`                                  |
+| Mode skill                 | Working conventions and routing coordinate several capabilities; Work Mode recovers intent and owns overall completion.                                 | A normal skill, optionally owning playbooks               |
+| Playbook                   | One task variant needs a particular sequence; Work Mode owns setup, specification, planning, task creation and execution alongside its other playbooks. | `<skill>/playbooks/<task>.md`                             |
+| Local principle            | A durable decision rule depends on one skill's domain or contract.                                                                                      | Inline if short; otherwise `<skill>/principles/<name>.md` |
+| Shared principle skill     | The same durable judgment applies across capabilities and deserves a stable name.                                                                       | `skills/principle-<name>/SKILL.md`                        |
+| Reference or topic         | Supporting detail needs conditional reading, without independent invocation.                                                                            | The owning skill's `references/` or `topics/`             |
 
 ## Rules
 

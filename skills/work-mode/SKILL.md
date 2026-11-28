@@ -1,6 +1,6 @@
 ---
 name: work-mode
-description: Recover intent, decisions, constraints, and authorization from a prompt, conversation, or session evidence; select a playbook and carry scoped work through completion. Use when starting or resuming agent work through setup, brainstorming, planning, task creation, execution, bounded prototypes, codebase reviews, or retrospectives, with specialist calls where needed.
+description: Recover intent, decisions, constraints, and authorization from a prompt, conversation, or session evidence; select a playbook and carry scoped work through completion. Use when starting or resuming agent work through setup, brainstorming, specification, planning, task creation, execution, bounded prototypes, codebase reviews, or retrospectives, with specialist calls where needed.
 ---
 
 ## Rules
@@ -16,7 +16,7 @@ description: Recover intent, decisions, constraints, and authorization from a pr
 
 - Do not expand scope through a transition, create tickets automatically, or infer approval from silence, a saved artifact, passing checks, or prototype success.
 - Do not ask again for approval already covering the work. Ask for a material unresolved decision or genuinely additional authorization; host and project permissions still apply.
-- Do not replace specialist workflows with a generic pipeline. Specifications route to `to-spec`, engineering decision records to `write-adr`, and UI design iteration and fidelity assessment to `interface-first`. Work Mode owns general setup, planning, task creation, execution and overall completion.
+- Do not replace specialist workflows with a generic pipeline. UI design iteration and fidelity assessment use `interface-first`. Work Mode owns specification, general setup, planning, task creation, execution and overall completion; decision records follow project conventions.
 - Do not require delegation or impose model, concurrency, worker-reuse, or scheduling policy over host/project rules. Local execution is valid.
 - Do not treat a source mention as access to its contents, a worker report as verified integration, or a missing tool as proof the underlying capability is absent.
 
@@ -38,10 +38,12 @@ A prompt, an ongoing/previous conversation, or session evidence identifying work
 | Create tracker handoffs from scoped work | [Create tasks](playbooks/create-tasks.md) | Read-back tasks and genuine prerequisites; no implementation |
 | Implement or repair authorized work, ticketed or direct | [Execute](playbooks/execute.md) | Integrated result and focused verification |
 | Resolve an open-ended idea or unsettled design direction | [Brainstorming](playbooks/brainstorming.md) | Reviewed direction, rationale, and explicit remaining decisions |
+| Create or revise a product/feature spec or PRD | [Specification](playbooks/specification.md) | Reviewed contract, observable acceptance, and readiness for a defined scope |
 | Obtain evidence about a specific uncertain choice | [Bounded prototyping](playbooks/bounded-prototyping.md) | Inspectable findings with limits and decision implications |
 | Assess existing codebase quality or ease of future change | [Codebase review](playbooks/codebase-review.md) | Prioritized improvements through `continuous-improvement`'s codebase lens |
 | Learn from how actual work was performed | [Retrospective](playbooks/retrospective.md) | Evidence-backed improvements through `continuous-improvement`'s process lens |
-| Author a spec, engineering rationale, or UI-specific result | [Specialist routing](references/skill-routing.md) | Existing `to-spec`, `write-adr`, or `interface-first` workflow |
+| Preserve consequential decision rationale | [Context and handoff](references/context-and-handoff.md#preserve-rationale-where-it-belongs) | Accurate decision state and history in the project's owning record |
+| Iterate on UI design or assess fidelity | [Specialist routing](references/skill-routing.md) | Existing `interface-first` workflow |
 
 Patch/PR review assesses a particular diff and its regressions; use the project's patch-review guidance directly. Do not silently turn it into a codebase audit. Both improvement lenses may be selected when requested, with one consolidated backlog.
 

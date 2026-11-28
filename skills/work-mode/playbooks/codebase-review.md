@@ -21,4 +21,4 @@ A prioritized, evidence-backed result addresses the requested codebase scope and
 
 - A requested process inquiry adds [retrospective](retrospective.md) evidence to the same backlog; do not initiate it merely because history exists.
 - If the user already authorized fixes, continue with the covered changes and focused verification; a ranked backlog alone does not fulfill that request. Otherwise report proposed next work without creating tickets or implementing it.
-- An uncertain remedy may warrant a [bounded experiment](bounded-prototyping.md). Consequential spec/architecture changes route to `to-spec`/`write-adr` as relevant, preserving accepted choices and authority.
+- An uncertain remedy may warrant a [bounded experiment](bounded-prototyping.md). Consequential contract changes use [specification](specification.md), and engineering rationale follows [project decision records](../references/context-and-handoff.md#preserve-rationale-where-it-belongs), preserving accepted choices and authority.

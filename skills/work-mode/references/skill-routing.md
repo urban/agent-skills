@@ -18,12 +18,12 @@ For example, planning asks Interface First to resolve one flow, consumes its pro
 
 | Decision / requested result | Route |
 | --- | --- |
-| Product/feature contract or specification | `to-spec`; consume existing design and experiment findings rather than restarting discovery |
-| Consequential engineering rationale, alternatives, acceptance, supersession | `write-adr`; keep proposed and accepted records distinct |
+| Product/feature contract or specification | Bundled [specification playbook](../playbooks/specification.md); consume existing design and experiment findings rather than restarting discovery |
+| Consequential engineering rationale, alternatives, acceptance, supersession | [Project decision records](context-and-handoff.md#preserve-rationale-where-it-belongs); keep proposed and accepted records distinct |
 | UI design iteration, matched comparison, scoped feedback, UI review readiness or fidelity assessment/repair | `interface-first`; return its result to the calling playbook. General setup, planning, task creation and execution stay in Work Mode |
 | Codebase quality or development-process improvement | `continuous-improvement`; select the codebase-review or retrospective lens as directed by the Work Mode playbook |
 | Patch/PR regressions and correctness | Project/host patch-review guidance; no automatic codebase-review transition |
-| Creating or changing a skill | `build-a-skill` or host skill-authoring guidance directly; it remains a separate workflow |
+| Creating or changing a skill | Host skill-authoring guidance and applicable repository conventions |
 | Reusing, extending, or introducing a variant, wrapper, component, service, adapter, or tool | `principle-reuse-before-reinventing` when available; read it before choosing a new implementation. Keep existing configuration and supported composition among the options |
 
 Select technical knowledge by the actual question: ownership/contract decisions may need architecture, language modeling may need TypeScript, and Effect lifetime/failure/composition may need the relevant Effect skill. Resolve available names rather than assuming aliases. Do not load them all because the project happens to use those technologies. A selected methodology can require broader inputs: for example, `continuous-improvement` owns its full principle-discovery and reading contract. Follow that contract without turning it into Work Mode's default for unrelated work.

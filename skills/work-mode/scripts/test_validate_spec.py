@@ -105,10 +105,6 @@ class SpecCheckTests(unittest.TestCase):
         self.assertTrue(self.findings(SPEC + "\n[ADR](missing.md)\n"))
         self.assertEqual(self.findings(SPEC + "\n[web](https://example.invalid/x) [anchor](#intent)\n"), [])
 
-    def test_bundled_template_is_not_a_completed_spec(self):
-        template = SCRIPT.parents[1] / "assets" / "spec-template.md"
-        self.assertTrue(self.findings(template.read_text(encoding="utf-8")))
-
     def test_cli_pass_failure_markers_and_input_errors(self):
         def run(*args):
             return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)],

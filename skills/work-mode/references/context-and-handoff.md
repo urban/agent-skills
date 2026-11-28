@@ -21,7 +21,9 @@ Read available previous conversations through supported history tools or supplie
 
 ## Preserve rationale where it belongs
 
-Follow project conventions for design notes, specifications, ADRs, and working records. Preserve consequential rationale and rejected tradeoffs when a future executor would otherwise reopen them; code alone often cannot explain these choices. Distinguish a proposed direction from an approved one. Link existing rationale instead of creating competing records or a decision log by default. Engineering ADR authoring belongs to `write-adr` when relevant; this contract does not introduce a decision-capture playbook or principle.
+Follow project conventions for design notes, specifications, ADRs, and working records. Preserve consequential rationale and rejected tradeoffs when a future executor would otherwise reopen them; code alone often cannot explain these choices. Distinguish a proposed direction from an approved one. Link existing rationale instead of creating competing records or a decision log by default.
+
+For consequential engineering decisions, follow the project's ADR format and record actual alternatives, evidence, consequences, and acceptance status. Do not invent rationale or approval. When an accepted choice changes, preserve its original rationale and link the replacement and superseded records; mark the old choice superseded only when the replacement is accepted. Routine implementation details do not require an ADR.
 
 ## Handoff actual context
 
