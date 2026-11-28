@@ -1,6 +1,7 @@
 ---
 name: architecture
 description: Design framework-neutral TypeScript architecture around deep domain and application modules, narrow dependency seams, cohesive adapters, explicit composition roots, persistence boundaries, thin entrypoints, and transaction or idempotency policy. Use when deciding framework-neutral module boundaries, dependency seams, runtime assembly, persistence ownership, or transaction policy.
+disable-model-invocation: true
 ---
 
 ## Rules
@@ -42,7 +43,7 @@ Does not cover:
 - test-level selection and mocking policy
 - framework-specific API syntax or a step-by-step architecture migration
 
-When available, use `project-hygiene` for compiler and analyzer policy, imports, exports, and module initialization; use `principle-test-capabilities` for test boundaries, substitutes, and evidence for the architecture's guarantees. Resolve companion skills by name through host discovery.
+For test boundaries, substitutes, or evidence for architectural guarantees, read [Test Capabilities](../principle-test-capabilities/SKILL.md) in full and follow its applicable guidance. For compiler and analyzer policy, imports, exports, or module initialization, read and follow the optional external `project-hygiene` skill when available through a project/host reference with a stated relative base; otherwise report that guidance as unavailable.
 
 Decision inputs:
 

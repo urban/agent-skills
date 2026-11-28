@@ -1,6 +1,7 @@
 ---
 name: interface-first
 description: Iterate on UI design and assess or repair fidelity using the actual application interface, matched comparisons and scoped feedback. Use for visual or interaction exploration/refinement, accepted-target review, and the UI review readiness needed for that work, directly or within another workflow.
+disable-model-invocation: true
 ---
 
 ## Rules
@@ -8,7 +9,7 @@ description: Iterate on UI design and assess or repair fidelity using the actual
 - Inspect and operate the existing interface before creating a variant or separate component. Try supported states, styles, configuration and compositions; name the unmet requirement that justifies an addition. Build proposals from actual application components/styles/compositions, with controlled dependencies through existing seams.
 - Use the [UI contract](references/workflow-contract.md) for semantic ownership and runnable review coverage, the [review contract](references/review-contract.md) for matched evidence and scoped feedback, and [design records](references/design-records.md) for accepted targets and relevant rationale. Read affected entries and deeper links for the current question, not the whole project catalog.
 - Preserve settled choices, surrounding behavior and unrelated edits. Associate feedback and approval with exact units/states and reconstructable source revisions. Keep proposed design, accepted target, implementation, verification and human acceptance distinct.
-- Before choosing a new variant, wrapper, component or review tool, discover and read `principle-reuse-before-reinventing` when available. Resolve its actual entrypoint through host discovery/library inventory; do not assume a sibling install. The inspect/reuse rule above applies when this skill is installed alone.
+- Before choosing a new variant, wrapper, component or review tool, read [Reuse Before Reinventing](../principle-reuse-before-reinventing/SKILL.md) in full and follow its guidance. Resolve this and other pack links relative to the file containing them; report missing guidance and its effect instead of assuming a hidden catalog entry is unavailable.
 - Read applicable [local principles](#references) for the decision. Use project visual guidance and owning decisions with them; explain consequential tradeoffs rather than scoring principles.
 
 ## Constraints

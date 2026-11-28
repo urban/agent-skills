@@ -1,13 +1,146 @@
 # Agent skills
 
-## Structure
+A library of reusable instructions for working with coding agents, built around **principled development** and **repeatable workflows**. Principles capture the judgment you want an agent to apply; playbooks describe how to carry recurring work through to a useful, verified result.
 
-Skills live in two directories:
+## Development principles
 
-- `skills/` — ready-to-use skills and principles.
+**Principles guide decisions.** A useful principle explains a concrete tradeoff, when it applies, and where its limits are. It gives an agent a basis for judgment when the next step is not prescribed. For example:
 
-See [Overview](docs/overview.md) for taxonomy and placement rules.
+- [Reuse before reinventing](skills/principle-reuse-before-reinventing/SKILL.md): inspect and exercise existing capabilities before adding another implementation; explain the unmet requirement when something new is justified.
+- [Layers all the way down](skills/principle-layers-all-the-way-down/SKILL.md): build useful defaults from supported pieces that consumers can recompose when their needs differ.
+- [Type system discipline](skills/principle-type-system-discipline/SKILL.md): represent valid states explicitly and let the compiler reject invalid combinations.
+- [Test capabilities](skills/principle-test-capabilities/SKILL.md): verify promised behavior through public contracts and real production composition.
+
+These shared principles work alongside domain-specific guidance and the commitments of your own project. They help agents exercise your judgment consistently while preserving settled decisions and their rationale.
+
+## Work Mode
+
+[Work Mode](skills/work-mode/SKILL.md) is the coordinating skill for general development work. It recovers your intent, existing decisions, constraints, and authorization, then selects the playbook that fits the current task. It carries the requested outcome through completion and verification.
+
+Work Mode owns codebase review directly. For UI work, it can call [Interface First](skills/interface-first/SKILL.md); to learn from completed development work, it calls the standalone [Retrospective](skills/retrospective/SKILL.md) skill. Each specialist returns results for Work Mode to incorporate and continue, and can also be used directly for a focused assignment.
+
+## Repeatable playbooks
+
+Playbooks turn recurring agent workflows into explicit procedures: when to enter, what context to gather, which steps and branches to follow, and what evidence establishes completion. Principles guide the decisions along the way. Each playbook belongs to a skill; read that skill's `SKILL.md` first for its shared rules and required context.
+
+### Work Mode playbooks
+
+| Playbook | What it helps you do |
+| --- | --- |
+| [Setup](skills/work-mode/playbooks/setup.md) | Prepare a workspace or fill the readiness gaps for a specific task. |
+| [Brainstorming](skills/work-mode/playbooks/brainstorming.md) | Explore an unsettled idea and resolve a direction with reasons and tradeoffs. |
+| [Specification](skills/work-mode/playbooks/specification.md) | Define behavior, boundaries, and observable acceptance criteria for a product or feature. |
+| [Planning](skills/work-mode/playbooks/planning.md) | Shape a scoped outcome, resolve dependencies, and establish completion checks. |
+| [Create tasks](skills/work-mode/playbooks/create-tasks.md) | Turn scoped work into actionable tracker handoffs when requested. |
+| [Execution](skills/work-mode/playbooks/execute.md) | Implement, integrate, and verify authorized work through completion. |
+| [Bounded prototyping](skills/work-mode/playbooks/bounded-prototyping.md) | Run a focused experiment to answer a specific uncertainty before committing to a choice. |
+| [Codebase review](skills/work-mode/playbooks/codebase-review.md) | Find and prioritize improvements to the codebase and the cost of changing it. |
+| [Retrospective routing](skills/work-mode/playbooks/retrospective.md) | Gather completed-work context, call Retrospective, and incorporate its findings. |
+
+### Interface First playbooks
+
+Interface First owns UI design iteration and comparison with accepted designs.
+
+| Playbook | What it helps you do |
+| --- | --- |
+| [UI design iteration](skills/interface-first/playbooks/design.md) | Explore and refine an interface using actual application components and scoped feedback. |
+| [UI fidelity](skills/interface-first/playbooks/fidelity.md) | Compare an implementation with its accepted target and report or repair deviations within scope. |
+
+### Retrospective
+
+[Retrospective](skills/retrospective/SKILL.md) is a standalone skill for learning from actual development work and improving tools, guidance, coordination, and execution. It returns a prioritized improvement backlog grounded in session evidence. Work Mode calls it through the routing playbook above when needed.
+
+### Common paths through the work
+
+Start where your task is now. These are example paths; preparation, specification, planning, and task creation are selected when needed. Transitions continue within the scope you authorized.
+
+```mermaid
+flowchart TD
+    Goal[Your goal and current context] --> Mode
+    subgraph WorkMode[Work Mode]
+        Mode[Recover context and select a playbook] --> Need{What is needed now?}
+        Brainstorm[Brainstorming]
+        Spec[Specification]
+        Plan[Planning]
+        Execute[Execution]
+        Tasks[Create tasks]
+        Prototype[Bounded prototyping]
+        Setup[Setup]
+        Review[Codebase review]
+        RetroRoute[Retrospective routing]
+    end
+    subgraph InterfaceFirst[Interface First]
+        Design[UI design iteration]
+        Fidelity[UI fidelity]
+    end
+    Retro[Retrospective skill]
+    Need -->|Unsettled idea| Brainstorm
+    Brainstorm -->|Define the contract| Spec
+    Spec -->|Shape delivery| Plan
+    Need -->|Known outcome, unresolved approach| Plan
+    Need -->|Ready to implement or fix| Execute
+    Plan -->|Implementation authorized| Execute
+    Plan -->|Tracker handoff requested| Tasks
+    Plan -.->|Test an uncertain choice and return| Prototype
+    Plan -.->|Resolve a UI question and return| Design
+    Execute -.->|Fill readiness gaps and return| Setup
+    Execute -.->|Compare accepted UI and return| Fidelity
+    Execute --> Result[Integrated result and verification evidence]
+    Need -->|Improve existing code| Review
+    Need -->|Learn from completed work| RetroRoute
+    RetroRoute --> Retro
+    Review --> Backlog[Prioritized improvements]
+    Retro --> Backlog
+```
+
+Each skill can also be used directly through its entrypoint. Calls between skills can happen in the same agent session; the calling skill consumes the result and resumes the original work.
+
+## How it works
+
+Each folder under [`skills/`](skills/) has a `SKILL.md` entrypoint. Its frontmatter names the skill and describes when to use it; its body supplies core guidance and links to relevant resources.
+
+```text
+skills/<name>/
+  SKILL.md       Scope, core guidance, and resource selection
+  playbooks/     Repeatable task procedures
+  principles/    Decision rules specific to this skill
+  references/    Supporting contracts, examples, and detail
+  topics/        Guidance organized by subject
+  scripts/       Executable helpers and checks
+  assets/        Templates and other reusable files
+```
+
+Supporting directories are optional. Shared principles have their own `principle-*` skill folders so several capabilities can use the same judgment without duplicating it.
+
+Skills stay focused on one responsibility. The agent reads the entrypoint, selects the relevant playbook or guidance, and loads supporting detail as needed. The caller remains responsible for the overall outcome.
+
+## Use the skills
+
+1. Install the `skills/` contents together in your agent's configured skills directory, preserving the sibling folders and their internal files. Relative links let the pack move between projects without fixed disk locations. Discovery locations and invocation syntax depend on your agent host.
+2. Describe the outcome, relevant project context, constraints, and what completion means. Explicitly select the entry skill. All skills in this pack disable implicit invocation in Cursor and Codex metadata.
+3. Have the agent read the selected `SKILL.md` and the resources it requires. That skill can explicitly call another through its relative pack link; the agent reads and follows the referenced instructions before continuing. Mentioning a name does not load its instructions.
+4. Review the result and its evidence against your goal. Skills guide work within your existing authorization and project rules.
+
+You can also try a skill directly from this checkout:
+
+> Read `skills/work-mode/SKILL.md` and use its execution playbook to fix this bug. Preserve the existing API and verify the failing behavior.
+
+Other skills supply focused guidance: [Vision](skills/vision/SKILL.md) helps define project commitments; [Architecture](skills/architecture/SKILL.md), [TypeScript](skills/typescript-best-practices/SKILL.md), and [Effect](skills/effect-best-practices/SKILL.md) guide technical decisions; [TDD](skills/tdd/SKILL.md) supports deliberately selected test-first work. Some skills can also use an optional external Project Hygiene skill when available.
+
+## Adapt them to your work
+
+These skills encode opinionated working preferences. Read them, keep the judgments you agree with, and revise the rest for your projects.
+
+- **Start with one recurring decision or workflow.** Copy a relevant skill folder and narrow its scope. If you rename it, update its frontmatter and references to its name.
+- **Write principles from real tradeoffs.** Explain what to prefer, why, and when an exception makes sense. Keep project-specific commitments in the consuming project's instructions or vision; promote a shared principle only when it proves useful across capabilities.
+- **Tailor playbooks to actual work.** Set their inputs, steps, branches, completion evidence, and return expectations. Keep workflow-wide rules in the owning `SKILL.md` and task-specific sequencing in its playbook.
+- **Keep guidance easy to navigate.** Separate `Rules` from `Constraints`, use `Gotchas` for consequential failure patterns, and move conditional detail into linked resources. Keep each contract in one place.
+- **Try changes on a real task.** Check whether the agent makes the intended decisions and produces a useful result. Validate changed frontmatter, local links, and executable helpers; use behavioral evidence to assess the guidance itself.
+
+Improve these instructions from experience. When a compiler check, test, or script can prevent a recurring mistake, prefer that enforcement over another reminder.
+
+See the [overview](docs/overview.md) for the library's structure, design rationale, and examples of how skills call one another and resume work.
 
 ## License
 
-See `LICENSE`.
+See [LICENSE](LICENSE).

@@ -1,6 +1,7 @@
 ---
 name: vision
 description: Draft and refine a project's vision from real evidence and the owner's answers to difficult hypothetical changes. Use when asked to create, update, or stress-test a project vision.
+disable-model-invocation: true
 ---
 
 ## Rules

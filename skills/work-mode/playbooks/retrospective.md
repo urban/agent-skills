@@ -9,7 +9,7 @@ This playbook calls the standalone `retrospective` skill, which owns principle d
 ## Procedure
 
 1. **Frame the work and evidence.** Recover intended result, scope/constraints, actual outcome, and available session artifacts. Distinguish a completed slice from unfinished work and inaccessible history. Bound the inquiry to consequential events rather than reconstructing every tool call.
-2. **Load the methodology.** Locate and read `retrospective` through [skill routing](../references/skill-routing.md). Follow its required principle/input discovery and workflow. Do not replace it with an invented process scorecard. Identify unavailable evidence and unread required resources.
+2. **Load the methodology.** Read [Retrospective](../../retrospective/SKILL.md) in full and follow it through [skill routing](../references/skill-routing.md). Follow its required principle/input discovery and workflow. Do not replace it with an invented process scorecard. Identify unavailable evidence and unread required resources.
 3. **Investigate the process lens.** Follow its observation/cause distinction, recurring friction and effective-practice analysis, and durable-change guidance. Use recorded timings/counts if available; do not infer delays, motives, or measured velocity from source code. Inspect related code/tooling only to answer a cause question, not to launch a whole-codebase audit.
 4. **Return one ranked result.** Use its deliverables contract, adapting existing records. Tie proposals to actual events and likely causes, identify ownership and what should disappear or remain, and explain benefit, cost/risk/confidence, and how future work could show improvement. Retain practices that helped. Consolidate shared causes if codebase review was also requested.
 

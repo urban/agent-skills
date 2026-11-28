@@ -1,6 +1,7 @@
 ---
 name: principle-test-capabilities
 description: Test capabilities through their public contracts and real production composition. Use when writing, reviewing, keeping, or reducing tests, choosing test boundaries, or substituting dependencies.
+disable-model-invocation: true
 ---
 
 # Test Capabilities

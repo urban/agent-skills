@@ -1,6 +1,8 @@
 ---
 name: typescript-best-practices
 description: Apply personal TypeScript preferences for functional code, precise inference, domain modeling, and explicit failures. Use when writing, refactoring, or reviewing .ts or .tsx files.
+paths: ["**/*.ts", "**/*.tsx"]
+disable-model-invocation: true
 ---
 
 ## Rules
@@ -26,16 +28,16 @@ description: Apply personal TypeScript preferences for functional code, precise 
 
 Applies to TypeScript implementation and domain types. Use the task's domain invariants and existing API contracts to choose representations. Project setup, application architecture, and testing strategy remain outside this skill.
 
-When available, use `project-hygiene` for compiler and diagnostic policy, module ownership, initialization, and Node type-stripping compatibility; use `principle-test-capabilities` for behavioral evidence and test composition. Resolve companion skills by name through host discovery.
+For behavioral evidence or test composition, read [Test Capabilities](../principle-test-capabilities/SKILL.md) in full and follow its applicable guidance. For compiler and diagnostic policy, module ownership, initialization, or Node type-stripping compatibility, read and follow the optional external `project-hygiene` skill when available through a project/host reference with a stated relative base; otherwise report that guidance as unavailable.
 
 ## Patterns
 
-| Decision | Default |
-| --- | --- |
-| Variants | Put each state's required fields in its own discriminated member; handle variants exhaustively. |
-| Shape checks | Use `satisfies` to check compatibility while retaining useful inference. |
-| External data | Validate `unknown` once into a domain type; establish invariants before branding. |
-| Absence | Use optional fields for simple absence; use a union when the reason changes caller behavior. |
+| Decision      | Default                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------- |
+| Variants      | Put each state's required fields in its own discriminated member; handle variants exhaustively. |
+| Shape checks  | Use `satisfies` to check compatibility while retaining useful inference.                        |
+| External data | Validate `unknown` once into a domain type; establish invariants before branding.               |
+| Absence       | Use optional fields for simple absence; use a union when the reason changes caller behavior.    |
 
 ## Gotchas
 

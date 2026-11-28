@@ -16,6 +16,6 @@ Make the compiler reject impossible states, mismatched semantic values, and unha
 
 Verify important rejected combinations with compile-time checks. Static completeness does not establish runtime validity or visual correctness.
 
-For TypeScript syntax, see the **typescript-best-practices** skill.
+For TypeScript syntax decisions, read [TypeScript Best Practices](../typescript-best-practices/SKILL.md) in full and follow its applicable guidance.
 
-For compiler and analyzer policy or intentional rejection tests, use `project-hygiene` when available, resolved by name through host discovery. Domain representation decisions remain here.
+For compiler and analyzer policy or intentional rejection tests, read and follow the optional external `project-hygiene` skill when available through a project/host reference with a stated relative base; otherwise report that guidance as unavailable. Domain representation decisions remain here.

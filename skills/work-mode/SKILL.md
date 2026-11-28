@@ -1,6 +1,7 @@
 ---
 name: work-mode
 description: Recover intent, decisions, constraints, and authorization from a prompt, conversation, or session evidence; select a playbook and carry scoped work through completion. Use when starting or resuming agent work through setup, brainstorming, specification, planning, task creation, execution, bounded prototypes, codebase reviews, or retrospectives, with specialist calls where needed.
+disable-model-invocation: true
 ---
 
 ## Rules
@@ -10,7 +11,7 @@ description: Recover intent, decisions, constraints, and authorization from a pr
 - Carry authorized work through execution and verification, whether acting directly or coordinating permitted subagents. A plan or delegation is not completion of an implementation request.
 - Keep evidence, interpretation, proposed choices, accepted decisions, implementation, and verification distinct. Preserve enough actual context for a fresh executor, rather than merely naming a skill or summarizing a conclusion.
 - Load the selected playbook and expertise for the decision at hand. Architecture, TypeScript, Effect, principles, and other standards stay in their own skills; honor the selected workflow's reading requirements without loading the whole library by default.
-- Before proposing or implementing a new variant, wrapper, component, service, adapter, or tool, select `principle-reuse-before-reinventing` through [skill routing](references/skill-routing.md) when available. Inspect and exercise the existing capability, try supported configuration and composition, and name the unmet requirement that justifies an addition. Keep this decision focused on the requested scope.
+- Before proposing or implementing a new variant, wrapper, component, service, adapter, or tool, read [Reuse Before Reinventing](../principle-reuse-before-reinventing/SKILL.md) in full and follow its guidance. Inspect and exercise the existing capability, try supported configuration and composition, and name the unmet requirement that justifies an addition. Keep this decision focused on the requested scope.
 
 ## Constraints
 
@@ -28,7 +29,7 @@ A prompt, an ongoing/previous conversation, or session evidence identifying work
 ## Workflow
 
 1. **Recover context.** Use [context intake](references/context-and-handoff.md) to establish outcome, scope, decisions/rationale, authorization, evidence, open questions, and the actual current state. Inspect sources to answer named questions. Continue independent work while a dependent decision is pending.
-2. **Choose the next work.** Use the table below, respecting an explicit playbook choice. If the request is already executable, select execution; do not force brainstorming, planning, setup or ticket creation first. Resolve external skills through [skill discovery](references/skill-routing.md).
+2. **Choose the next work.** Use the table below, respecting an explicit playbook choice. If the request is already executable, select execution; do not force brainstorming, planning, setup or ticket creation first. Read and follow selected specialist entrypoints through the relative pack links in [skill routing](references/skill-routing.md).
 3. **Execute and follow through.** Read only the selected playbook(s) and their required resources. Invoke specialists at the step that needs them using the [call-and-return instructions](references/skill-routing.md#call-and-return-within-a-playbook), consume the result, and resume the owning playbook. This need not create a separate agent or chat. Use [coordination](references/coordination.md) when handing off or delegating. Evaluate transitions against the recovered current outcome and authorization, including explicit scope changes: continue when already covered, propose genuinely new work otherwise. A completed playbook is a milestone when the user authorized a larger outcome.
 4. **Close accurately.** Verify the actual result against the selected scope. End at completion, a genuine blocker, or a user decision; state which one. Preserve continuation context in the existing project record or a concise handoff when another executor needs it.
 

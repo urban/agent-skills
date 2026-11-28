@@ -3,4 +3,4 @@ interface:
   short_description: "Iterate on UI design and assess implementation fidelity"
   default_prompt: "Use $interface-first to operate the actual UI, compare the requested design or fidelity change, and return scoped findings and evidence."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

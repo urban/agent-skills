@@ -1,6 +1,7 @@
 ---
 name: retrospective
 description: Learn from completed development work using conversations, session records, tool results, diffs, checks, handoffs, and feedback. Use when asked for a retrospective or lessons about execution, coordination, tools, or guidance; return prioritized, evidence-backed improvements.
+disable-model-invocation: true
 ---
 
 ## Rules
@@ -26,17 +27,17 @@ Principles are required inputs; select other standards only for the cause being 
 
 | Standard | Read when |
 | --- | --- |
-| `architecture` | Module depth, state ownership, contracts, dependencies, or composition need examination. |
-| `typescript-best-practices` | TypeScript readability, domain representations, inference, or failures matter. |
-| `project-hygiene` | Module ownership, initialization, compiler or analyzer policy, or diagnostics matter in any language. |
-| `effect-best-practices` | Effect capability, lifetime, failure, replay, or evidence decisions matter. |
-| `principle-test-capabilities` | Test boundaries, production composition, substitute fidelity, or verification cost matters. |
+| [architecture](../architecture/SKILL.md) | Module depth, state ownership, contracts, dependencies, or composition need examination. |
+| [typescript-best-practices](../typescript-best-practices/SKILL.md) | TypeScript readability, domain representations, inference, or failures matter. |
+| Optional external `project-hygiene` | Module ownership, initialization, compiler or analyzer policy, or diagnostics matter in any language. |
+| [effect-best-practices](../effect-best-practices/SKILL.md) | Effect capability, lifetime, failure, replay, or evidence decisions matter. |
+| [principle-test-capabilities](../principle-test-capabilities/SKILL.md) | Test boundaries, production composition, substitute fidelity, or verification cost matters. |
 
-Resolve these skill names to their actual `SKILL.md` through host discovery or the available library inventory, rather than assuming a category or absolute path. Inspect directory entries and resolve symlinks before reporting a skill missing; a file search that skips symlinked directories is not an availability check. Read the selected entrypoints and only their applicable leaves. Use additional project-specific skills where relevant; verify API facts against installed guidance/source when those facts affect a recommendation.
+Read the selected linked entrypoints in full and follow their applicable guidance and required leaves. Links resolve relative to this file within the installed pack, including when invocation metadata hides a skill from the catalog. Inspect linked files and symlinked directories before reporting a skill missing. For the optional external skill, use an available project/host reference with a stated relative base; report unavailable guidance and its effect. Use additional project-specific skills where relevant; verify API facts against installed guidance/source when those facts affect a recommendation.
 
 ## Workflow
 
-1. **Establish scope and read principles.** Read project instructions. Discover all skill directories named `principle-*` and catalog entries whose skill name starts with `principle-`, across available sibling skill libraries and category folders. Include symlinked skill directories and resolve their actual files. Use host discovery and bounded filesystem inventory; do not stop at this skill's immediate parent or a hard-coded list. Read each complete `SKILL.md` and all its bundled instructional resources, following local instruction links. Metadata, excerpts, summaries, or a prior agent's account do not substitute for full reads. Deduplicate aliases, not distinct principles. If output is truncated, retrieve the remainder. Name inaccessible material as a gap; do not claim the required principle reading is complete while anything remains unread.
+1. **Establish scope and read principles.** Read project instructions. Discover all sibling skill directories named `principle-*` in this pack and additional available principle skills through project/host references with stated relative bases, including catalog entries whose skill name starts with `principle-`. Include symlinked skill directories and resolve their actual files. Use host discovery and bounded filesystem inventory; do not stop at this skill's immediate parent or a hard-coded list. Read each complete `SKILL.md` and all its bundled instructional resources, following local instruction links. Metadata, excerpts, summaries, or a prior agent's account do not substitute for full reads. Deduplicate aliases, not distinct principles. If output is truncated, retrieve the remainder. Name inaccessible material as a gap; do not claim the required principle reading is complete while anything remains unread.
 2. **Frame the completed work.** Identify the intended result, constraints, available evidence, and actual outcome. Sketch only the sequence needed to explain consequential decisions. Separate a completed slice from unfinished work and name missing history.
 3. **Find recurring effort and effective practices.** Trace orientation, information access, editing, feedback, diagnosis, verification, coordination, and human steering. Look for repeated rediscovery, misleading examples, expensive/noisy tools, unnecessary waits or handoffs, setup/reset friction, and repeated checks without a relevant change. Retain what helped; do not invent velocity measurements.
 4. **Explain causes.** Distinguish symptoms from causes and observations from hypotheses. Inspect relevant code, commands, configuration, or guidance where needed. Check whether a useful capability already exists but was undiscoverable or unwired before recommending a replacement. Prefer a few grounded proposals over speculative process redesign.

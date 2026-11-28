@@ -1,6 +1,6 @@
 # Testing
 
-When available, use `principle-test-capabilities` for general test-boundary and evidence decisions, resolving it by name through host discovery. This topic specializes those decisions for Effect ownership, interruption, layer sharing, and generated evaluations.
+For general test-boundary and evidence decisions, read [Test Capabilities](../../principle-test-capabilities/SKILL.md) in full and follow its applicable guidance. This topic specializes those decisions for Effect ownership, interruption, layer sharing, and generated evaluations.
 
 Exercise caller-visible behavior through the closest useful public composition. Replace genuine external uncertainty rather than every collaborator. A fake should preserve the ordering, uniqueness, transactions, failure, or cancellation semantics relevant to the claim; omitted behavior remains unproven.
 

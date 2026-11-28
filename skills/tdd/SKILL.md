@@ -1,6 +1,7 @@
 ---
 name: tdd
 description: Run deliberately selected red-green-refactor cycles for Effect services and public APIs. Use when the user explicitly requests TDD/test-first work, or a bug has an obvious cheap local regression target; ordinary feature work does not automatically require this mode.
+disable-model-invocation: true
 ---
 
 ## Rules
@@ -32,16 +33,16 @@ In scope: deliberate red-green-refactor work, cheap behavior-first regression te
 
 Out of scope: universal test-first mandates, implementation-detail tests, coverage targets, broad benchmarking, and creating an expensive test environment for a small fix.
 
-When available, use `principle-test-capabilities` for test boundaries, production composition, substitute fidelity, and evidence selection; this skill owns the selected red-green-refactor cycle. Resolve the companion skill by name through host discovery.
+For test boundaries, production composition, substitute fidelity, or evidence selection, read [Test Capabilities](../principle-test-capabilities/SKILL.md) in full and follow its applicable guidance. This skill owns the selected red-green-refactor cycle.
 
 Read only the reference owning the current question:
 
-| Question | Reference |
-| --- | --- |
-| Does this test establish behavior? | [Test quality](references/test-quality.md) |
-| Which dependencies may be replaced? | [Mocking boundaries](references/mocking-boundaries.md) |
-| Which cleanup is useful after green? | [Refactoring signals](references/refactoring-signals.md) |
-| Is the interface making tests unnecessarily hard? | [Interface design](references/interface-design.md) |
+| Question                                          | Reference                                                |
+| ------------------------------------------------- | -------------------------------------------------------- |
+| Does this test establish behavior?                | [Test quality](references/test-quality.md)               |
+| Which dependencies may be replaced?               | [Mocking boundaries](references/mocking-boundaries.md)   |
+| Which cleanup is useful after green?              | [Refactoring signals](references/refactoring-signals.md) |
+| Is the interface making tests unnecessarily hard? | [Interface design](references/interface-design.md)       |
 
 ## Workflow
 

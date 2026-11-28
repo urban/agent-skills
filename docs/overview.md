@@ -66,7 +66,7 @@ Create only the directories a skill needs. A short skill can be one `SKILL.md`. 
 | Shared principle skill     | The same durable judgment applies across capabilities and deserves a stable name.                                                                       | `skills/principle-<name>/SKILL.md`                        |
 | Reference or topic         | Supporting detail needs conditional reading, without independent invocation.                                                                            | The owning skill's `references/` or `topics/`             |
 
-## Rules
+## Authoring choices
 
 - Keep each skill focused on one coherent responsibility. Multiple steps alone do not justify a separate playbook or skill.
 - Put discovery triggers in the frontmatter `description`; put scope, core guidance, and conditional reading links in `SKILL.md`.
@@ -93,7 +93,7 @@ The owning `SKILL.md` links each playbook with a selection condition. Skills and
 
 Put call-and-return instructions **within the playbook**, at the step that needs a specialist:
 
-1. **Call with context and an expected result.** Recover the user goal, current state, settled choices/rationale, authorization, relevant source/target references and the concrete question. Discover and read the specialist's entrypoint and selected resources. Naming it does not load it.
+1. **Call with context and an expected result.** Recover the user goal, current state, settled choices/rationale, authorization, relevant source/target references and the concrete question. Read the specialist's linked entrypoint and selected resources. Naming it does not load it.
 2. **Apply the specialist procedure.** The specialist owns its domain procedure and records. Return actual decision/approval state, source/revision/artifact references, evidence, simulations/limits, unresolved questions and next implications, proportional to the assignment. Reuse existing owning records.
 3. **Consume the result and resume.** The calling playbook retains ownership of the original outcome, incorporates the result, resolves remaining dependencies, and continues integration/verification or other work within existing authorization. A specialist's completed assignment is intermediate when broader work was requested. Passing checks, a successful prototype and silence grant no new authority; preserve settled approval without another ceremony.
 
@@ -101,7 +101,27 @@ This is instruction-level composition, not inherently a separate agent, chat or 
 
 For example, Work Mode planning calls Interface First to resolve one UI flow using actual application components, consumes its proposed/accepted design, scoped feedback, evidence and open decisions, then finishes planning scope and dependencies. During execution, Work Mode calls Interface First for fidelity against an accepted target, consumes findings or authorized refinements, then resumes production integration and verification. Interface First is also directly usable for a UI iteration or fidelity assessment, with no Work Mode prerequisite; overall production completion stays with the workflow that owns it.
 
-Use relative links for bundled files. Resolve separate skills by name through host discovery; do not assume separate installations are siblings. Make required dependencies clear and handle unavailable capabilities explicitly. Naming a file or skill does not load it: instruct the agent to read the applicable entrypoint or leaf.
+## Explicit activation and portable composition
+
+The skills are installed together as a pack with sibling folders. Every skill disables implicit invocation through `disable-model-invocation: true` in its frontmatter and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. A user selects an entry skill; that skill can explicitly call another when its expertise is needed. Work Mode is a convenient coordinator, and each specialist also works directly.
+
+Calls use relative links, resolved from the file containing the link. From `work-mode/SKILL.md`, Interface First is `../interface-first/SKILL.md`. From `work-mode/playbooks/planning.md`, it is `../../interface-first/SKILL.md`. The pack can move without changing either reference. Naming or linking the skill alone does not load it; the call tells the agent to read and follow its instructions.
+
+For example, a step in Work Mode's planning playbook can say:
+
+> When an interaction decision blocks planning, read [Interface First](../skills/interface-first/SKILL.md) in full and follow its design procedure. Supply the current interface, settled choices, open question, and permitted edits. Incorporate its result, evidence, and remaining decisions, then resume planning.
+
+The link above is relative to this overview; the equivalent link inside the playbook uses `../../interface-first/SKILL.md`.
+
+Delegate briefs identify the pack relative to the worker's working directory, then identify selected files relative to that pack. For a pack installed in a project's `.agents/skills/`, a brief could say:
+
+```text
+Pack base relative to your project working directory: .agents/skills/
+Before working, read work-mode/SKILL.md and work-mode/playbooks/execute.md
+relative to that base, then follow them for this assignment.
+```
+
+The brief includes the assignment and relevant context as well as these reading instructions. Neither directory placement nor a parent's loaded skills automatically supplies a delegate's instructions. Optional external skills use project/host references with a stated relative base; unavailable guidance is reported with its effect on the task.
 
 ## Constraints and gotchas
 

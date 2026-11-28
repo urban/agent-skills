@@ -1,6 +1,7 @@
 ---
 name: principle-reuse-before-reinventing
 description: Inspect and exercise existing capabilities before adding variants, wrappers, components, services, adapters, or tooling. Use when deciding whether to reuse, configure, recompose, extend, or replace an existing capability.
+disable-model-invocation: true
 ---
 
 # Reuse Before Reinventing
