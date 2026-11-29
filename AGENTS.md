@@ -46,6 +46,8 @@ Preserve unrelated metadata. Descriptions explain when a caller should select a 
 
 ## Validation
 
-- Run `uv run scripts/check-skills.py` after changing skills or their metadata. It checks YAML, names, explicit-only policies, portable local links, and local heading fragments across the library and documentation.
-- When the checker changes, run `uv run --with pyyaml python -m unittest discover -s tests`.
+- Use TypeScript and Node.js for project tooling; do not add Python scripts.
+- Run `pnpm run check-frontmatter` after changing skills or their metadata. It checks YAML, names, and explicit-only policies in skill frontmatter and host configuration.
+- Run `pnpm run check-markdown-links` after changing Markdown files. It checks portable local links and local heading fragments across the library and documentation.
+- When a checker changes, run `pnpm run typecheck` and its focused tests (`pnpm run test:frontmatter` or `pnpm run test:markdown-links`).
 - Run affected executable helpers and their focused tests when their behavior changes. Assess instruction quality with proportionate behavioral evidence; static checks do not establish agent or host behavior.

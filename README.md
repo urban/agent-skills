@@ -141,6 +141,31 @@ Improve these instructions from experience. When a compiler check, test, or scri
 
 See the [overview](docs/overview.md) for the library's structure, design rationale, and examples of how skills call one another and resume work.
 
+## Releases
+
+Releases version the whole skill pack. Run `pnpm install --frozen-lockfile`, then `pnpm run changeset` to
+record a change. Merging changesets into `main` opens a version pull request;
+merging that pull request creates a Git tag and GitHub release with release notes.
+See the [release guide](.changeset/README.md) for bump choices and GitHub setup.
+
+## Development checks
+
+CI checks skill metadata, Markdown links, and release tooling in separate
+jobs. With Node.js 22.6 or newer and dependencies installed, run:
+
+```sh
+pnpm run check-frontmatter
+pnpm run check-markdown-links
+pnpm run typecheck
+pnpm test
+```
+
+The frontmatter checker uses Effect Schema and YAML to validate skill frontmatter
+and explicit activation policies in host configuration. A separate Markdown link
+checker validates portable local links and heading fragments. Node runs the
+TypeScript checkers directly with `--experimental-strip-types`; type checking runs
+separately. Instruction quality still requires review.
+
 ## License
 
 Released under the [MIT License](LICENSE).

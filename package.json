@@ -1,0 +1,38 @@
+{
+  "name": "@urban/agent-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable agent skills for principled development and repeatable workflows",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/urban/agent-skills.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": "^22.19.0 || ^24.0.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "changeset": "changeset",
+    "version": "changeset version && node scripts/sync-version.mjs",
+    "check-version": "node scripts/sync-version.mjs --check",
+    "check-frontmatter": "node --experimental-strip-types scripts/check-frontmatter.ts",
+    "check-markdown-links": "node --experimental-strip-types scripts/check-markdown-links.ts",
+    "typecheck": "tsc --noEmit",
+    "test:frontmatter": "vitest run tests/check-frontmatter.test.ts",
+    "test:markdown-links": "vitest run tests/check-markdown-links.test.ts",
+    "test:release": "vitest run tests/release.test.mjs",
+    "test": "pnpm run test:frontmatter && pnpm run test:markdown-links && pnpm run test:release"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/cli": "^2.30.0",
+    "@effect/platform-node": "^4.1.7",
+    "@effect/vitest": "^4.1.7",
+    "@types/node": "^22.20.7",
+    "effect": "^4.1.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
