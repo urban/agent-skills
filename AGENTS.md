@@ -9,6 +9,7 @@ This repository is a library of skills that follow the [Agent Skills spec](https
 - Separate `Rules` from `Constraints`. Use `Gotchas` for consequential failure patterns. Knowledge skills teach decisions without inventing workflows or deliverables.
 - Keep workflow-wide invariants in the owning entrypoint and task-specific sequencing in its playbooks. Give each contract one owner and reference it instead of maintaining competing copies.
 - Keep guidance local until the same consequential judgment has demonstrated use across capabilities and deserves a stable name. Promote that judgment to a `principle-<name>` skill; retain domain-specific examples and exceptions with their owner.
+- Keep shared principle entrypoints compact enough for full reading. Retain essential judgments and limits there; move supporting detail to conditional resources.
 - Prefer architecture, types, lint, tests, or scripts when they can prevent a recurring mistake. Behavioral checks must test useful outcomes rather than prescribed wording.
 - Keep the README concise and human-facing. Human documentation explains the library independently of these agent instructions; neither refers readers to the other as its authority.
 

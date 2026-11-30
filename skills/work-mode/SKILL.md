@@ -10,8 +10,7 @@ disable-model-invocation: true
 - Enter at the current decision. A previous design, experiment, or review may already supply its prerequisites; do not restart discovery or require every lifecycle stage.
 - Carry authorized work through execution and verification, whether acting directly or coordinating permitted subagents. A plan or delegation is not completion of an implementation request.
 - Keep evidence, interpretation, proposed choices, accepted decisions, implementation, and verification distinct. Preserve enough actual context for a fresh executor, rather than merely naming a skill or summarizing a conclusion.
-- Load the selected playbook and expertise for the decision at hand. Architecture, TypeScript, Effect, principles, and other standards stay in their own skills; honor the selected workflow's reading requirements without loading the whole library by default.
-- Before proposing or implementing a new variant, wrapper, component, service, adapter, or tool, read [Reuse Before Reinventing](../principle-reuse-before-reinventing/SKILL.md) in full and follow its guidance. Inspect and exercise the existing capability, try supported configuration and composition, and name the unmet requirement that justifies an addition. Keep this decision focused on the requested scope.
+- Read the shared principles in full as required below. Select other expertise and playbooks by the current decision; their guidance stays with its owning skill.
 
 ## Constraints
 
@@ -25,6 +24,22 @@ disable-model-invocation: true
 ## Requirements
 
 A prompt, an ongoing/previous conversation, or session evidence identifying work to recover. Use relevant project instructions, owning artifacts, current code, prior decisions, and tools when available. Name inaccessible history and its effect; do not invent it. No new document pack, tracker, or handoff file is required.
+
+## Principles
+
+Before selecting a playbook or proposing work, discover every sibling `principle-*` skill folder in this pack, including symlinks. Read each complete `SKILL.md` and follow its applicable guidance; do not filter these entrypoint reads by perceived relevance.
+
+Reuse full reads still available in the current context. Summaries and metadata do not substitute for the text; retrieve truncated portions and report inaccessible guidance. Supporting resources remain conditional unless the selected procedure requires broader reading.
+
+**Core**
+
+- [Reuse Before Reinventing](../principle-reuse-before-reinventing/SKILL.md)
+- [Layers All the Way Down](../principle-layers-all-the-way-down/SKILL.md)
+
+**Architecture**
+
+- [Type System Discipline](../principle-type-system-discipline/SKILL.md)
+- [Test Capabilities](../principle-test-capabilities/SKILL.md)
 
 ## Workflow
 

@@ -7,11 +7,13 @@ A library of reusable instructions for working with coding agents, built around 
 **Principles guide decisions.** A useful principle explains a concrete tradeoff, when it applies, and where its limits are. It gives an agent a basis for judgment when the next step is not prescribed. For example:
 
 - [Reuse before reinventing](skills/principle-reuse-before-reinventing/SKILL.md): inspect and exercise existing capabilities before adding another implementation; explain the unmet requirement when something new is justified.
-- [Layers all the way down](skills/principle-layers-all-the-way-down/SKILL.md): build useful defaults from supported pieces that consumers can recompose when their needs differ.
+- [Layers all the way down](skills/principle-layers-all-the-way-down/SKILL.md): build useful specializations from supported primitives with explicit composition semantics and laws.
 - [Type system discipline](skills/principle-type-system-discipline/SKILL.md): represent valid states explicitly and let the compiler reject invalid combinations.
 - [Test capabilities](skills/principle-test-capabilities/SKILL.md): verify promised behavior through public contracts and real production composition.
 
 These shared principles work alongside domain-specific guidance and the commitments of your own project. They help agents exercise your judgment consistently while preserving settled decisions and their rationale.
+
+Work Mode and Architecture require reading every shared principle entrypoint in full. Supporting resources remain conditional unless a selected procedure requires broader reading.
 
 ## Work Mode
 

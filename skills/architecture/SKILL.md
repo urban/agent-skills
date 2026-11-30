@@ -4,6 +4,22 @@ description: Design framework-neutral TypeScript architecture around deep domain
 disable-model-invocation: true
 ---
 
+## Principles
+
+Before selecting a playbook or proposing work, discover every sibling `principle-*` skill folder in this pack, including symlinks. Read each complete `SKILL.md` and follow its applicable guidance; do not filter these entrypoint reads by perceived relevance.
+
+Reuse full reads still available in the current context. Summaries and metadata do not substitute for the text; retrieve truncated portions and report inaccessible guidance. Supporting resources remain conditional unless the selected procedure requires broader reading.
+
+**Core**
+
+- [Reuse Before Reinventing](../principle-reuse-before-reinventing/SKILL.md)
+- [Layers All the Way Down](../principle-layers-all-the-way-down/SKILL.md)
+
+**Architecture**
+
+- [Type System Discipline](../principle-type-system-discipline/SKILL.md)
+- [Test Capabilities](../principle-test-capabilities/SKILL.md)
+
 ## Rules
 
 - Preserve correctness, safety, and debuggability first; then follow established project architecture, improve the local design, and avoid unrelated migrations.
@@ -43,7 +59,7 @@ Does not cover:
 - test-level selection and mocking policy
 - framework-specific API syntax or a step-by-step architecture migration
 
-For test boundaries, substitutes, or evidence for architectural guarantees, read [Test Capabilities](../principle-test-capabilities/SKILL.md) in full and follow its applicable guidance. For compiler and analyzer policy, imports, exports, or module initialization, read and follow the optional external `project-hygiene` skill when available through a project/host reference with a stated relative base; otherwise report that guidance as unavailable.
+For test boundaries, substitutes, or evidence for architectural guarantees, follow Test Capabilities and read its relevant supporting resources. For compiler and analyzer policy, imports, exports, or module initialization, read and follow the optional external `project-hygiene` skill when available through a project/host reference with a stated relative base; otherwise report that guidance as unavailable.
 
 Decision inputs:
 
