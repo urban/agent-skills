@@ -178,6 +178,15 @@ checker validates portable local links and heading fragments. Node runs the
 TypeScript checkers directly with `--experimental-strip-types`; type checking runs
 separately. Instruction quality still requires review.
 
+## Inspiration
+
+This project was inspired by the approaches and agent skills in:
+
+- [Cursor's pstack plugin](https://github.com/cursor/plugins/tree/main/pstack)
+- [Matt Pocock's skills](https://github.com/mattpocock/skills)
+- [Addy Osmani's agent skills](https://github.com/addyosmani/agent-skills/)
+- [Kuncheng's Vision](https://github.com/kunchenguid/vision)
+
 ## License
 
 Released under the [MIT License](LICENSE).
