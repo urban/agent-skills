@@ -50,6 +50,18 @@ Interface First owns UI design iteration and comparison with accepted designs.
 
 [Retrospective](skills/retrospective/SKILL.md) is a standalone skill for learning from actual development work and improving tools, guidance, coordination, and execution. It returns a prioritized improvement backlog grounded in session evidence. Work Mode calls it through the routing playbook above when needed.
 
+### Understand an application
+
+Use these skills directly for read-only investigation or a conversational walkthrough. They inspect existing evidence without running the application or its tests.
+
+| Skill | What it helps you understand |
+| --- | --- |
+| [How](skills/how/SKILL.md) | How behavior happens through composition, information flow, state ownership, contracts, seams, and failure paths. |
+| [Why](skills/why/SKILL.md) | The recorded and inferred rationale behind design decisions, their tradeoffs, and known unknowns. |
+| [Teach](skills/teach/SKILL.md) | How the application is built and why, through progressive diagrams and conversation tailored to your task and familiarity. |
+
+Teach calls How, Why, or both as needed, then helps you zoom between the larger system and relevant implementation details. How and Why also return useful findings and analytical diagrams independently.
+
 ### Common paths through the work
 
 Start where your task is now. These are example paths; preparation, specification, planning, and task creation are selected when needed. Transitions continue within the scope you authorized.

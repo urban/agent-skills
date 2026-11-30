@@ -1,0 +1,5 @@
+interface:
+  display_name: "How"
+  short_description: "Trace application architecture and information flow"
+policy:
+  allow_implicit_invocation: false
