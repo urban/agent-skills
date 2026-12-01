@@ -9,6 +9,7 @@ This repository is a library of skills that follow the [Agent Skills spec](https
 - Separate `Rules` from `Constraints`. Use `Gotchas` for consequential failure patterns. Knowledge skills teach decisions without inventing workflows or deliverables.
 - Keep workflow-wide invariants in the owning entrypoint and task-specific sequencing in its playbooks. Give each contract one owner and reference it instead of maintaining competing copies.
 - Keep guidance local until the same consequential judgment has demonstrated use across capabilities and deserves a stable name. Promote that judgment to a `principle-<name>` skill; retain domain-specific examples and exceptions with their owner.
+- Keep shared principle entrypoints compact enough for full reading. Retain essential judgments and limits there; move supporting detail to conditional resources.
 - Prefer architecture, types, lint, tests, or scripts when they can prevent a recurring mistake. Behavioral checks must test useful outcomes rather than prescribed wording.
 - Keep the README concise and human-facing. Human documentation explains the library independently of these agent instructions; neither refers readers to the other as its authority.
 
@@ -46,6 +47,8 @@ Preserve unrelated metadata. Descriptions explain when a caller should select a 
 
 ## Validation
 
-- Run `uv run scripts/check-skills.py` after changing skills or their metadata. It checks YAML, names, explicit-only policies, portable local links, and local heading fragments across the library and documentation.
-- When the checker changes, run `uv run --with pyyaml python -m unittest discover -s tests`.
+- Use TypeScript and Node.js for project tooling; do not add Python scripts.
+- Run `pnpm run check-frontmatter` after changing skills or their metadata. It checks YAML, names, and explicit-only policies in skill frontmatter and host configuration.
+- Run `pnpm run check-markdown-links` after changing Markdown files. It checks portable local links and local heading fragments across the library and documentation.
+- When a checker changes, run `pnpm run typecheck` and its focused tests (`pnpm run test:frontmatter` or `pnpm run test:markdown-links`).
 - Run affected executable helpers and their focused tests when their behavior changes. Assess instruction quality with proportionate behavioral evidence; static checks do not establish agent or host behavior.

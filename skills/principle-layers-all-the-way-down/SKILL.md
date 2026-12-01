@@ -1,6 +1,6 @@
 ---
 name: principle-layers-all-the-way-down
-description: Build opinionated defaults from supported, recomposable pieces. Use when designing reusable capabilities, application layers, UI components, or styling systems, especially when a higher-level default almost fits.
+description: Build useful specializations from supported primitives with explicit composition semantics. Use when designing reusable capabilities, APIs, application layers, UI components, or styling systems, especially when a default almost fits.
 disable-model-invocation: true
 ---
 
@@ -8,30 +8,32 @@ disable-model-invocation: true
 
 ## Rules
 
-- Design opinionated defaults for the common 80%; chasing 100% produces sprawling configuration. Treat 80% as a design heuristic, not a coverage quota.
-- Assemble higher-level capabilities from the same supported lower-level pieces consumers can use. Keep those pieces independently composable and replaceable through explicit contracts.
+- Provide opinionated defaults for common needs; treat 80% as a heuristic, not a quota.
+- Build specializations as policy, restrictions, or defaults over the same supported primitives consumers can recompose. Avoid privileged wiring.
+- Define meaningful combination and transformation operations. Keep results composable and useful conversions explicit where the domain supports them.
+- State consequential laws and their conditions: which groupings, neutral values, or transformations preserve which observable behavior.
 
 ## Constraints
 
 - Preserve invariants when recomposing. Expose failure, state, cancellation, and lifetime obligations wherever correct composition depends on them.
-- Publish deliberate building blocks; private implementation details need not become public APIs.
+- Expose deliberate semantic building blocks; keep private coordination encapsulated. Each primitive can itself be a deep module.
+- Generalize for demonstrated variation. Ordinary functions, terminal results, and local specializations remain valid; no actor model, service, or layer count is required.
 
 ## Knowledge Boundaries
 
-Applies across application capabilities, runtime assembly, UI components, and foundational, semantic, and component tokens; no particular framework or layer count is required.
+Applies across APIs, application capabilities, UI, and styling. Behavior stays with its capability owner; runtime assembly selects implementations and lifetimes.
 
 ## Patterns
 
-Use the default when it fits. When supported configuration is insufficient, step down a layer, rearrange its building blocks, and add custom code or layers for the remaining need.
+Use the default when it fits. Otherwise, recompose supported pieces and add custom behavior for the remaining need.
 
-Test: can consumers replace the default arrangement through supported pieces without copying its implementation or breaking its guarantees?
+Test: can consumers replace the default arrangement through supported pieces, use the result in a larger composition where meaningful, and explain which guarantees remain true?
 
-When choosing executable evidence for that guarantee, read [Test Capabilities](../principle-test-capabilities/SKILL.md) in full and follow its applicable guidance. Exercise the relevant production composition rather than replacing each layer with a mock.
+For evidence of recomposition or a promised law, read [Test Capabilities](../principle-test-capabilities/SKILL.md) in full and follow its applicable guidance.
 
 ## Gotchas
 
 - Special-case flags obscure the default; offer recomposition for divergent requirements.
-- Privileged default wiring forces forks; build defaults through supported contracts.
 - Mere forwarding adds navigation; keep layers that contribute behavior, policy, or useful control.
-- Matching types can conceal incompatible behavior; preserve semantic guarantees when swapping pieces.
+- Matching types do not establish behavioral compatibility. Associativity permits regrouping, not reordering, and does not establish idempotence or concurrency safety.
 - Custom compositions can bypass safety; keep invariant enforcement with its owning capability.

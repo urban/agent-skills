@@ -7,11 +7,13 @@ A library of reusable instructions for working with coding agents, built around 
 **Principles guide decisions.** A useful principle explains a concrete tradeoff, when it applies, and where its limits are. It gives an agent a basis for judgment when the next step is not prescribed. For example:
 
 - [Reuse before reinventing](skills/principle-reuse-before-reinventing/SKILL.md): inspect and exercise existing capabilities before adding another implementation; explain the unmet requirement when something new is justified.
-- [Layers all the way down](skills/principle-layers-all-the-way-down/SKILL.md): build useful defaults from supported pieces that consumers can recompose when their needs differ.
+- [Layers all the way down](skills/principle-layers-all-the-way-down/SKILL.md): build useful specializations from supported primitives with explicit composition semantics and laws.
 - [Type system discipline](skills/principle-type-system-discipline/SKILL.md): represent valid states explicitly and let the compiler reject invalid combinations.
 - [Test capabilities](skills/principle-test-capabilities/SKILL.md): verify promised behavior through public contracts and real production composition.
 
 These shared principles work alongside domain-specific guidance and the commitments of your own project. They help agents exercise your judgment consistently while preserving settled decisions and their rationale.
+
+Work Mode and Architecture require reading every shared principle entrypoint in full. Supporting resources remain conditional unless a selected procedure requires broader reading.
 
 ## Work Mode
 
@@ -49,6 +51,22 @@ Interface First owns UI design iteration and comparison with accepted designs.
 ### Retrospective
 
 [Retrospective](skills/retrospective/SKILL.md) is a standalone skill for learning from actual development work and improving tools, guidance, coordination, and execution. It returns a prioritized improvement backlog grounded in session evidence. Work Mode calls it through the routing playbook above when needed.
+
+### Writing with Agents
+
+[Writing with Agents](skills/writing-with-agents/SKILL.md) helps develop and revise notes and drafts. It covers [outlining](skills/writing-with-agents/playbooks/outlining.md), [atomicity](skills/writing-with-agents/principles/atomicity.md), [refactoring notes](skills/writing-with-agents/playbooks/refactoring-notes.md), and [plain writing](skills/writing-with-agents/principles/plain-writing.md) following ISO 24495-1:2023. [Progressive disclosure](skills/writing-with-agents/principles/progressive-disclosure.md) guides executive briefs and business proposals from high-level context and the main point into supporting detail.
+
+### Understand an application
+
+Use these skills directly for read-only investigation or a conversational walkthrough. They inspect existing evidence without running the application or its tests.
+
+| Skill | What it helps you understand |
+| --- | --- |
+| [How](skills/how/SKILL.md) | How behavior happens through composition, information flow, state ownership, contracts, seams, and failure paths. |
+| [Why](skills/why/SKILL.md) | The recorded and inferred rationale behind design decisions, their tradeoffs, and known unknowns. |
+| [Teach](skills/teach/SKILL.md) | How the application is built and why, through progressive diagrams and conversation tailored to your task and familiarity. |
+
+Teach calls How, Why, or both as needed, then helps you zoom between the larger system and relevant implementation details. How and Why also return useful findings and analytical diagrams independently.
 
 ### Common paths through the work
 
@@ -140,6 +158,40 @@ These skills encode opinionated working preferences. Read them, keep the judgmen
 Improve these instructions from experience. When a compiler check, test, or script can prevent a recurring mistake, prefer that enforcement over another reminder.
 
 See the [overview](docs/overview.md) for the library's structure, design rationale, and examples of how skills call one another and resume work.
+
+## Releases
+
+Releases version the whole skill pack. Run `pnpm install --frozen-lockfile`, then `pnpm run changeset` to
+record a change. Merging changesets into `main` opens a version pull request;
+merging that pull request creates a Git tag and GitHub release with release notes.
+See the [release guide](.changeset/README.md) for bump choices and GitHub setup.
+
+## Development checks
+
+CI checks skill metadata, Markdown links, and release tooling in separate
+jobs. With Node.js 22.6 or newer and dependencies installed, run:
+
+```sh
+pnpm run check-frontmatter
+pnpm run check-markdown-links
+pnpm run typecheck
+pnpm test
+```
+
+The frontmatter checker uses Effect Schema and YAML to validate skill frontmatter
+and explicit activation policies in host configuration. A separate Markdown link
+checker validates portable local links and heading fragments. Node runs the
+TypeScript checkers directly with `--experimental-strip-types`; type checking runs
+separately. Instruction quality still requires review.
+
+## Inspiration
+
+This project was inspired by the approaches and agent skills in:
+
+- [Cursor's pstack plugin](https://github.com/cursor/plugins/tree/main/pstack)
+- [Matt Pocock's skills](https://github.com/mattpocock/skills)
+- [Addy Osmani's agent skills](https://github.com/addyosmani/agent-skills/)
+- [Kuncheng's Vision](https://github.com/kunchenguid/vision)
 
 ## License
 

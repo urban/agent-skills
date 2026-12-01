@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing with Agents"
+  short_description: "Develop notes and drafts in clear, natural language"
+policy:
+  allow_implicit_invocation: false
