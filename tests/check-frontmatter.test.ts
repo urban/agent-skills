@@ -49,7 +49,7 @@ it.effect("Effect YAML and Schema accept valid extended metadata and folded desc
     const fs = yield* FileSystem.FileSystem;
     const { root, entrypoint } = yield* fixture();
     yield* fs.writeFileString(entrypoint, valid.replace("description: A focused example.", "description: >\n  A focused\n  example.")
-      .replace("---\n#", "paths: [\"**/*.ts\", \"**/*.tsx\"]\nmetadata:\n  author: Urban\n---\n#"));
+      .replace("---\n#", "paths: [\"**/*.ts\", \"**/*.tsx\"]\nmetadata:\n  author: Example Author\n---\n#"));
     assert.deepStrictEqual((yield* check(root)).errors, []);
     const result = yield* cli(root);
     assert.strictEqual(result.status, 0, result.stderr);

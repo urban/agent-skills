@@ -52,6 +52,10 @@ Interface First owns UI design iteration and comparison with accepted designs.
 
 [Retrospective](skills/retrospective/SKILL.md) is a standalone skill for learning from actual development work and improving tools, guidance, coordination, and execution. It returns a prioritized improvement backlog grounded in session evidence. Work Mode calls it through the routing playbook above when needed.
 
+### Writing with Agents
+
+[Writing with Agents](skills/writing-with-agents/SKILL.md) helps develop and revise notes and drafts. It covers [outlining](skills/writing-with-agents/playbooks/outlining.md), [atomicity](skills/writing-with-agents/principles/atomicity.md), [refactoring notes](skills/writing-with-agents/playbooks/refactoring-notes.md), and [plain writing](skills/writing-with-agents/principles/plain-writing.md) following ISO 24495-1:2023. [Progressive disclosure](skills/writing-with-agents/principles/progressive-disclosure.md) guides executive briefs and business proposals from high-level context and the main point into supporting detail.
+
 ### Understand an application
 
 Use these skills directly for read-only investigation or a conversational walkthrough. They inspect existing evidence without running the application or its tests.

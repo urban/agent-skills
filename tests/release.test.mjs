@@ -84,7 +84,7 @@ it.effect("version preparation consumes a changeset, synchronizes metadata, and 
     succeeds(yield* run(dir, "git", ["-c", "core.hooksPath=/dev/null", "commit", "-m", "Version pack"]));
     assert.match(succeeds(yield* run(dir, "pnpm", ["run", "changeset", "tag"])), /New tag:.*v1\.2\.4/);
     assert.equal(succeeds(yield* run(dir, "git", ["tag", "--list"])).trim(), "v1.2.4");
-    assert.doesNotMatch(succeeds(yield* run(dir, "pnpm", ["run", "changeset", "tag"])), /New tag:/);
+    assert.ok(!/New tag:/.test(succeeds(yield* run(dir, "pnpm", ["run", "changeset", "tag"]))));
   }), 120_000);
 
 it.effect("version checks reject VERSION drift and allow synchronization", () =>
