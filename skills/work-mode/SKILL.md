@@ -1,6 +1,6 @@
 ---
 name: work-mode
-description: Recover intent, decisions, constraints, and authorization from a prompt, conversation, or session evidence; select a playbook and carry scoped work through completion. Use when starting or resuming agent work through setup, brainstorming, specification, planning, task creation, execution, bounded prototypes, codebase reviews, or retrospectives, with specialist calls where needed.
+description: Recover intent, decisions, constraints, and authorization from a prompt, conversation, or session evidence; select a playbook and carry scoped work through completion. Use when starting or resuming agent work through setup, brainstorming, specification, planning, task creation, execution, opening single or stacked PRs, bounded prototypes, codebase reviews, or retrospectives, with specialist calls where needed.
 disable-model-invocation: true
 ---
 
@@ -17,7 +17,8 @@ disable-model-invocation: true
 - Do not expand scope through a transition, create tickets automatically, or infer approval from silence, a saved artifact, passing checks, or prototype success.
 - Add human approval/checkpoint gates only when the user or explicit project requirements call for them. Keep a genuine unresolved prerequisite visible and block only its dependent work so independent authorized work can continue.
 - Do not ask again for approval already covering the work. Ask for a material unresolved decision or genuinely additional authorization; host and project permissions still apply.
-- Do not replace specialist workflows with a generic pipeline. Selected test-first cycles use `tdd`; UI design iteration and fidelity assessment use `interface-first`; process retrospectives use `retrospective`. Work Mode owns specification, general setup, planning, task creation, execution, codebase review and overall completion; decision records follow project conventions.
+- Do not replace specialist workflows with a generic pipeline. Selected test-first cycles use `tdd`; UI design iteration and fidelity assessment use `interface-first`; process retrospectives use `retrospective`. Work Mode owns specification, general setup, planning, task creation, execution, PR opening, codebase review and overall completion; decision records follow project conventions.
+- Open PRs only when requested, preserving the user's single-PR or stacked-PR choice. Opening ends with correctly opened PRs and verification evidence; it does not establish readiness to merge. PR monitoring, adversarial review, merging/shipping, release/deployment and autonomous delivery are outside this capability. Do not append opening to investigations or other playbooks automatically.
 - Do not require delegation or impose model, concurrency, worker-reuse, or scheduling policy over host/project rules. Local execution is valid.
 - Do not treat a source mention as access to its contents, a worker report as verified integration, or a missing tool as proof the underlying capability is absent.
 
@@ -44,7 +45,7 @@ Reuse full reads still available in the current context. Summaries and metadata 
 ## Workflow
 
 1. **Recover context.** Use [context intake](references/context-and-handoff.md) to establish outcome, scope, decisions/rationale, authorization, evidence, open questions, and the actual current state. Inspect sources to answer named questions. Continue independent work while a dependent decision is pending.
-2. **Choose the next work.** Use the table below, respecting an explicit playbook choice. If the request is already executable, select execution; do not force brainstorming, planning, setup or ticket creation first. Read and follow selected specialist entrypoints through the relative pack links in [skill routing](references/skill-routing.md).
+2. **Choose the next work.** Use the table below, respecting an explicit playbook choice. If an implementation request is already executable, select execution; do not force brainstorming, planning, setup or ticket creation first. Read and follow selected specialist entrypoints through the relative pack links in [skill routing](references/skill-routing.md).
 3. **Execute and follow through.** Read only the selected playbook(s) and their required resources. Invoke specialists at the step that needs them using the [call-and-return instructions](references/skill-routing.md#call-and-return-within-a-playbook), consume the result, and resume the owning playbook. This need not create a separate agent or chat. Use [coordination](references/coordination.md) when handing off or delegating. Evaluate transitions against the recovered current outcome and authorization, including explicit scope changes: continue when already covered, propose genuinely new work otherwise. A completed playbook is a milestone when the user authorized a larger outcome.
 4. **Close accurately.** Verify the actual result against the selected scope. End at completion, a genuine blocker, or a user decision; state which one. Preserve continuation context in the existing project record or a concise handoff when another executor needs it.
 
@@ -54,6 +55,7 @@ Reuse full reads still available in the current context. Summaries and metadata 
 | Shape a deliverable and resolve its dependencies          | [Planning](playbooks/planning.md)                                                            | Scoped plan with decisions, evidence and remaining uncertainty              |
 | Create tracker handoffs from scoped work                  | [Create tasks](playbooks/create-tasks.md)                                                    | Read-back tasks and genuine prerequisites; no implementation                |
 | Implement or repair authorized work, ticketed or direct   | [Execute](playbooks/execute.md)                                                              | Integrated result and focused verification                                  |
+| Open or update requested single or stacked GitHub PRs    | [Open PRs](playbooks/open-prs.md)                                                            | Correctly based PRs, review package and actual verification evidence         |
 | Resolve an open-ended idea or unsettled design direction  | [Brainstorming](playbooks/brainstorming.md)                                                  | Reviewed direction, rationale, and explicit remaining decisions             |
 | Create or revise a product/feature spec or PRD            | [Specification](playbooks/specification.md)                                                  | Reviewed contract, observable acceptance, and readiness for a defined scope |
 | Obtain evidence about a specific uncertain choice         | [Bounded prototyping](playbooks/bounded-prototyping.md)                                      | Inspectable findings with limits and decision implications                  |
