@@ -12,6 +12,7 @@ disable-model-invocation: true
 - Assert caller-observable outcomes: values, failures, readable state, messages, protocol requests, or resource lifecycle. Derive expectations independently from the implementation.
 - Choose substitutes by the semantics the claim depends on, including persistence, ordering, concurrency, retries, and cleanup. Keep inexpensive, deterministic internal collaborators real.
 - Add evidence for a distinct consequential failure; optimize confidence and feedback cost rather than test count, coverage percentage, or a fixed testing pyramid.
+- Match each claim to what was actually exercised. A defect reproduction must fail because of the intended behavior gap; setup failures establish only a broken check. State unverified behavior and evidence limits explicitly.
 - Keep scenario-defining inputs, actions, and expectations visible together. Construct valid domain values through production constructors or parsers; generate invalid categories deliberately.
 
 ## Constraints
@@ -21,6 +22,7 @@ disable-model-invocation: true
 - Do not freeze internal call order or counts. Exact interactions are valid evidence when the interaction itself is the public contract.
 - Do not trade away distinct risk coverage to reduce a suite, or repeat the same behavioral proof at every layer.
 - Keep routine suites deterministic; control clocks, randomness, and synchronization, and invoke live external evaluations separately.
+- Do not treat metadata, lint, type, or link checks as proof of runtime behavior, or an executable example as proof of an agent's routing and follow-through. Use those checks for the claims they can establish.
 
 ## Knowledge Boundaries
 
@@ -31,6 +33,8 @@ Applies to observable contracts, production composition, test fidelity, evidence
 ## Patterns
 
 Judge each test against two changes: breaking the promised behavior must fail it; rearranging internals while preserving that behavior must leave it passing.
+
+Choose the cheapest existing executable evidence that can expose the consequential failure. If a practical reproduction is unavailable, name the missing proof and use the closest useful check; an expensive harness is justified by the risk it covers, not by a desire to label the work tested. TDD owns the ordering of a selected failing-first cycle; this principle judges the evidence without imposing that cycle on every change.
 
 Exercise domain rules and application orchestration through their real composition. In an effect system, supply controlled external capabilities while retaining the relevant production layers, failure handling, scopes, and cancellation behavior. Broaden to an adapter, runtime, API, CLI, UI, or deployed journey when a named guarantee belongs there.
 

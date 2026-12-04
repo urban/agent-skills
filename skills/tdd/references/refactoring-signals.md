@@ -1,29 +1,22 @@
 # Refactoring Signals
 
-Refactor only after tests are green, and keep behavior stable.
-These signals assume an Effect v4 codebase that uses public APIs, `Layer` wiring, and tagged errors. Follow the entrypoint's TypeScript and Effect guidance for the current installed version.
+Use this reference to select cleanup after the focused behavior is green. Preserve the public contract and follow the consuming project's language and framework conventions.
 
-## Common signals
+## Useful signals
 
-- Repeated `Layer` setup or provisioning logic across tests.
-- Multiple `Effect.gen` blocks duplicating the same sequence.
-- Repeated ad-hoc error branches that should become tagged errors with `catchTag`.
-- Large `Effect.fn` bodies mixing orchestration, validation, and boundary calls.
-- Naming or service contracts that hide domain intent.
+- Repeated domain calculations, validation rules, or failure translation that can drift apart.
+- An operation mixing domain policy, orchestration, and external I/O so their responsibilities are unclear.
+- Names or interfaces that obscure the behavior just established by the test.
+- Repeated dependency construction or resource cleanup whose ownership is ambiguous.
+- Fixture mechanics hiding the scenario's causal inputs and expected result.
 
-## Safe sequence
+Choose cleanup justified by the changed behavior or nearby maintainability risk. A green check permits a bounded refactor; it does not justify an unrelated redesign or a new architecture.
 
-1. Ensure all relevant tests are green.
-2. Make one structural change.
-3. Re-run tests.
-4. Continue only while still green.
+## Keep green meaningful
 
-## Typical refactor moves
+1. Confirm the selected behavior is green before changing structure.
+2. Make one coherent structural change while keeping the behavioral expectation intact.
+3. Rerun the relevant checks after meaningful changes; use their actual result to decide whether to continue.
+4. If a refactor breaks behavior, repair or undo that refactor before proceeding. Treat a discovered new behavior requirement as a separate selected cycle.
 
-- Extract repeated effectful logic into a named `Effect.fn("...")`.
-- Keep boundary implementations in the owning `Layer`; use `Context.Service` when the dependency needs contextual identity.
-- Replace untyped schema-backed failures with self-typed `Schema.TaggedError` classes.
-- Collapse branching into focused domain operations with `Effect.catchTag`.
-- Use `Effect.acquireRelease` for resource lifecycles instead of manual cleanup.
-
-If tests fail during refactor, either revert that change or re-enter `RED` intentionally with a new behavior test.
+Useful moves include extracting a repeated domain operation, giving orchestration a clearer name, centralizing a real boundary's construction, or using the project's established resource-management mechanism. Keep helpers narrow enough that the important test inputs and outcomes remain visible.

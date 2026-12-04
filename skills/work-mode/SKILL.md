@@ -17,7 +17,7 @@ disable-model-invocation: true
 - Do not expand scope through a transition, create tickets automatically, or infer approval from silence, a saved artifact, passing checks, or prototype success.
 - Add human approval/checkpoint gates only when the user or explicit project requirements call for them. Keep a genuine unresolved prerequisite visible and block only its dependent work so independent authorized work can continue.
 - Do not ask again for approval already covering the work. Ask for a material unresolved decision or genuinely additional authorization; host and project permissions still apply.
-- Do not replace specialist workflows with a generic pipeline. UI design iteration and fidelity assessment use `interface-first`; process retrospectives use `retrospective`. Work Mode owns specification, general setup, planning, task creation, execution, codebase review and overall completion; decision records follow project conventions.
+- Do not replace specialist workflows with a generic pipeline. Selected test-first cycles use `tdd`; UI design iteration and fidelity assessment use `interface-first`; process retrospectives use `retrospective`. Work Mode owns specification, general setup, planning, task creation, execution, codebase review and overall completion; decision records follow project conventions.
 - Do not require delegation or impose model, concurrency, worker-reuse, or scheduling policy over host/project rules. Local execution is valid.
 - Do not treat a source mention as access to its contents, a worker report as verified integration, or a missing tool as proof the underlying capability is absent.
 

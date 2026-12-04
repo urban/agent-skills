@@ -31,6 +31,15 @@ Protocol fixtures should encode the external specification or a known raw exchan
 
 ## Observable evidence
 
+Keep a claim within the evidence's reach:
+
+- A failing regression check reproduces a defect only when its failure comes from the reported behavior. Import, fixture, environment, and runner failures need diagnosis before they can support that claim.
+- A passing check establishes its exercised cases and composition. For a claimed failing-before/passing-after repair, retain the actual results and confirm that the expectation was not weakened to obtain green.
+- Metadata, formatting, lint, type, and link checks establish their respective static properties. They do not establish runtime behavior or successful agent coordination.
+- Assess agent routing and follow-through with a representative assignment and observable actions/results. A written walkthrough can identify instruction gaps but does not demonstrate execution.
+
+When a practical reproduction cannot be run, report the blocked claim, its cause, and the closest executable evidence available. Keep the remaining uncertainty visible instead of relabeling a partial check as full verification.
+
 Prefer evidence a caller or operator could observe:
 
 - returned value or typed failure
