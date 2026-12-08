@@ -19,7 +19,7 @@ Work Mode and Architecture require reading every shared principle entrypoint in 
 
 [Work Mode](skills/work-mode/SKILL.md) is the coordinating skill for general development work. It recovers your intent, existing decisions, constraints, and authorization, then selects the playbook that fits the current task. It carries the requested outcome through completion and verification.
 
-Work Mode owns codebase review directly. For selected test-first work, it calls [TDD](skills/tdd/SKILL.md) across programming languages and frameworks. For UI work, it can call [Interface First](skills/interface-first/SKILL.md); to learn from completed development work, it calls the standalone [Retrospective](skills/retrospective/SKILL.md) skill. Each specialist returns results for Work Mode to incorporate and continue, and can also be used directly for a focused assignment.
+Work Mode owns codebase review directly. For high-level information and prior art, it calls [Research](skills/research/SKILL.md). For selected test-first work, it calls [TDD](skills/tdd/SKILL.md) across programming languages and frameworks. For UI work, it can call [Interface First](skills/interface-first/SKILL.md); to learn from completed development work, it calls the standalone [Retrospective](skills/retrospective/SKILL.md) skill. Each specialist returns results for Work Mode to incorporate and continue, and can also be used directly for a focused assignment.
 
 Explicitly select the [autonomous loop](skills/work-mode/playbooks/autonomous-loop.md) to have successive implementation agents build bounded slices, separate agents review them, and Work Mode integrate and verify accepted results before dependent work starts. It requires permitted subagents and an active orchestrator; it does not provide unattended scheduling or restart recovery. PR monitoring, merging and deployment remain outside the loop.
 
@@ -32,6 +32,7 @@ Playbooks turn recurring agent workflows into explicit procedures: when to enter
 | Playbook | What it helps you do |
 | --- | --- |
 | [Setup](skills/work-mode/playbooks/setup.md) | Prepare a workspace or fill the readiness gaps for a specific task. |
+| [Research routing](skills/work-mode/playbooks/research.md) | Frame an information gap, call Research, and incorporate findings into the current task. |
 | [Brainstorming](skills/work-mode/playbooks/brainstorming.md) | Explore an unsettled idea and resolve a direction with reasons and tradeoffs. |
 | [Specification](skills/work-mode/playbooks/specification.md) | Define behavior, boundaries, and observable acceptance criteria for a product or feature. |
 | [Planning](skills/work-mode/playbooks/planning.md) | Shape a scoped outcome, resolve dependencies, and establish completion checks. |
@@ -51,6 +52,10 @@ Interface First owns UI design iteration and comparison with accepted designs.
 | --- | --- |
 | [UI design iteration](skills/interface-first/playbooks/design.md) | Explore and refine an interface using actual application components and scoped feedback. |
 | [UI fidelity](skills/interface-first/playbooks/fidelity.md) | Compare an implementation with its accepted target and report or repair deviations within scope. |
+
+### Research
+
+[Research](skills/research/SKILL.md) gathers high-level information for decisions, including prior art, useful terminology, related approaches, and product comparisons. Its [research playbook](skills/research/playbooks/investigate.md) uses existing context, batches consequential intake questions, investigates autonomously, and returns concise cited findings with focused follow-up opportunities. Substantive findings stay in local Markdown. Current codebase mechanics and historical rationale remain with How and Why.
 
 ### Retrospective
 
@@ -88,6 +93,7 @@ flowchart TD
         Tasks[Create tasks]
         Prototype[Bounded prototyping]
         Setup[Setup]
+        ResearchRoute[Research routing]
         Review[Codebase review]
         RetroRoute[Retrospective routing]
     end
@@ -96,6 +102,10 @@ flowchart TD
         Fidelity[UI fidelity]
     end
     Retro[Retrospective skill]
+    Research[Research skill]
+    Need -->|Gather information or prior art| ResearchRoute
+    ResearchRoute --> Research
+    Plan -.->|Resolve an information gap and return| ResearchRoute
     Need -->|Unsettled idea| Brainstorm
     Brainstorm -->|Define the contract| Spec
     Spec -->|Shape delivery| Plan

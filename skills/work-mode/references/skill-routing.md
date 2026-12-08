@@ -16,6 +16,7 @@ These are instructions at the step that needs expertise, not a required agent/ch
 
 | Decision / requested result | Route |
 | --- | --- |
+| High-level information, prior art, terminology discovery, or product/approach comparisons | Read and follow [Research](../../research/SKILL.md); use the bundled [research playbook](../playbooks/research.md) to supply context and incorporate findings |
 | Product/feature contract or specification | Bundled [specification playbook](../playbooks/specification.md); consume existing design and experiment findings rather than restarting discovery |
 | Explicitly selected implementation and independent-review loop | Bundled [autonomous-loop playbook](../playbooks/autonomous-loop.md); Work Mode owns slice selection, review assignments, integration and continuation |
 | Consequential engineering rationale, alternatives, acceptance, supersession | [Project decision records](context-and-handoff.md#preserve-rationale-where-it-belongs); keep proposed and accepted records distinct |

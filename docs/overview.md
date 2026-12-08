@@ -52,6 +52,8 @@ The diagram shows two entry paths: a person can select a focused skill directly,
 
 For example, Work Mode can use a planning playbook to shape a delivery plan and call Interface First to resolve a UI question. Interface First returns design findings and open decisions; Work Mode incorporates them and continues planning. Interface First can also be used directly for a focused UI design or fidelity task, without Work Mode.
 
+For an information gap, Work Mode's [research playbook](../skills/work-mode/playbooks/research.md) calls [Research](../skills/research/SKILL.md) with a bounded question and the existing context. Research finds prior art and supporting sources, then returns findings and limits for the caller to incorporate. It can also answer a standalone research request; How and Why retain ownership of current codebase mechanics and historical rationale.
+
 The selected entry skill remains responsible for the requested outcome. A specialist's result is one part of the work when the original request is broader. This composition happens through instructions and links; it does not require separate agents, chats, a network protocol, or a universal handoff format. There is no required pipeline through every skill: the entry point depends on the work at hand.
 
 ## Selecting skills and loading guidance

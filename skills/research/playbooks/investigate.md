@@ -1,0 +1,16 @@
+# Research a bounded question
+
+## Entry conditions and inputs
+
+Use for high-level topic exploration, prior art, comparisons, or factual questions. Read the prompt and relevant existing context, including any caller's assignment and supplied sources. An exploratory question is valid without a predetermined choice.
+
+## Procedure
+
+1. **Settle the brief.** Recover the question, intended use, scope, criteria, and desired depth or effort boundary. Answer what you can from context or a light source scan. Batch remaining consequential gaps into a short numbered group, usually two to four related questions, with suggested answers where helpful. Aim for one intake round; follow up only for a newly exposed material dependency or requested refinement. State reasonable assumptions without requiring confirmation. Before substantial research, briefly summarize the brief and expected output, then proceed autonomously when adequate; wait only on blocking answers.
+2. **Find evidence and prior art.** Reuse adequate findings and seek existing products, methods, standards, studies, or systems that address the question. Expand narrow searches through expert terms, synonyms, and neighboring fields; trace promising examples to original sources. Inspect relevant material, checking dates, versions, and conditions when consequential. Secondary sources can aid discovery or provide practical context with their limits clear. When relationships matter, explain dependencies, information flow, steps, decision points, and where work branches or converges at the level useful to the decision.
+3. **Synthesize at sufficient depth.** Answer the brief and compare approaches against its criteria, linking consequential claims to supporting sources. Surface important disagreements and gaps plainly. Stop when the questions are sufficiently answered for their intended use, further reading is unlikely to change the high-level answer, or the effort/access boundary is reached. Report partial or inconclusive findings honestly. Recommend focused deeper research where valuable, leaving additional passes to the user or caller rather than expanding the ask automatically.
+4. **Preserve and return.** Save substantive findings in one concise local Markdown record using the project's research/notes convention; otherwise use `docs/research/<topic>.md` with a stable descriptive basename. Update an existing record of the inquiry when available. Quick lookups can return in conversation; explicit output instructions take precedence. Include the question/scope, findings and prior art with sources, consequential assumptions/limits, and decision implications or focused follow-ups. Add the research date and source revisions when freshness matters. Return a short orientation and the record's location for the user or caller.
+
+## Completion criteria and stopping conditions
+
+The result answers the brief at the intended depth or identifies what remains unanswered and why. Consequential claims have inspected support, prior art is connected to the question, and implications remain distinct from accepted decisions. Missing access limits only the affected claims; disclose it and return the useful findings already available.

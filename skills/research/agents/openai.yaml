@@ -1,0 +1,5 @@
+interface:
+  display_name: "Research"
+  short_description: "Find prior art and evidence for a bounded decision"
+policy:
+  allow_implicit_invocation: false
