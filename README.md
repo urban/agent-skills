@@ -8,8 +8,9 @@ A library of reusable instructions for working with coding agents, built around 
 
 - [Reuse before reinventing](skills/principle-reuse-before-reinventing/SKILL.md): inspect and exercise existing capabilities before adding another implementation; explain the unmet requirement when something new is justified.
 - [Layers all the way down](skills/principle-layers-all-the-way-down/SKILL.md): build useful specializations from supported primitives with explicit composition semantics and laws.
+- [Correctness by construction](skills/principle-correctness-by-construction/SKILL.md): design states and transitions to preserve domain rules, and enforce each rule where it can be broken.
 - [Type system discipline](skills/principle-type-system-discipline/SKILL.md): represent valid states explicitly and let the compiler reject invalid combinations.
-- [Test capabilities](skills/principle-test-capabilities/SKILL.md): verify promised behavior through public contracts and real production composition.
+- [Test capabilities](skills/principle-test-capabilities/SKILL.md): verify promised behavior at the closest public boundary using the relevant production code. Keep a permanent test only if it can catch an important regression that existing guarantees or checks would miss.
 
 These shared principles work alongside domain-specific guidance and the commitments of your own project. They help agents exercise your judgment consistently while preserving settled decisions and their rationale.
 
@@ -21,7 +22,7 @@ Work Mode and Architecture require reading every shared principle entrypoint in 
 
 Work Mode owns codebase review directly. For high-level information and prior art, it calls [Research](skills/research/SKILL.md). For selected test-first work, it calls [TDD](skills/tdd/SKILL.md) across programming languages and frameworks. For UI work, it can call [Interface First](skills/interface-first/SKILL.md); to learn from completed development work, it calls the standalone [Retrospective](skills/retrospective/SKILL.md) skill. Each specialist returns results for Work Mode to incorporate and continue, and can also be used directly for a focused assignment.
 
-Explicitly select the [autonomous loop](skills/work-mode/playbooks/autonomous-loop.md) to have successive implementation agents build bounded slices, separate agents review them, and Work Mode integrate and verify accepted results before dependent work starts. It requires permitted subagents and an active orchestrator; it does not provide unattended scheduling or restart recovery. PR monitoring, merging and deployment remain outside the loop.
+Explicitly select the [autonomous loop](skills/work-mode/playbooks/autonomous-loop.md) to build one slice at a time, with separate agents implementing and reviewing each slice. Work Mode sets a review limit, integrates and verifies accepted slices before dependent work starts, and keeps the integrated result available at handoff while removing temporary worktrees it created when safe and authorized. The loop requires permitted subagents and an active orchestrator. It does not provide unattended scheduling or restart recovery, monitor PRs, assess merge risk, merge into the default branch, or deploy.
 
 ## Repeatable playbooks
 
@@ -41,7 +42,7 @@ Playbooks turn recurring agent workflows into explicit procedures: when to enter
 | [Autonomous loop](skills/work-mode/playbooks/autonomous-loop.md) | Coordinate successive slices through implementation, independent review, repair and verified integration. |
 | [Open PRs](skills/work-mode/playbooks/open-prs.md) | Open or update requested single or stacked GitHub PRs with correct bases and verification evidence. |
 | [Bounded prototyping](skills/work-mode/playbooks/bounded-prototyping.md) | Run a focused experiment to answer a specific uncertainty before committing to a choice. |
-| [Codebase review](skills/work-mode/playbooks/codebase-review.md) | Find and prioritize improvements to the codebase and the cost of changing it. |
+| [Codebase review](skills/work-mode/playbooks/codebase-review.md) | Prioritize changes that make an existing codebase easier to change, and explain which risks the evidence supports or leaves open. |
 | [Retrospective routing](skills/work-mode/playbooks/retrospective.md) | Gather completed-work context, call Retrospective, and incorporate its findings. |
 
 ### Interface First playbooks
@@ -187,13 +188,12 @@ See the [release guide](.changeset/README.md) for bump choices and GitHub setup.
 ## Development checks
 
 CI checks skill metadata, Markdown links, and release tooling in separate
-jobs. With Node.js 22.6 or newer and dependencies installed, run:
+jobs. Use a Node.js version supported by [`package.json`](package.json), install
+with `pnpm install --frozen-lockfile`, then run:
 
 ```sh
-pnpm run check-frontmatter
-pnpm run check-markdown-links
-pnpm run typecheck
-pnpm test
+pnpm run check
+pnpm run check-version
 ```
 
 The frontmatter checker uses Effect Schema and YAML to validate skill frontmatter
