@@ -9,6 +9,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { checkLinks } from "../scripts/check-markdown-links.ts";
 
 const script = fileURLToPath(new URL("../scripts/check-markdown-links.ts", import.meta.url));
+// CLI tests include Node startup and may launch several subprocesses.
+const cliTestTimeout = 30_000;
 const fixture = () => Effect.acquireRelease(
   Effect.sync(() => {
     const root = mkdtempSync(join(tmpdir(), "skill-markdown-links-"));
@@ -42,7 +44,7 @@ it.effect("link checking is independent of skill metadata and host configuration
     const failure = cli(root);
     assert.strictEqual(failure.status, 1);
     assert.match(failure.stderr, /missing path/);
-  }));
+  }), cliTestTimeout);
 
 it.effect("portable sibling links survive pack relocation and encoded heading links work", () =>
   Effect.gen(function*() {
@@ -70,7 +72,7 @@ it.effect("reports missing headings and nonportable or malformed links", () =>
       assert.strictEqual(result.status, 1, `${link}: ${result.stdout}`);
       assert.match(result.stderr, /relative|missing heading|malformed link/);
     }
-  }));
+  }), cliTestTimeout);
 
 it.effect("scans repository documentation as well as nested skill Markdown", () =>
   Effect.gen(function*() {
@@ -99,4 +101,4 @@ it.effect("CLI rejects unknown options and nonexistent repositories", () =>
     assert.strictEqual(cli(root, "--typo").status, 1);
     assert.strictEqual(cli(root, "--all").status, 1);
     assert.strictEqual(cli(join(root, "missing")).status, 1);
-  }));
+  }), cliTestTimeout);

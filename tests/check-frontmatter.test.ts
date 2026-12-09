@@ -6,6 +6,8 @@ import { checkFrontmatter } from "../scripts/check-frontmatter.ts";
 
 const valid = "---\nname: example\ndescription: A focused example.\ndisable-model-invocation: true\n---\n# Example\n";
 const platform = NodeServices.layer;
+// CLI tests include Node startup and may launch several subprocesses.
+const cliTestTimeout = 30_000;
 
 const fixture = () => Effect.acquireRelease(
   Effect.gen(function*() {
@@ -54,7 +56,7 @@ it.effect("Effect YAML and Schema accept valid extended metadata and folded desc
     const result = yield* cli(root);
     assert.strictEqual(result.status, 0, result.stderr);
     assert.match(result.stdout, /PASS: 1 skill/);
-  }).pipe(Effect.provide(platform)));
+  }).pipe(Effect.provide(platform)), cliTestTimeout);
 
 it.effect("frontmatter rejects malformed YAML, duplicate keys, missing fields and non-mappings", () =>
   Effect.gen(function*() {
@@ -73,7 +75,7 @@ it.effect("frontmatter rejects malformed YAML, duplicate keys, missing fields an
     const result = yield* cli(root);
     assert.strictEqual(result.status, 1);
     assert.match(result.stderr, /SKILL\.md/);
-  }).pipe(Effect.provide(platform)));
+  }).pipe(Effect.provide(platform)), cliTestTimeout);
 
 it.effect("schemas enforce matching names, nonblank descriptions and actual boolean policies", () =>
   Effect.gen(function*() {
@@ -109,7 +111,7 @@ it.effect("metadata checks require host config but ignore Markdown links", () =>
     assert.strictEqual(result.status, 1);
     assert.match(result.stderr, /openai\.yaml/);
     assert.notMatch(result.stderr, /missing path/);
-  }).pipe(Effect.provide(platform)));
+  }).pipe(Effect.provide(platform)), cliTestTimeout);
 
 it.effect("an empty pack and a missing entrypoint fail rather than silently passing", () =>
   Effect.gen(function*() {
@@ -128,4 +130,4 @@ it.effect("CLI rejects unknown options and nonexistent repositories with a faili
     assert.strictEqual((yield* cli(root, "--typo")).status, 1);
     assert.strictEqual((yield* cli(root, "--all")).status, 1);
     assert.strictEqual((yield* cli(path.join(root, "missing"))).status, 1);
-  }).pipe(Effect.provide(platform)));
+  }).pipe(Effect.provide(platform)), cliTestTimeout);
