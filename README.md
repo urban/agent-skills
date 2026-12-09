@@ -22,7 +22,7 @@ Work Mode and Architecture require reading every shared principle entrypoint in 
 
 Work Mode owns codebase review directly. For high-level information and prior art, it calls [Research](skills/research/SKILL.md). For selected test-first work, it calls [TDD](skills/tdd/SKILL.md) across programming languages and frameworks. For UI work, it can call [Interface First](skills/interface-first/SKILL.md); to learn from completed development work, it calls the standalone [Retrospective](skills/retrospective/SKILL.md) skill. Each specialist returns results for Work Mode to incorporate and continue, and can also be used directly for a focused assignment.
 
-Explicitly select the [autonomous loop](skills/work-mode/playbooks/autonomous-loop.md) to build one slice at a time, with separate agents implementing and reviewing each slice. Work Mode sets a review limit, integrates and verifies accepted slices before dependent work starts, and keeps the integrated result available at handoff while removing temporary worktrees it created when safe and authorized. The loop requires permitted subagents and an active orchestrator. It does not provide unattended scheduling or restart recovery, monitor PRs, assess merge risk, merge into the default branch, or deploy.
+Explicitly select the [Autopilot](skills/work-mode/playbooks/autopilot.md) playbook to build one slice at a time, with separate agents implementing and reviewing each slice. Work Mode sets a review limit, integrates and verifies accepted slices before dependent work starts, and keeps the integrated result available at handoff while removing temporary worktrees it created when safe and authorized. The loop requires permitted subagents and an active orchestrator. It does not provide unattended scheduling or restart recovery, monitor PRs, assess merge risk, merge into the default branch, or deploy.
 
 ## Repeatable playbooks
 
@@ -39,7 +39,7 @@ Playbooks turn recurring agent workflows into explicit procedures: when to enter
 | [Planning](skills/work-mode/playbooks/planning.md) | Shape a scoped outcome, resolve dependencies, and establish completion checks. |
 | [Create tasks](skills/work-mode/playbooks/create-tasks.md) | Turn scoped work into actionable tracker handoffs when requested. |
 | [Execution](skills/work-mode/playbooks/execute.md) | Implement, integrate, and verify authorized work through completion. |
-| [Autonomous loop](skills/work-mode/playbooks/autonomous-loop.md) | Coordinate successive slices through implementation, independent review, repair and verified integration. |
+| [Autopilot](skills/work-mode/playbooks/autopilot.md) | Coordinate successive slices through implementation, independent review, repair and verified integration. |
 | [Open PRs](skills/work-mode/playbooks/open-prs.md) | Open or update requested single or stacked GitHub PRs with correct bases and verification evidence. |
 | [Bounded prototyping](skills/work-mode/playbooks/bounded-prototyping.md) | Run a focused experiment to answer a specific uncertainty before committing to a choice. |
 | [Codebase review](skills/work-mode/playbooks/codebase-review.md) | Prioritize changes that make an existing codebase easier to change, and explain which risks the evidence supports or leaves open. |
@@ -160,7 +160,7 @@ You can also try a skill directly from this checkout:
 
 For a goal that should proceed through reviewed slices:
 
-> Read `skills/work-mode/SKILL.md` and use its autonomous-loop playbook to implement this approved goal. Have separate agents implement and review each slice, and build subsequent slices on the accepted integration revision. Leave the result for my review.
+> Read `skills/work-mode/SKILL.md` and use its autopilot playbook to implement this approved goal. Have separate agents implement and review each slice, and build subsequent slices on the accepted integration revision. Leave the result for my review.
 
 Other skills supply focused guidance: [Vision](skills/vision/SKILL.md) helps define project commitments; [Architecture](skills/architecture/SKILL.md), [TypeScript](skills/typescript-best-practices/SKILL.md), and [Effect](skills/effect-best-practices/SKILL.md) guide technical decisions; [TDD](skills/tdd/SKILL.md) supports deliberately selected test-first work. Some skills can also use an optional external Project Hygiene skill when available.
 

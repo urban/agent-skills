@@ -1,6 +1,6 @@
 # Coordinate without losing ownership
 
-Ordinary execution may stay with one agent. Use delegation only when permitted and when bounded ownership or an independent perspective improves the work. The explicitly selected [autonomous loop](../playbooks/autonomous-loop.md) requires separate implementation and review agents and owns its assignment sequence. Host/project rules control availability, concurrency, models, and worker reuse; this reference grants no additional permission to spawn agents.
+Ordinary execution may stay with one agent. Use delegation only when permitted and when bounded ownership or an independent perspective improves the work. The explicitly selected [Autopilot](../playbooks/autopilot.md) playbook requires separate implementation and review agents and owns its assignment sequence. Host/project rules control availability, concurrency, models, and worker reuse; this reference grants no additional permission to spawn agents.
 
 ## Assign a bounded result
 
