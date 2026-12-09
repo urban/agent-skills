@@ -19,16 +19,23 @@ Keep each test isolated through transactions, schemas, databases, containers, or
 
 Tests should create domain values through production parsers, smart constructors, builders that call those constructors, or schema-derived arbitraries. A cast-based fixture can construct an illegal state and make both success and failure assertions meaningless.
 
-Keep small canonical examples for readability. Use property-based generation when a named law applies across a broad input or transition space, such as:
+## Property-based testing
+
+Use the cheapest clear technique: a focused example may be sufficient. Prefer a compact property to a large example matrix when broader inputs can expose a consequential law at reasonable generation and execution cost. Examples and properties need not both cover the same law; retain a concrete example when it adds clarity or catches a distinct mistake. Useful laws include:
 
 - parser/encoder round trip
 - normalization idempotence
 - state-machine invariant preservation
 - ordering or monotonicity
 - serialization compatibility
+- shared observable semantics of replaceable service implementations
 
 Ground each law in a public contract, domain invariant, documented behavior, real usage, or known regression. Reject tautological or vacuous properties, confirm generated values belong to the intended domain, and verify that a counterexample represents a real contract violation rather than an invalid assumption.
 
+Generating from a schema and checking the same schema usually tests the generator/library rather than application behavior. A round trip alone can hide matching encoder/decoder mistakes; distinguish canonicalization from lossless identity and add an independent example when needed.
+
 Generate valid values directly. Generate invalid categories deliberately when testing rejection. Avoid filtering arbitrary values until only a tiny fraction survive, because shrinking and coverage both degrade.
+
+Bound runs, discards, collection/sequence complexity, shrinking, and expensive resources to the confidence question; do not introduce a model-based harness or expand run counts merely to appear thorough. Recreate mutable fixtures and any independent model for every evaluation, including shrinking. Keep failures replayable through the runner's seed/token and reported counterexample, since replay formats may change. Generated checks provide evidence over sampled cases, not proof over every value or schedule.
 
 Colocate a domain-specific arbitrary near the domain module when that placement matches repository organization and multiple tests reuse it. Do not export test-only generators from the production public package surface solely for convenience; use a test-support entrypoint or local test module when appropriate.

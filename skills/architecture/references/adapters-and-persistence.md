@@ -41,4 +41,4 @@ A separate query or adapter operation is justified when it preserves a meaningfu
 
 Treat raw rows and ORM models as infrastructure DTOs. Decode or construct domain values before they cross into application logic. This catches corrupt or legacy data at the boundary and prevents storage optionality from becoming domain optionality.
 
-A persistence substitute must preserve the semantics under test. Use a real local database when behavior depends on SQL, constraints, isolation, transactions, or query ordering; an in-memory map is suitable only when those details are irrelevant to the capability contract.
+For evidence about storage behavior, follow Test Capabilities' [persistence fidelity guidance](../../principle-test-capabilities/references/persistence-and-generated-data.md#persistence-fidelity). It distinguishes application branching that can use a substitute from claims about the actual engine.

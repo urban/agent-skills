@@ -1,63 +1,17 @@
-# Interface Design for Effect Testability
+# Interface Design for Testability
 
-Prefer interfaces that make behavior tests straightforward through public Effect v4 APIs. Apply the entrypoint's TypeScript and Effect guidance before adapting this example.
+Use this reference when the selected public behavior is unnecessarily hard to exercise. Follow the consuming project's existing architecture and language/framework guidance before changing a contract.
 
-## Guidelines
+## Diagnose the actual obstacle
 
-1. Define reusable effectful operations with `Effect.fn("name")`, not ad-hoc `Promise` helpers.
-2. Supply genuine external collaborators through `Context.Service` and `Layer`; retain real internal composition and keep dependency construction at the owning composition boundary.
-3. Return domain values with `Effect.Effect<Success, Error, Requirements>` and typed errors.
-4. Keep service interfaces small and intention-revealing (few focused methods over one generic method).
-5. Use `return yield*` for terminal failures so control flow stays explicit in `Effect.gen`.
+- Identify the public boundary that owns the behavior. A domain function can be sufficient; exercising a public contract does not require starting the whole application.
+- Separate genuine external uncertainty from deterministic internal behavior. Prefer an existing supported way to supply external dependencies.
+- Keep domain results and failures observable through the public contract. Avoid changing visibility or adding hooks solely to inspect internal steps.
+- Keep resource construction, lifetime, and cleanup with their production owner so the test exercises the semantics it claims.
+- Preserve accepted consumer contracts. A testability problem alone does not authorize a public API redesign.
 
 ## Example
 
-```ts
-import { Context, Effect, Layer, Schema } from "effect";
+For invoice calculation, exercise the production operation with valid invoice inputs and the relevant real calculations. If tax rules come from an external provider, supply them through the project's existing dependency boundary and assert a requirement-derived total or documented failure. If the defect is in the provider adapter, exercise that adapter instead of replacing it.
 
-type Invoice = {
-  readonly id: string;
-  readonly items: ReadonlyArray<{ readonly amountCents: number }>;
-};
-
-export class InvalidInvoiceError extends Schema.TaggedError<InvalidInvoiceError>()(
-  "InvalidInvoiceError",
-  { message: Schema.String },
-) {}
-
-export class TaxRules extends Context.Service<
-  TaxRules,
-  {
-    readonly forInvoice: (
-      invoice: Invoice,
-    ) => Effect.Effect<{ readonly compute: (subtotalCents: number) => Effect.Effect<number> }>;
-  }
->()("dotai/tdd/TaxRules") {}
-
-export const calculateInvoiceTotal = Effect.fn("calculateInvoiceTotal")(function* (
-  invoice: Invoice,
-) {
-  if (invoice.items.length === 0) {
-    return yield* new InvalidInvoiceError({ message: "Invoice must have at least one item" });
-  }
-
-  const taxRules = yield* TaxRules;
-  const subtotalCents = invoice.items.reduce((sum, item) => sum + item.amountCents, 0);
-  const rule = yield* taxRules.forInvoice(invoice);
-  const taxCents = yield* rule.compute(subtotalCents);
-
-  return {
-    subtotalCents,
-    taxCents,
-    totalCents: subtotalCents + taxCents,
-  };
-});
-
-// Tests can provide TaxRules with Layer.succeed(TaxRules, { ... })
-export const TaxRulesTest = Layer.succeed(TaxRules, {
-  forInvoice: () =>
-    Effect.succeed({ compute: (subtotalCents) => Effect.succeed(Math.floor(subtotalCents * 0.1)) }),
-});
-```
-
-This keeps assertions focused on observable behavior while making dependency wiring explicit and replaceable in tests.
+When a tiny repair would require a broad redesign or new environment merely to obtain a failing test, look for a narrower existing executable check. Report the evidence limit if no practical failing-first path exists; return any consequential interface change as a decision outside the current repair unless already authorized.

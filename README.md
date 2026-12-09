@@ -8,8 +8,9 @@ A library of reusable instructions for working with coding agents, built around 
 
 - [Reuse before reinventing](skills/principle-reuse-before-reinventing/SKILL.md): inspect and exercise existing capabilities before adding another implementation; explain the unmet requirement when something new is justified.
 - [Layers all the way down](skills/principle-layers-all-the-way-down/SKILL.md): build useful specializations from supported primitives with explicit composition semantics and laws.
+- [Correctness by construction](skills/principle-correctness-by-construction/SKILL.md): design states and transitions to preserve domain rules, and enforce each rule where it can be broken.
 - [Type system discipline](skills/principle-type-system-discipline/SKILL.md): represent valid states explicitly and let the compiler reject invalid combinations.
-- [Test capabilities](skills/principle-test-capabilities/SKILL.md): verify promised behavior through public contracts and real production composition.
+- [Test capabilities](skills/principle-test-capabilities/SKILL.md): verify promised behavior at the closest public boundary using the relevant production code. Keep a permanent test only if it can catch an important regression that existing guarantees or checks would miss.
 
 These shared principles work alongside domain-specific guidance and the commitments of your own project. They help agents exercise your judgment consistently while preserving settled decisions and their rationale.
 
@@ -19,7 +20,9 @@ Work Mode and Architecture require reading every shared principle entrypoint in 
 
 [Work Mode](skills/work-mode/SKILL.md) is the coordinating skill for general development work. It recovers your intent, existing decisions, constraints, and authorization, then selects the playbook that fits the current task. It carries the requested outcome through completion and verification.
 
-Work Mode owns codebase review directly. For UI work, it can call [Interface First](skills/interface-first/SKILL.md); to learn from completed development work, it calls the standalone [Retrospective](skills/retrospective/SKILL.md) skill. Each specialist returns results for Work Mode to incorporate and continue, and can also be used directly for a focused assignment.
+Work Mode owns codebase review directly. For high-level information and prior art, it calls [Research](skills/research/SKILL.md). For selected test-first work, it calls [TDD](skills/tdd/SKILL.md) across programming languages and frameworks. For UI work, it can call [Interface First](skills/interface-first/SKILL.md); to learn from completed development work, it calls the standalone [Retrospective](skills/retrospective/SKILL.md) skill. Each specialist returns results for Work Mode to incorporate and continue, and can also be used directly for a focused assignment.
+
+Explicitly select the [autonomous loop](skills/work-mode/playbooks/autonomous-loop.md) to build one slice at a time, with separate agents implementing and reviewing each slice. Work Mode sets a review limit, integrates and verifies accepted slices before dependent work starts, and keeps the integrated result available at handoff while removing temporary worktrees it created when safe and authorized. The loop requires permitted subagents and an active orchestrator. It does not provide unattended scheduling or restart recovery, monitor PRs, assess merge risk, merge into the default branch, or deploy.
 
 ## Repeatable playbooks
 
@@ -30,13 +33,16 @@ Playbooks turn recurring agent workflows into explicit procedures: when to enter
 | Playbook | What it helps you do |
 | --- | --- |
 | [Setup](skills/work-mode/playbooks/setup.md) | Prepare a workspace or fill the readiness gaps for a specific task. |
+| [Research routing](skills/work-mode/playbooks/research.md) | Frame an information gap, call Research, and incorporate findings into the current task. |
 | [Brainstorming](skills/work-mode/playbooks/brainstorming.md) | Explore an unsettled idea and resolve a direction with reasons and tradeoffs. |
 | [Specification](skills/work-mode/playbooks/specification.md) | Define behavior, boundaries, and observable acceptance criteria for a product or feature. |
 | [Planning](skills/work-mode/playbooks/planning.md) | Shape a scoped outcome, resolve dependencies, and establish completion checks. |
 | [Create tasks](skills/work-mode/playbooks/create-tasks.md) | Turn scoped work into actionable tracker handoffs when requested. |
 | [Execution](skills/work-mode/playbooks/execute.md) | Implement, integrate, and verify authorized work through completion. |
+| [Autonomous loop](skills/work-mode/playbooks/autonomous-loop.md) | Coordinate successive slices through implementation, independent review, repair and verified integration. |
+| [Open PRs](skills/work-mode/playbooks/open-prs.md) | Open or update requested single or stacked GitHub PRs with correct bases and verification evidence. |
 | [Bounded prototyping](skills/work-mode/playbooks/bounded-prototyping.md) | Run a focused experiment to answer a specific uncertainty before committing to a choice. |
-| [Codebase review](skills/work-mode/playbooks/codebase-review.md) | Find and prioritize improvements to the codebase and the cost of changing it. |
+| [Codebase review](skills/work-mode/playbooks/codebase-review.md) | Prioritize changes that make an existing codebase easier to change, and explain which risks the evidence supports or leaves open. |
 | [Retrospective routing](skills/work-mode/playbooks/retrospective.md) | Gather completed-work context, call Retrospective, and incorporate its findings. |
 
 ### Interface First playbooks
@@ -47,6 +53,10 @@ Interface First owns UI design iteration and comparison with accepted designs.
 | --- | --- |
 | [UI design iteration](skills/interface-first/playbooks/design.md) | Explore and refine an interface using actual application components and scoped feedback. |
 | [UI fidelity](skills/interface-first/playbooks/fidelity.md) | Compare an implementation with its accepted target and report or repair deviations within scope. |
+
+### Research
+
+[Research](skills/research/SKILL.md) gathers high-level information for decisions, including prior art, useful terminology, related approaches, and product comparisons. Its [research playbook](skills/research/playbooks/investigate.md) uses existing context, batches consequential intake questions, investigates autonomously, and returns concise cited findings with focused follow-up opportunities. Substantive findings stay in local Markdown. Current codebase mechanics and historical rationale remain with How and Why.
 
 ### Retrospective
 
@@ -84,6 +94,7 @@ flowchart TD
         Tasks[Create tasks]
         Prototype[Bounded prototyping]
         Setup[Setup]
+        ResearchRoute[Research routing]
         Review[Codebase review]
         RetroRoute[Retrospective routing]
     end
@@ -92,6 +103,10 @@ flowchart TD
         Fidelity[UI fidelity]
     end
     Retro[Retrospective skill]
+    Research[Research skill]
+    Need -->|Gather information or prior art| ResearchRoute
+    ResearchRoute --> Research
+    Plan -.->|Resolve an information gap and return| ResearchRoute
     Need -->|Unsettled idea| Brainstorm
     Brainstorm -->|Define the contract| Spec
     Spec -->|Shape delivery| Plan
@@ -143,6 +158,10 @@ You can also try a skill directly from this checkout:
 
 > Read `skills/work-mode/SKILL.md` and use its execution playbook to fix this bug. Preserve the existing API and verify the failing behavior.
 
+For a goal that should proceed through reviewed slices:
+
+> Read `skills/work-mode/SKILL.md` and use its autonomous-loop playbook to implement this approved goal. Have separate agents implement and review each slice, and build subsequent slices on the accepted integration revision. Leave the result for my review.
+
 Other skills supply focused guidance: [Vision](skills/vision/SKILL.md) helps define project commitments; [Architecture](skills/architecture/SKILL.md), [TypeScript](skills/typescript-best-practices/SKILL.md), and [Effect](skills/effect-best-practices/SKILL.md) guide technical decisions; [TDD](skills/tdd/SKILL.md) supports deliberately selected test-first work. Some skills can also use an optional external Project Hygiene skill when available.
 
 ## Adapt them to your work
@@ -169,13 +188,12 @@ See the [release guide](.changeset/README.md) for bump choices and GitHub setup.
 ## Development checks
 
 CI checks skill metadata, Markdown links, and release tooling in separate
-jobs. With Node.js 22.6 or newer and dependencies installed, run:
+jobs. Use a Node.js version supported by [`package.json`](package.json), install
+with `pnpm install --frozen-lockfile`, then run:
 
 ```sh
-pnpm run check-frontmatter
-pnpm run check-markdown-links
-pnpm run typecheck
-pnpm test
+pnpm run check
+pnpm run check-version
 ```
 
 The frontmatter checker uses Effect Schema and YAML to validate skill frontmatter

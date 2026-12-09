@@ -1,59 +1,17 @@
-# Mocking Boundaries in Effect
+# Mocking Boundaries
 
-Supply controlled implementations only at true external boundaries through Effect `Layer` composition. Apply the entrypoint's TypeScript and Effect guidance before adapting this example.
+Use this reference when the selected cycle needs controlled dependencies. Follow the entrypoint's required Test Capabilities guidance; use the consuming project's supported seams rather than introducing a particular service or injection model.
 
-## Good places to mock
+## Compose the reproduction
 
-- External APIs and third-party SaaS systems.
-- Database, network, and filesystem boundaries.
-- Time and randomness (use `TestClock` from `effect/testing` and deterministic services when those semantics matter).
+Keep the domain rules and relevant internal orchestration real. Control genuine external uncertainty such as a remote API, filesystem, database, clock, or randomness only with the fidelity the claim requires. If the defect concerns a database constraint, transaction, protocol adapter, or resource lifecycle, keep that owner real or use a focused harness that can expose the actual failure.
 
-## Avoid mocking
+Use existing constructors, parameters, interfaces, fixtures, or framework facilities to supply those dependencies. Add a new seam only when the public behavior genuinely needs one; avoid exporting private helpers or creating abstractions merely for a spy.
 
-- Internal domain behavior that can be tested through public Effect APIs.
-- Private/internal helper functions and call choreography.
-- Services owned by your module when real in-memory implementations are cheap.
+## Example boundary choice
 
-## Design for easy boundary mocks
+For an order capability that returns a confirmation after an external payment succeeds, exercise the real order validation, amount calculation, and confirmation construction. Supply a controlled payment response at the external edge and assert the documented confirmation. For a declined payment, supply the external decline and assert the capability's promised failure and observable state.
 
-1. Model boundaries as focused `Context.Service` contracts.
-2. Provide test implementations with `Layer.succeed` or `Layer.effect`.
-3. Assert on public outcomes (`Success` / tagged `Error`), not collaborator call counts.
+A separate claim about payment request encoding needs the real adapter and independent protocol evidence. Replacing that adapter cannot establish its encoding behavior. Similarly, a substitute that accepts impossible states can conceal the defect being reproduced.
 
-This self-contained Effect 4 example uses `@effect/vitest` so the test runs inside the Effect runtime and uses its assertion helpers. Keep the consuming project's compatible test setup; the behavior and dependency boundary are the contract.
-
-```ts
-import { assert, it } from "@effect/vitest";
-import { Context, Effect, Layer } from "effect";
-
-type Order = { readonly id: string; readonly totalCents: number };
-
-class Payments extends Context.Service<
-  Payments,
-  {
-    readonly charge: (amountCents: number) => Effect.Effect<{ readonly id: string }>;
-  }
->()("dotai/tdd/Payments") {}
-
-const placeOrder = Effect.fn("placeOrder")(function* (order: Order) {
-  const payments = yield* Payments;
-  const charge = yield* payments.charge(order.totalCents);
-  return { orderId: order.id, chargeId: charge.id };
-});
-
-it.effect("returns confirmation for valid order", () =>
-  Effect.gen(function* () {
-    const result = yield* placeOrder({ id: "order-1", totalCents: 2500 }).pipe(
-      Effect.provide(
-        Layer.succeed(Payments, {
-          charge: () => Effect.succeed({ id: "charge-123" }),
-        }),
-      ),
-    );
-
-    assert.deepStrictEqual(result, { orderId: "order-1", chargeId: "charge-123" });
-  }),
-);
-```
-
-This keeps tests stable across refactors because they assert behavior, not internals.
+Keep the scenario's inputs, supplied responses, action, and expected outcome visible together. Internal collaborator calls are evidence only when those interactions are themselves the public contract.

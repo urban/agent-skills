@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Run deliberately selected red-green-refactor cycles for Effect services and public APIs. Use when the user explicitly requests TDD/test-first work, or a bug has an obvious cheap local regression target; ordinary feature work does not automatically require this mode.
+description: Run deliberately selected fail-fix-refactor-verify cycles across programming languages and frameworks. Use when the user explicitly requests TDD/test-first work, or a bug has an obvious cheap local regression target; ordinary feature work does not automatically require this mode.
 disable-model-invocation: true
 ---
 
@@ -8,8 +8,6 @@ disable-model-invocation: true
 
 - Select a small caller-visible behavior and the narrowest existing practical executable check.
 - Within a selected TDD cycle, write the failing test before production code, confirm the intended failure, make the smallest green change, then refactor.
-- Exercise the production capability with real internal collaborators; supply genuine external dependencies through services and Layers.
-- Derive expected results and typed failures from requirements rather than the implementation under test.
 - Re-run the focused check after meaningful changes, then run the task's stated completion checks and mandatory project gates.
 
 ## Constraints
@@ -17,25 +15,24 @@ disable-model-invocation: true
 - Do not treat every feature request or desire for safer delivery as a request for strict TDD.
 - Do not build broad harnesses, brittle mocks, slow end-to-end infrastructure, or unrelated fixtures solely to obtain a red-green trail.
 - Do not batch all tests first and implementation later within a selected cycle, or mix refactoring into the red step.
-- Do not assert private methods, incidental call order, or interaction counts unless they are the observable contract.
 - Do not claim a failing-then-passing cycle without demonstrating it. When a practical failing-first path is unavailable, report that limit and the closest useful verification instead.
-- Use this skill for Effect codebases that expose services, Layers, or public Effect APIs.
+- Follow the consuming project's language, framework, and test conventions; do not require a particular runtime, dependency-injection model, or test runner.
 
 ## Requirements
 
 Inputs:
 
-- selected behavior or bug, its intended outcome, and the public Effect interface
-- an existing practical test target or executable reproduction
+- selected behavior or bug, its intended outcome, and the public boundary that owns it
+- an existing practical test target or executable reproduction, or enough context to establish why one is unavailable
 - stated completion checks and required project gates
 
 In scope: deliberate red-green-refactor work, cheap behavior-first regression tests, and post-green refactoring.
 
 Out of scope: universal test-first mandates, implementation-detail tests, coverage targets, broad benchmarking, and creating an expensive test environment for a small fix.
 
-Before writing or refactoring TypeScript, read [TypeScript Best Practices](../typescript-best-practices/SKILL.md) in full and follow its applicable guidance. For Effect code, read [Effect Best Practices](../effect-best-practices/SKILL.md) in full, follow its API and design guidance, and read only the principles/topics required by the current decision. That skill owns API-source and version checks; use the consuming project's compatible test runner without adding a runner merely for these examples.
+Use the consuming project's existing test runner, supported dependency seams, and applicable language/framework guidance. Match its installed versions and async or resource-lifecycle conventions; do not add a runner merely to follow this skill.
 
-For test boundaries, production composition, substitute fidelity, or evidence selection, read [Test Capabilities](../principle-test-capabilities/SKILL.md) in full and follow its applicable guidance. This skill owns the selected red-green-refactor cycle.
+Read [Test Capabilities](../principle-test-capabilities/SKILL.md) in full and follow its guidance for test boundaries, production composition, substitute fidelity, evidence selection, and permanent-test retention. For a property-based cycle, also read its [generated-data guidance](../principle-test-capabilities/references/persistence-and-generated-data.md#property-based-testing). This skill owns the selected red-green-refactor cycle, not a separate testing policy.
 
 Read only the reference owning the current question:
 
@@ -49,23 +46,23 @@ Read only the reference owning the current question:
 ## Workflow
 
 1. Confirm the selected behavior and choose the smallest existing executable reproduction. If a practical red-green path is unavailable, use the closest useful check and state the limit; do not manufacture a harness to satisfy the mode.
-2. Run `RED`: write one focused test and confirm it fails because of the intended missing or broken behavior. Fix setup noise before proceeding.
+2. Run `RED`: write one focused example or property and confirm it fails because of the intended missing or broken behavior. For a property, capture the counterexample/replay information and confirm it violates the selected law. Fix setup noise before proceeding.
 3. Run `GREEN`: implement the smallest change satisfying that behavior while preserving neighboring contracts.
 4. Run `REFACTOR`: improve structure after green and rerun the relevant check after meaningful changes.
-5. Repeat for remaining selected behaviors, then run the stated completion checks and mandatory project gates. Broaden only for a distinct newly exposed risk or failure; a fresh reviewer does not create another acceptance bar.
+5. Run `VERIFY`: repeat for remaining selected behaviors, then run the stated completion checks and mandatory project gates. Apply Test Capabilities' retention bar to new checks; temporary proof need not become permanent suite code. Broaden only for a distinct newly exposed consequential risk or failure; a fresh reviewer does not create another acceptance bar.
+
+When called by a coordinator, return the changed behavior, test and production changes, actual commands/results, evidence limits, and remaining scope. The caller resumes integration and owns the original requested outcome; a completed cycle establishes only the behavior it exercised.
 
 ## Gotchas
 
 - If the red test fails because of setup rather than the behavior gap, the cycle chases the harness. Correct the reproduction until its failure identifies the real defect.
 - If one cycle bundles unrelated behaviors, the green step becomes a speculative rewrite. Choose a coherent observable change.
-- If internal services are all replaced, the suite proves fixture agreement rather than production behavior. Keep internal composition real and replace genuine external uncertainty.
-- If expected values are computed by the implementation, the same defect can make both agree. Use requirement-derived examples.
 - If refactoring starts during red, diagnosis and redesign become indistinguishable. Reach green before changing structure.
 - If a tiny fix requires slow end-to-end setup just to satisfy TDD, the workflow costs more than its evidence. Use a narrower existing check and disclose any missing fail-before proof.
 
 ## Deliverables
 
-- focused public-behavior tests and corresponding production changes
+- corresponding production changes and focused public-behavior tests that meet the retention bar; identify temporary checks removed after verification
 - the intended failing-before and passing-after results, or an explicit limit with the closest executable evidence
 - stated completion-check results, residual acceptance gaps, and deferred scope
 

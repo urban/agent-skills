@@ -2,8 +2,6 @@
 
 **Apply when:** selecting test boundaries, substitutes, or evidence for an Effect-specific guarantee.
 
-Exercise the closest public composition that can expose a meaningful mistake in the claim. Replace external uncertainty while preserving relevant boundary semantics. Increase fidelity when the claim is about behavior owned beyond the substitute.
+Distinguish what Effect already guarantees from what the application configures or owns. Observe the consequence of that choice, not the library mechanism in isolation.
 
-**Example:** a domain fake can demonstrate payment-decline handling. It cannot establish provider deduplication, transport cancellation, or recovery after a process restart.
-
-**Tradeoff:** a larger environment can introduce noise without improving evidence; an oversimplified fake can remove the very invariant under test. Choose the boundary by the guarantee and state what remains unproven.
+**Example:** Effect's finalizer semantics are not a reason for a new test. If the application promises to release a subscription when its session ends, exercise the production lifetime wiring and observe release at the subscription boundary. That does not establish that a remote write was canceled.
