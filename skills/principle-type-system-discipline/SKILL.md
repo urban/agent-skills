@@ -14,7 +14,9 @@ Make the compiler reject impossible states, mismatched semantic values, and unha
 - **Keep editing drafts separate from domain values.** A draft may be incomplete or invalid while someone is editing it. Decode it into a validated domain value when it’s ready to apply or submit.
 - **Derive from the authority.** Infer types from the owning schema or contract instead of maintaining parallel shapes. Handle every variant; avoid assertions that conceal missing guarantees.
 
-Verify important rejected combinations with compile-time checks. Static completeness does not establish runtime validity or visual correctness.
+Use the project's compiler checks for static guarantees. Add a targeted type test when losing an important caller-facing rejection or inference guarantee would otherwise go unnoticed.
+
+A valid value does not establish a valid sequence of events or prove that an external effect completed. When a rule depends on order, concurrency, or external facts, read the complete [Correctness by Construction](../principle-correctness-by-construction/SKILL.md) entrypoint (reuse a full read still in context), follow its applicable guidance, and read only supporting resources needed to locate the enforcing owner.
 
 For TypeScript syntax decisions, read [TypeScript Best Practices](../typescript-best-practices/SKILL.md) in full and follow its applicable guidance.
 

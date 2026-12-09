@@ -11,8 +11,8 @@ disable-model-invocation: true
 - Test what a capability promises through the closest public boundary that owns the behavior. Keep its relevant production composition real and control genuine external dependencies.
 - Assert caller-observable outcomes: values, failures, readable state, messages, protocol requests, or resource lifecycle. Derive expectations independently from the implementation.
 - Choose substitutes by the semantics the claim depends on, including persistence, ordering, concurrency, retries, and cleanup. Keep inexpensive, deterministic internal collaborators real.
-- Keep a small suite of complementary checks, proportionate to the project's complexity and consequences of failure. Retain a permanent test for a realistic, consequential regression not already covered by enforced types, static checks, dependency guarantees, or existing tests; weigh its signal against setup, execution, diagnosis, and maintenance cost rather than counts or coverage targets.
-- Choose examples or property-based checks by the contract. Use a property for a named law across a broad input or transition space, with independent expectations and bounded execution cost.
+- Keep the routine suite small and fast. Keep a test in the suite only if it can catch a realistic, consequential regression not already covered by enforced types, static checks, dependency guarantees, or existing tests. Weigh that benefit against setup, execution, diagnosis, and maintenance cost rather than counts or coverage targets.
+- Prefer a focused example when it answers the question. Use a property when a named law needs broader input or transition coverage, with independent expectations and bounded execution cost.
 - Match each claim to what was actually exercised. A defect reproduction must fail because of the intended behavior gap; setup failures establish only a broken check. State unverified behavior and evidence limits explicitly.
 - Keep scenario-defining inputs, actions, and expectations visible together. Construct valid domain values through production constructors or parsers; generate invalid categories deliberately.
 
@@ -38,7 +38,7 @@ Judge each test against two changes: breaking the promised behavior must fail it
 
 Choose the cheapest existing executable evidence that can expose the consequential failure. If a practical reproduction is unavailable, name the missing proof and use the closest useful check; an expensive harness is justified by the risk it covers, not by a desire to label the work tested. TDD owns the ordering of a selected failing-first cycle; this principle judges the evidence without imposing that cycle on every change.
 
-Verification does not automatically justify a permanent CI test. A temporary reproducer, script, or observed runtime check can supply task evidence; retain new test code only when it meets the rule above, and report the proof and any remaining gap. Apply the same bar to review requests: name the missed regression and why existing enforcement misses it. No new permanent test is a valid outcome; weakening an existing test to hide a failure is not.
+Verification does not automatically justify a permanent CI test. A temporary reproducer, script, or observed runtime check can supply task evidence; retain new test code only when it meets the rule above, and report the proof and any remaining gap. Apply the same bar to review requests: name the missed regression and why existing enforcement misses it. No new permanent test is a valid outcome. Do not weaken an existing test to hide a failure.
 
 Exercise domain rules and application orchestration through their real composition. In an effect system, supply controlled external capabilities while retaining the relevant production layers, failure handling, scopes, and cancellation behavior. Broaden to an adapter, runtime, API, CLI, UI, or deployed journey when a named guarantee belongs there.
 

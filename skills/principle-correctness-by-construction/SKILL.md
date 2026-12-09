@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Correctness by Construction
 
-Draft for review. Changes to existing callers remain proposed.
-
 Make consequential violations difficult or impossible to express through the supported operations. Start with the domain rule, then choose the structure and enforcement that can preserve it.
 
 ## Rules
@@ -16,8 +14,8 @@ Make consequential violations difficult or impossible to express through the sup
 - **Design both states and transitions.** A valid state shape does not establish a valid history. Define which events may change state, their preconditions, and which owner may perform the change. Expected failure, cancellation, retry, and uncertain outcomes are legitimate states when they affect caller decisions; incomplete editing drafts need not satisfy submitted domain invariants.
 - **Enforce where violation can occur.** Prefer representations and supported operations that preserve the rule over repeated caller checks. Validate uncontrolled inputs at their boundary. Cross-entity or temporal rules may need database constraints, transactions, atomic updates, resource ownership, or a durable protocol; a local type or preflight check cannot govern every writer or interleaving. Choose architecture and technology by the required guarantees and their actual limits.
 - **Make effects and authority explicit.** Keep state decisions and effect ownership understandable together. Pure transitions and explicit commands can reduce the reasoning burden, while an owning capability coordinates execution, completion, cleanup, and recovery. A transition to success must depend on the fact the contract promises: constructing a typed `Saved` value alone does not establish that persistence completed.
-- **Check consequential behavior before production code when useful.** A small state/reachability model can expose impossible navigation, stale completions, retry races, or missing recovery while the design is still cheap to change. Choose examples, properties, model-based tests, model checking, or proofs according to the property and risk; no formal tool is a default prerequisite.
-- **Keep evidence connected to the claim.** State assumptions, bounds, omitted behavior, and what the check actually establishes. When a model describes an implementation, preserve the correspondence between its states/actions and real operations, including atomicity; replay counterexamples against the implementation where possible. When practical, show that the selected check detects a meaningful broken variant. Update the model or contract only for a justified correction or accepted behavior change, never merely to obtain a pass.
+- **Check consequential behavior before production code when useful.** A small state/reachability model can expose impossible navigation, stale completions, retry races, or missing recovery while the design is still cheap to change. Prefer a focused example when it can settle the question. Use broader searches or formal checks only when the uncertainty warrants them.
+- **Keep evidence connected to the claim.** State assumptions, bounds, omitted behavior, and what the check actually establishes. When a model describes an implementation, preserve the correspondence between its states and actions and the real operations, including atomicity. Use a counterexample to focus verification on a consequential gap at the real owner. Update the model or contract only for a justified correction or accepted behavior change, never merely to obtain a pass.
 
 ## Constraints
 
@@ -28,7 +26,7 @@ Make consequential violations difficult or impossible to express through the sup
 
 ## Ownership and companion guidance
 
-Use these companions only for the named decision; read each selected complete `SKILL.md`, follow its guidance, and load only the supporting resources needed for the assignment.
+Use these companions only for the named decision. Read each selected complete `SKILL.md` (reuse a full read still in context), follow its guidance, and load only the supporting resources needed for the assignment.
 
 - For valid variants, semantic value distinctions, authoritative boundary schemas, and compile-time rejection, read [Type System Discipline](../principle-type-system-discipline/SKILL.md). It owns those representation contracts.
 - For capability contracts, module seams, persistence, transactions, or resource owners, read [Architecture](../architecture/SKILL.md). It owns placement and coordination of the enforcement.

@@ -23,6 +23,10 @@ Use static enforcement as the foundation and fast composed capability tests as t
 
 Protocol fixtures should encode the external specification or a known raw exchange independently of the production serializer. Share a small contract check when implementations must preserve the same observable semantics; avoid building a generic conformance framework for every interface.
 
+## When a design model supplies evidence
+
+If the claim relies on a model, read the complete [Correctness by Construction](../../principle-correctness-by-construction/SKILL.md) entrypoint (reuse a full read still in context), follow its guidance on assumptions and correspondence, and load only resources needed for the claim. A passing model does not show that production writes are atomic or that cancellation stops a remote effect. If a consequential gap remains, use the smallest check through the production composition that owns the guarantee. For example, use controlled responses to replay an old request finishing last through the production capability that decides which result to accept. Keep a check only if it meets the same retention bar as any other test.
+
 ## Tests usually not worth retaining
 
 - Runtime assertions that merely repeat enforced internal types: required fields, argument types, branded distinctions, or exhaustive variants. Do not manufacture impossible internal inputs with casts; test rejection at an actual uncontrolled boundary instead.
@@ -35,7 +39,7 @@ Compiler acceptance does not establish correct values, runtime validation, or co
 ## Confidence per test
 
 - Map proposed scenarios to acceptance criteria and consequential risks. One coherent scenario can cover several criteria; no one-to-one mapping is required.
-- Extend or strengthen an existing scenario before adding a redundant test. Keep failure messages specific enough to identify the broken contract.
+- Reuse or strengthen an existing scenario when it can expose the risk clearly. Keep failure messages specific enough to identify the broken contract.
 - Keep cross-layer overlap only when it catches a distinct consequential failure, such as real database constraints or deployed routing.
 - Keep scenarios independent and deterministic. A single giant journey with unrelated assertions is not a substitute for a small reliable suite.
 - Prefer controlled setup and visible outcomes over sleeps, elaborate harnesses, or diagnostic assertions that merely freeze implementation details.

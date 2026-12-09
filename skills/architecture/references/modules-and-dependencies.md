@@ -66,7 +66,7 @@ Resolve the contract before filling in implementation. Use the existing operatio
 
 - Define accepted inputs and outputs, with boundary schemas for untrusted representations and shared authoritative types where useful.
 - Name recoverable failures and observable effects, including what callers may safely retry and what remains true after a failure.
-- Make required capabilities and resource ownership explicit. Specify consistency, ordering, cancellation, cleanup, or transaction guarantees only where they affect callers.
+- Make required capabilities and resource ownership explicit. Specify consistency, ordering, cancellation, cleanup, or transaction guarantees only where they affect callers. Distinguish what the supported operations prevent by construction from what needs runtime coordination. For shared writes, choose an owner and mechanism that cover all relevant writers. Let the required guarantees guide technology choices; state what still depends on verification or an external assumption.
 - Keep provider wire formats and framework types behind their owning adapter. Composition chooses implementations and lifetimes; application policy remains in the production capability.
 
 Derive expected examples from requirements or protocol specifications, not by running the implementation to calculate its own expected result. Contract independence is semantic independence; it does not require different agents, duplicate implementations, or new packages. A fixture and production adapter may share a type while disagreeing on behavior, so type compatibility alone does not establish substitutability.
