@@ -11,7 +11,8 @@ disable-model-invocation: true
 - Test what a capability promises through the closest public boundary that owns the behavior. Keep its relevant production composition real and control genuine external dependencies.
 - Assert caller-observable outcomes: values, failures, readable state, messages, protocol requests, or resource lifecycle. Derive expectations independently from the implementation.
 - Choose substitutes by the semantics the claim depends on, including persistence, ordering, concurrency, retries, and cleanup. Keep inexpensive, deterministic internal collaborators real.
-- Add evidence for a distinct consequential failure; optimize confidence and feedback cost rather than test count, coverage percentage, or a fixed testing pyramid.
+- Keep a small suite of complementary checks, proportionate to the project's complexity and consequences of failure. Retain a permanent test for a realistic, consequential regression not already covered by enforced types, static checks, dependency guarantees, or existing tests; weigh its signal against setup, execution, diagnosis, and maintenance cost rather than counts or coverage targets.
+- Choose examples or property-based checks by the contract. Use a property for a named law across a broad input or transition space, with independent expectations and bounded execution cost.
 - Match each claim to what was actually exercised. A defect reproduction must fail because of the intended behavior gap; setup failures establish only a broken check. State unverified behavior and evidence limits explicitly.
 - Keep scenario-defining inputs, actions, and expectations visible together. Construct valid domain values through production constructors or parsers; generate invalid categories deliberately.
 
@@ -20,7 +21,8 @@ disable-model-invocation: true
 - Do not replace internal domain behavior or layer wiring with mocks merely because dependencies are injectable. Do not use module replacement as the default seam.
 - Do not export internals or introduce services, layers, or abstractions solely to spy on implementation details.
 - Do not freeze internal call order or counts. Exact interactions are valid evidence when the interaction itself is the public contract.
-- Do not trade away distinct risk coverage to reduce a suite, or repeat the same behavioral proof at every layer.
+- Preserve evidence for consequential contracts when reducing a suite; retire obsolete or low-value cases under the same retention bar. Do not repeat the same behavioral proof at every layer.
+- Do not re-test compiler guarantees or dependency mechanisms. Test the application's own policy, configuration, adaptation, and composition, including consequential validation of uncontrolled inputs.
 - Keep routine suites deterministic; control clocks, randomness, and synchronization, and invoke live external evaluations separately.
 - Do not treat metadata, lint, type, or link checks as proof of runtime behavior, or an executable example as proof of an agent's routing and follow-through. Use those checks for the claims they can establish.
 
@@ -36,9 +38,11 @@ Judge each test against two changes: breaking the promised behavior must fail it
 
 Choose the cheapest existing executable evidence that can expose the consequential failure. If a practical reproduction is unavailable, name the missing proof and use the closest useful check; an expensive harness is justified by the risk it covers, not by a desire to label the work tested. TDD owns the ordering of a selected failing-first cycle; this principle judges the evidence without imposing that cycle on every change.
 
+Verification does not automatically justify a permanent CI test. A temporary reproducer, script, or observed runtime check can supply task evidence; retain new test code only when it meets the rule above, and report the proof and any remaining gap. Apply the same bar to review requests: name the missed regression and why existing enforcement misses it. No new permanent test is a valid outcome; weakening an existing test to hide a failure is not.
+
 Exercise domain rules and application orchestration through their real composition. In an effect system, supply controlled external capabilities while retaining the relevant production layers, failure handling, scopes, and cancellation behavior. Broaden to an adapter, runtime, API, CLI, UI, or deployed journey when a named guarantee belongs there.
 
-Strengthen an existing scenario when it answers the same confidence question clearly. Add focused examples or contract-grounded properties for distinct laws, preserving canonical examples and rejecting vacuous properties.
+Strengthen an existing scenario when it answers the same confidence question clearly. Stop adding tests when the selected consequential contracts have sufficient evidence; an untested helper, branch, or input combination alone is not a gap.
 
 ## Gotchas
 
@@ -51,7 +55,7 @@ Strengthen an existing scenario when it answers the same confidence question cle
 
 ## References
 
-- [`references/test-levels-and-evidence.md`](./references/test-levels-and-evidence.md): Read when: choosing test level, reducing redundant proof, or separating deterministic suites from live evaluation.
+- [`references/test-levels-and-evidence.md`](./references/test-levels-and-evidence.md): Read when: choosing test level, crediting static/dependency guarantees, retaining or reducing tests, or separating deterministic suites from live evaluation.
 - [`references/seams-substitutes-and-interactions.md`](./references/seams-substitutes-and-interactions.md): Read when: composing effect or service layers, replacing collaborators, or asserting interactions and lifecycle behavior.
-- [`references/persistence-and-generated-data.md`](./references/persistence-and-generated-data.md): Read when: choosing database fidelity or constructing and generating domain values.
+- [`references/persistence-and-generated-data.md`](./references/persistence-and-generated-data.md): Read when: choosing database fidelity, constructing domain values, or selecting and bounding property-based tests.
 - [`references/readable-self-contained-tests.md`](./references/readable-self-contained-tests.md): Read when: designing fixtures, helpers, shared hooks, parameterized examples, or independent expectations.
