@@ -39,6 +39,8 @@ Playbooks turn recurring agent workflows into explicit procedures: when to enter
 | [Planning](skills/work-mode/playbooks/planning.md) | Shape a scoped outcome, resolve dependencies, and establish completion checks. |
 | [Create tasks](skills/work-mode/playbooks/create-tasks.md) | Turn scoped work into actionable tracker handoffs when requested. |
 | [Execution](skills/work-mode/playbooks/execute.md) | Implement, integrate, and verify authorized work through completion. |
+| [Simplify Tests](skills/work-mode/playbooks/simplify-tests.md) | Remove redundant tests and keep focused regression evidence. When test evidence changes, Execution calls this after focused checks pass and before final verification. |
+| [Hill Climb](skills/work-mode/playbooks/hill-climb.md) | Explicitly opt in to bounded refactoring around an observable improvement and verified behavior. |
 | [Autopilot](skills/work-mode/playbooks/autopilot.md) | Coordinate successive slices through implementation, independent review, repair and verified integration. |
 | [Open PRs](skills/work-mode/playbooks/open-prs.md) | Open or update requested single or stacked GitHub PRs with correct bases and verification evidence. |
 | [Bounded prototyping](skills/work-mode/playbooks/bounded-prototyping.md) | Run a focused experiment to answer a specific uncertainty before committing to a choice. |

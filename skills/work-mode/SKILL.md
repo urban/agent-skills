@@ -1,6 +1,6 @@
 ---
 name: work-mode
-description: Recover intent, decisions, constraints, and authorization from a prompt, conversation, or session evidence; select a playbook and carry scoped work through completion. Use when starting or resuming agent work through setup, research, brainstorming, specification, planning, task creation, execution, the explicitly selected autopilot playbook, opening single or stacked PRs, bounded prototypes, codebase reviews, or retrospectives, with specialist calls where needed.
+description: Recover intent, decisions, constraints, and authorization from a prompt, conversation, or session evidence; select a playbook and carry scoped work through completion. Use for setup, research, brainstorming, specification, planning, task creation, execution, test simplification, explicitly selected autopilot or hill climbing, opening single or stacked PRs, bounded prototypes, codebase reviews, or retrospectives.
 disable-model-invocation: true
 ---
 
@@ -57,6 +57,8 @@ Reuse full reads still available in the current context. Summaries and metadata 
 | Shape a deliverable and resolve its dependencies          | [Planning](playbooks/planning.md)                                                            | Scoped plan with decisions, evidence and remaining uncertainty              |
 | Create tracker handoffs from scoped work                  | [Create tasks](playbooks/create-tasks.md)                                                    | Read-back tasks and genuine prerequisites; no implementation                |
 | Implement or repair authorized work, ticketed or direct   | [Execute](playbooks/execute.md)                                                              | Integrated result and focused verification                                  |
+| Simplify tests in a selected diff or suite                | [Simplify Tests](playbooks/simplify-tests.md)                                                | Smaller or clearer tests with evidence for consequential behavior             |
+| Explicitly iterate on a bounded refactoring goal          | [Hill Climb](playbooks/hill-climb.md)                                                        | Accepted improvements with checked behavior guardrails                       |
 | Explicitly coordinate slices through implementation and independent review | [Autopilot](playbooks/autopilot.md)                                      | Reviewed, verified slices integrated toward the authorized goal             |
 | Open or update requested single or stacked GitHub PRs    | [Open PRs](playbooks/open-prs.md)                                                            | Correctly based PRs, review package and actual verification evidence         |
 | Resolve an open-ended idea or unsettled design direction  | [Brainstorming](playbooks/brainstorming.md)                                                  | Reviewed direction, rationale, and explicit remaining decisions             |
