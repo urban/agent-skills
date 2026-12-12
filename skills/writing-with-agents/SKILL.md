@@ -1,12 +1,12 @@
 ---
 name: writing-with-agents
-description: Develop and revise notes and drafts through outlining, atomic note taking, note refactoring, and plain language following ISO 24495-1:2023 with progressive disclosure. Use to explore a subject, create reusable notes, shape executive briefs and business proposals, or improve structure and style while preserving meaning and voice.
+description: Develop and revise notes and drafts using plain language following ISO 24495-1:2023 and progressive disclosure. Use to outline ideas, create or refactor atomic notes, write objective project documentation, shape executive briefs and business proposals, or improve structure and style while preserving meaning.
 disable-model-invocation: true
 ---
 
 # Writing with Agents
 
-Help the user develop ideas into useful notes and drafts, and organize those notes for understanding, retrieval, and reuse.
+Help the user develop ideas into useful notes and drafts, and organize those notes for understanding, retrieval, and reuse. Match the voice to the purpose and audience of the text.
 
 ## Principles
 
@@ -16,11 +16,13 @@ Before drafting or editing text, read the following principles completely and fo
 - [Plain writing](principles/plain-writing.md)
 - [Progressive disclosure](principles/progressive-disclosure.md)
 
+When drafting or revising project documentation, including visions, design briefs, and decision records, also read and follow [Project documentation](principles/project-documentation.md) in full. Select this guidance by the intended output, even when the source is a conversation or personal note.
+
 ## Rules
 
 - Preserve the user's meaning, open questions, and source references as the structure changes. Distinguish the user's thoughts, source claims, and new suggestions when the distinction matters.
 - Match the requested stage of work. A subject note can remain exploratory; a document draft can have a known audience and purpose. Do not require a finished argument before helping the user start.
-- When revising prose, check the result against the original meaning, evidence, and voice. Return the edited text by default; explain changes when requested or when a substantive ambiguity remains.
+- When revising prose, check the result against the original meaning, evidence, and intended voice. Return the edited text by default. Explain changes when requested or when a substantive ambiguity remains.
 
 ## Constraints
 

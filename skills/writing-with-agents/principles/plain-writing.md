@@ -2,7 +2,7 @@
 
 ## Judgment
 
-Use plain language following the governing principles of ISO 24495-1:2023. Write in the author's voice with concrete meaning. Prefer wording that helps the reader understand the subject over language that advertises its importance.
+Use plain language following the governing principles of ISO 24495-1:2023. Preserve the author's voice unless the user or the document type calls for a different voice. Prefer wording that helps the reader understand the subject over language that advertises its importance.
 
 ## Rules
 
@@ -26,4 +26,4 @@ Use plain language following the governing principles of ISO 24495-1:2023. Write
 
 ## Constraints
 
-Preserve meaning, attribution, qualifications, and distinctive author phrasing. Keep necessary technical terms, quotations, and requested structures intact. Outlining still uses headings and paragraph bullets. Readability scores and word counts alone do not establish reader success. These patterns guide judgment; they do not establish whether a person or an AI wrote something.
+Preserve meaning, necessary attribution, and qualifications. Keep distinctive phrasing where it fits the intended voice. Keep necessary technical terms, quotations, and requested structures intact. Outlining still uses headings and paragraph bullets. Readability scores and word counts alone do not establish reader success. These patterns guide judgment; they do not establish whether a person or an AI wrote something.
