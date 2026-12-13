@@ -10,6 +10,8 @@ Avoid concurrent ownership of the same mutable artifact. Use independent read-on
 
 ## Integrate and continue
 
+Ask workers to return [session evidence](context-and-handoff.md#make-session-evidence-useful) relevant to the assignment, including applied guidance, corrections and checks that changed a conclusion. Carry consequential findings into the owning conversation once, preserving who verified what and any unresolved decision.
+
 Treat worker reports as evidence to assess. Inspect their results, reconcile assumptions and conflicts against the recovered contract, and run the focused integration checks needed for the claim. The coordinator owns the original requested outcome, including work between assignments and final verification. A worker blocked on one dependency does not block independent work.
 
 For lifecycle transitions, carry forward accepted choices, authorization, rationale, artifacts, and evidence limits. State the next question/result and why this stage is needed. Continue a covered transition without another approval round; ask only when scope, authority, or a consequential unresolved choice changes. A design-only request ends at design; an authorized implementation request continues past a useful design or prototype milestone.

@@ -19,6 +19,20 @@ Prefer the latest explicit user direction when earlier discussion conflicts. Do 
 
 Read available previous conversations through supported history tools or supplied records. If unavailable, identify the missing source and what depends on it. Inspect project artifacts that can recover the missing facts before asking the user to repeat themselves. Do not claim to have read inaccessible history or stop independent work because one fact is unavailable.
 
+## Make session evidence useful
+
+Use ordinary progress updates, worker returns and the closing response. When a skill or playbook first guides the work, name it and the decision it informs. Include its installed revision or pack version once if reliably known. A release date or the current tip of a source repository cannot identify what an earlier session used. Distinguish guidance actually applied from a suggestion, a catalog entry or a required background read.
+
+When the direction changes, preserve the smallest useful explanation while the evidence is available.
+
+- State which consequential choice was made and why, including a correction that changed the approach, a material scope change or an explicit deferral.
+- For an unsuccessful approach or a mistaken assumption, identify the observation that changed the next step. Separate a failed check from a guess about its cause.
+- For a consequential review finding, connect the affected behavior to the disposition and evidence. Preserve unresolved disagreement.
+
+For example, “The direct adapter test passed, but the consumer import failed. I used Test Capabilities to move the check to the public entrypoint. It reproduced the missing export and passed after the fix.”
+
+Keep the account factual and safe to retain. Omit private deliberation, sensitive data, tool transcripts and routine event lists. Fold related updates together. A short task may need only a closing sentence. Respect the host's output constraints and avoid promising future access to the session. Use [commit guidance](commits.md) and the project's existing records for durable intent where appropriate. Create no parallel session log.
+
 ## Preserve rationale where it belongs
 
 Follow project conventions for design notes, specifications, ADRs, and working records. Preserve consequential rationale and rejected tradeoffs when a future executor would otherwise reopen them; code alone often cannot explain these choices. Distinguish a proposed direction from an approved one. Link existing rationale instead of creating competing records or a decision log by default.

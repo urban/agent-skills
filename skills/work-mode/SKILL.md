@@ -10,6 +10,7 @@ disable-model-invocation: true
 - Enter at the current decision. A previous design, experiment, or review may already supply its prerequisites; do not restart discovery or require every lifecycle stage.
 - Carry authorized work through execution and verification, whether acting directly or coordinating permitted subagents. A plan or delegation is not completion of an implementation request.
 - Keep evidence, interpretation, proposed choices, accepted decisions, implementation, and verification distinct. Preserve enough actual context for a fresh executor, rather than merely naming a skill or summarizing a conclusion.
+- Make [session evidence](references/context-and-handoff.md#make-session-evidence-useful) recoverable in normal updates. Identify the skills and playbooks actually applied, their purpose and consequential changes of direction.
 - Read the shared principles in full as required below. Select other expertise and playbooks by the current decision; their guidance stays with its owning skill.
 
 ## Constraints
