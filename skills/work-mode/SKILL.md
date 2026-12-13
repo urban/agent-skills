@@ -92,6 +92,7 @@ Patch/PR review assesses a particular diff and its regressions; use the project'
 
 ## References
 
+- [Commit boundaries and intent](references/commits.md) guides authorized commits and preserves reasons that the diff cannot explain.
 - [Context and handoff](references/context-and-handoff.md): Read when: recovering session intent, resolving conflicting evidence, or preparing a fresh executor.
 - [Skill routing](references/skill-routing.md): Read when: locating specialist or review methodology, selecting technical expertise, or handling an unavailable skill.
 - [Coordination](references/coordination.md): Read when: deciding whether to delegate, assigning ownership, integrating work, or transitioning between executors.
