@@ -14,6 +14,7 @@ Reuse full reads still available in the current context. Summaries and metadata 
 
 - [Reuse Before Reinventing](../principle-reuse-before-reinventing/SKILL.md)
 - [Layers All the Way Down](../principle-layers-all-the-way-down/SKILL.md)
+- [Preserve Optionality](../principle-preserve-optionality/SKILL.md)
 
 **Architecture**
 

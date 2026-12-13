@@ -8,6 +8,7 @@ A library of reusable instructions for working with coding agents, built around 
 
 - [Reuse before reinventing](skills/principle-reuse-before-reinventing/SKILL.md): inspect and exercise existing capabilities before adding another implementation; explain the unmet requirement when something new is justified.
 - [Layers all the way down](skills/principle-layers-all-the-way-down/SKILL.md): build useful specializations from supported primitives with explicit composition semantics and laws.
+- [Preserve optionality](skills/principle-preserve-optionality/SKILL.md) by sharing authoritative rules and keeping independent choices easy to change. Weigh the cost of keeping an option open against the work of changing direction later.
 - [Correctness by construction](skills/principle-correctness-by-construction/SKILL.md): design states and transitions to preserve domain rules, and enforce each rule where it can be broken.
 - [Type system discipline](skills/principle-type-system-discipline/SKILL.md): represent valid states explicitly and let the compiler reject invalid combinations.
 - [Test capabilities](skills/principle-test-capabilities/SKILL.md): verify promised behavior at the closest public boundary using the relevant production code. Keep a permanent test only if it can catch an important regression that existing guarantees or checks would miss.
