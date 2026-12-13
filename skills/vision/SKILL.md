@@ -27,11 +27,13 @@ disable-model-invocation: true
 
 ## Workflow
 
+Before drafting or revising, read the complete [Writing with Agents](../writing-with-agents/SKILL.md) entrypoint and only the supporting resources required for project documentation. Follow its guidance for the initial draft and every revision. Use the evidence, current text, and owner's decisions to propose wording for future contributors. State commitments directly without naming the owner as the source of each decision. Check the wording against the reasons and conditions, then resume the review below. Only the owner can accept the vision.
+
 1. **Establish the baseline.** Read the existing vision and relevant project documentation. If several documents claim authority, resolve the conflict before editing. Preserve unrelated sections and local changes.
 2. **Find the evidence.** Inspect merged PRs, falling back to default-branch commits. Read representative changes and their rationale, not just titles. Build a private mapping from candidate commitments to concrete sources; ask about important gaps or contradictions.
 3. **Draft the vision.** Use [the vision template](./assets/vision-template.md). Aim for about a page: purpose and audience, a few principle sections, concrete scope boundaries, and closing accept/resist criteria. For an existing vision, show the proposed changes and their evidence. Keep source mapping available for review without filling the prose with a research log.
 4. **Challenge the draft.** Follow [the review guidance](./references/review.md). Present a small batch of consequential hypothetical changes, explain the strongest case on each side, and ask for the owner's judgment and reasoning. Keep the latest draft available in chat or the owner's chosen review surface.
-5. **Revise and finish.** Fold the reasoning and conditions into the vision; show how each answer changed the text. Continue where meaningful ambiguity remains, then present the revised draft for acceptance. Never infer acceptance from silence. Save the accepted text to the selected destination. In section mode, preserve every byte outside that section; create `STRATEGY.md` with a project title and Vision section if absent. Report the location and any unresolved questions.
+5. **Revise and finish.** Fold the reasoning and conditions into the vision. In the review discussion, explain how each answer changed the draft. Continue where meaningful ambiguity remains, then present the revised draft for acceptance. Never infer acceptance from silence. Save the accepted text to the selected destination. In section mode, preserve every byte outside that section; create `STRATEGY.md` with a project title and Vision section if absent. Report the location and any unresolved questions.
 
 ## Gotchas
 

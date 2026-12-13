@@ -68,6 +68,8 @@ Interface First owns UI design iteration and comparison with accepted designs.
 
 [Writing with Agents](skills/writing-with-agents/SKILL.md) helps develop and revise notes and drafts. It covers [outlining](skills/writing-with-agents/playbooks/outlining.md), [atomicity](skills/writing-with-agents/principles/atomicity.md), [refactoring notes](skills/writing-with-agents/playbooks/refactoring-notes.md), and [plain writing](skills/writing-with-agents/principles/plain-writing.md) following ISO 24495-1:2023. [Progressive disclosure](skills/writing-with-agents/principles/progressive-disclosure.md) guides executive briefs and business proposals from high-level context and the main point into supporting detail.
 
+[Project documentation](skills/writing-with-agents/principles/project-documentation.md) uses a calm, objective voice and names people only when their identity matters. [Vision](skills/vision/SKILL.md) applies this guidance to drafts and revisions so contributors can see what the project commits to and why.
+
 ### Understand an application
 
 Use these skills directly for read-only investigation or a conversational walkthrough. They inspect existing evidence without running the application or its tests.
