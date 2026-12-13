@@ -30,7 +30,7 @@ Distinguish a single occurrence from repeated reports. A review finding, an ensu
 ## Increment 1 — Produce useful evidence and learn during development
 
 - Keep consequential changes independently understandable. When commits are authorized, prefer a coherent decision or outcome per commit. Use the body for intent, tradeoffs and constraints a reader cannot recover from the diff. Preserve lasting architectural decisions in the project's existing decision records.
-- Make actual skill and playbook use visible in ordinary conversation, including purpose and a reliable revision when available. Capture corrections, failed assumptions, material scope changes, deferrals and review outcomes where they affect decisions. Avoid narrating routine steps.
+- Make actual skill and playbook use visible in ordinary conversation, including purpose, material deviations and a reliable revision when available. Capture corrections, failed assumptions, material scope changes, deferrals and review outcomes where they affect decisions. Avoid narrating routine steps.
 - Work Mode calls a lightweight incremental retrospective at meaningful completion or blocked boundaries. Autopilot owns one pass per accepted or blocked slice, consolidating observations from workers. Stay within the current assignment. Routine success needs no report. Keep comprehensive investigation separately selectable.
 
 **Acceptance.** Trace a real decision from session to change. A trivial change can have a title alone. A correction yields one useful lesson despite several reviewers. Routine completion, blocked work and a nested repair produce no extra log, duplicate pass, required approval or unrelated edits.
@@ -39,13 +39,15 @@ Distinguish a single occurrence from repeated reports. A review finding, an ensu
 
 Discover accessible evidence at runtime, using supported history tools and project records. Bound the inquiry by the question, project, time or revision, and actual access. A project retrospective correlates sessions with local changes. A process retrospective compares only authorized projects and shares sanitized conclusions. Preserve private source material in its original context.
 
+Recover the latest useful boundary from a previous retrospective with known coverage, a release, an intervention or a requested range. If uncertain, use a bounded overlap, deduplicate and disclose the gap. A skill's commit date does not establish when it reached an agent.
+
+Have Why trace design intent through commit bodies, decisions and related session evidence. Keep the author’s recorded reasons distinct from later interpretations. Retrospective uses that distinction when evaluating the process.
+
 Check whether relevant guidance existed, was actually available and used, and affected the outcome. Group by cause and look for counterexamples. Prefer a structural remedy for an objective failure. Consider routing, instructions or sequencing for judgment failures. State which owner can act, what to remove, and how to evaluate the proposal.
 
 **Acceptance.** Explain the export and route examples above without assuming a shared cause. Count duplicate reports once, preserve an intentional difference, and give a bounded answer when one session is unavailable. Distinguish documented intent from a plausible inference.
 
 ## Increment 3 — Evaluate changes over time
-
-Recover the latest useful boundary from a previous retrospective with known coverage, a release, an intervention or a requested range. If uncertain, use a bounded overlap, deduplicate and disclose the gap. A skill's commit date does not establish when it reached an agent.
 
 Compare opportunities for recurrence, useful catches, misses and false alarms. Replay a known failure and a legitimate case when authorized. Evaluate whether simpler guidance works as well. Retain, narrow or retire practices on evidence. A period without exposure leaves effectiveness unknown.
 
