@@ -1,8 +1,8 @@
-# Coordinate an autonomous slice-and-review loop
+# Autopilot
 
 ## Entry conditions and required context
 
-Use only when the user explicitly selects this loop for an authorized implementation goal: subagents build bounded slices, separate agents review them, and later implementers build on accepted results. Follow the [Work Mode entrypoint](../SKILL.md) for shared scope, authorization and principles. Ordinary implementation uses [execution](execute.md) directly.
+Use only when the user explicitly selects autopilot for an authorized implementation goal: subagents build bounded slices, separate agents review them, and later implementers build on accepted results. Follow the [Work Mode entrypoint](../SKILL.md) for shared scope, authorization and principles. Ordinary implementation uses [execution](execute.md) directly.
 
 Read the goal and completion conditions, project instructions, settled requirements and decisions, existing slices/dependencies if present, current code and integration state, and required checks. Read [coordination](../references/coordination.md) for worker assignments and [context and handoff](../references/context-and-handoff.md) for the working contract. Use available project/host patch-review guidance for review methodology; this playbook owns the loop and its bounded review assignment.
 
