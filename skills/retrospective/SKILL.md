@@ -1,15 +1,15 @@
 ---
 name: retrospective
-description: Learn from completed development work using conversations, session records, tool results, diffs, checks, handoffs, and feedback. Use when asked for a retrospective or lessons about execution, coordination, tools, or guidance; return prioritized, evidence-backed improvements.
+description: Learn from development evidence. Use an incremental retrospective at a completed or blocked assignment, or a comprehensive retrospective to investigate execution, coordination, tools and guidance and rank improvements.
 disable-model-invocation: true
 ---
 
 ## Rules
 
 - Investigate the cost of understanding, changing, coordinating, and verifying actual work. Use standards to inform judgment, not as a process scorecard.
-- Discover and read every available `principle-*` skill and its bundled instructional resources in full using the procedure below; do not filter these reads by perceived relevance.
+- For a comprehensive retrospective, discover and read every available `principle-*` skill and its bundled instructional resources in full using the procedure below.
 - Separate observed friction, causal hypotheses, and expected benefits. Use recorded timings/counts when available; measured speed claims require measurements.
-- Make subtraction explicit: name obsolete instructions, duplicate gates, workarounds, handoffs, or misleading examples to remove, their supported replacement, and useful practices to preserve.
+- When proposing changes, make subtraction explicit and name obsolete instructions, duplicate gates, workarounds, handoffs, or misleading examples to remove, their supported replacement, and useful practices to preserve.
 - Prefer structural prevention for objective recurring mistakes. Use prose for contextual judgment rather than adding another reminder by default.
 
 ## Constraints
@@ -18,6 +18,11 @@ disable-model-invocation: true
 - Keep the inquiry bounded to the requested work. Inspect code or tooling to resolve a cause question; do not initiate a whole-codebase audit merely because source or history is available.
 - Do not infer delays, motives, or process history from source code alone, or promote one incident into a universal rule.
 - Reuse existing evidence and tools. Broad suites, live models, new benchmark infrastructure, and orchestration layers require a concrete need.
+
+## Choose the scope
+
+- **Incremental.** When explicitly called for a short pass on the current assignment, follow [Learn from the current assignment](playbooks/incremental.md) and return. Use only the evidence at hand. Skip the comprehensive discovery, workflow and backlog below.
+- **Comprehensive.** Use the rest of this entrypoint when asked for a retrospective without a narrower scope, an investigation of earlier work, or prioritized improvements.
 
 ## Requirements
 

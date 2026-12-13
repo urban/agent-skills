@@ -56,6 +56,14 @@ For an information gap, Work Mode's [research playbook](../skills/work-mode/play
 
 The selected entry skill remains responsible for the requested outcome. A specialist's result is one part of the work when the original request is broader. This composition happens through instructions and links; it does not require separate agents, chats, a network protocol, or a universal handoff format. There is no required pipeline through every skill: the entry point depends on the work at hand.
 
+## Learning from development
+
+Work Mode uses ordinary updates to explain which skills shaped the work and which corrections changed its direction. When commits are authorized, each [commit](../skills/work-mode/references/commits.md) keeps a coherent change together with the reason a future reader might otherwise miss.
+
+At completion or a blocked stop, the owner takes a [short retrospective](../skills/retrospective/playbooks/incremental.md) using the evidence at hand. Autopilot does this once per slice. If two reviewers spot the same stale generated file and a build confirms it, that is one mistake. A useful lesson might be to check generated output before the build. Routine success needs no extra report.
+
+For a broader question, request a [comprehensive retrospective](../skills/retrospective/SKILL.md). It can use available session history, Git, reviews and checks to ask whether the same mistake recurred and how a previous remedy performed. No separate log is required.
+
 ## Selecting skills and loading guidance
 
 Skills in this pack require deliberate activation. A person selects an entry skill, or an already selected skill explicitly calls another skill when its expertise is needed. The frontmatter description helps identify a skill's purpose; the entrypoint explains its scope and links to the guidance it uses.

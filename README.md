@@ -64,7 +64,7 @@ Interface First owns UI design iteration and comparison with accepted designs.
 
 ### Retrospective
 
-[Retrospective](skills/retrospective/SKILL.md) is a standalone skill for learning from actual development work and improving tools, guidance, coordination, and execution. It returns a prioritized improvement backlog grounded in session evidence. Work Mode calls it through the routing playbook above when needed.
+Work Mode calls [Retrospective](skills/retrospective/SKILL.md) at completion or a blocked stop. It draws on the current session and surfaces a useful lesson when there is one. Autopilot does this once per slice. Ask for a comprehensive retrospective to investigate past work and rank improvements.
 
 ### Writing with Agents
 
