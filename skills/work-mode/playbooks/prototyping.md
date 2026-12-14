@@ -1,4 +1,4 @@
-# Run a bounded experiment
+# Prototyping
 
 ## Entry conditions
 
