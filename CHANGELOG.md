@@ -1,5 +1,11 @@
 # @urban/agent-skills
 
+## 1.3.1
+
+### Patch Changes
+
+- [#9](https://github.com/urban/agent-skills/pull/9) [`fdc5854`](https://github.com/urban/agent-skills/commit/fdc58543d3b36dde4f39edab4403e2041a1cec2b) Thanks [@urban](https://github.com/urban)! - Work Mode’s Prototyping playbook now lives at `skills/work-mode/playbooks/prototyping.md`. Update any direct links to `bounded-prototyping.md`. Experiments retain the same scope and effort limits. The README now groups playbooks by task and explains how Work Mode uses shared principles and specialist skills.
+
 ## 1.3.0
 
 ### Minor Changes
