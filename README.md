@@ -64,7 +64,7 @@ Interface First owns UI design iteration and comparison with accepted designs.
 
 ### Retrospective
 
-Work Mode calls [Retrospective](skills/retrospective/SKILL.md) at completion or a blocked stop. It draws on the current session and surfaces a useful lesson when there is one. Autopilot does this once per slice. Ask for a comprehensive retrospective to investigate past work and rank improvements.
+Work Mode calls [Retrospective](skills/retrospective/SKILL.md) at completion or a blocked stop. It draws on the current session and surfaces a useful lesson when there is one. Autopilot does this once per slice. Ask for a [project retrospective](skills/retrospective/playbooks/project.md) to trace decisions across sessions or a [process retrospective](skills/retrospective/playbooks/process.md) to compare practices across projects you select.
 
 ### Writing with Agents
 

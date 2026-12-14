@@ -62,7 +62,12 @@ Work Mode uses ordinary updates to explain which skills shaped the work and whic
 
 At completion or a blocked stop, the owner takes a [short retrospective](../skills/retrospective/playbooks/incremental.md) using the evidence at hand. Autopilot does this once per slice. If two reviewers spot the same stale generated file and a build confirms it, that is one mistake. A useful lesson might be to check generated output before the build. Routine success needs no extra report.
 
-For a broader question, request a [comprehensive retrospective](../skills/retrospective/SKILL.md). It can use available session history, Git, reviews and checks to ask whether the same mistake recurred and how a previous remedy performed. No separate log is required.
+For a broader question, select [Retrospective](../skills/retrospective/SKILL.md) directly or through Work Mode. A comprehensive investigation can focus on one assignment or use existing history across sessions.
+
+- “Review this project's client generation failures since the last release.” A [project retrospective](../skills/retrospective/playbooks/project.md) connects session decisions, commits, reviews and checks, counting repeated reports of the same incident once.
+- “Compare how the two projects I've selected verify public entrypoints.” A [process retrospective](../skills/retrospective/playbooks/process.md) tests whether the underlying cause is shared, preserves local exceptions and limits the answer to details suitable for its audience.
+
+Both can resume from a previous answer with known coverage. Missing sources stay visible. Neither requires a separate log.
 
 ## Selecting skills and loading guidance
 

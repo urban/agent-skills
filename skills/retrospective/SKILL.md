@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: Learn from development evidence. Use an incremental retrospective at a completed or blocked assignment, or a comprehensive retrospective to investigate execution, coordination, tools and guidance and rank improvements.
+description: Learn from development evidence. Select a short pass on current work, a comprehensive investigation, a project retrospective across sessions or a process retrospective comparing authorized projects.
 disable-model-invocation: true
 ---
 
@@ -23,7 +23,9 @@ disable-model-invocation: true
 ## Choose the scope
 
 - **Incremental.** When explicitly called for a short pass on the current assignment, follow [Learn from the current assignment](playbooks/incremental.md) and return. Use only the evidence at hand. Skip the comprehensive discovery, workflow and backlog below.
-- **Comprehensive.** Use the rest of this entrypoint when asked for a retrospective without a narrower scope, an investigation of earlier work, or prioritized improvements.
+- **Comprehensive.** Use the requirements, workflow and deliverables below for a requested retrospective unless a short pass was selected. For one assignment, use its existing evidence. For a broader inquiry, select one of the following procedures by the question. Apply it while framing the work and explaining causes, then finish the same workflow once.
+  - **Project.** For history across sessions or changes in one project, read and follow the [project retrospective](playbooks/project.md).
+  - **Process.** For a comparison across authorized projects, read and follow the [process retrospective](playbooks/process.md). Never widen a single-project inquiry just because the practice might be shared.
 
 ## Requirements
 
