@@ -29,6 +29,8 @@ disable-model-invocation: true
 
 Use the intended result, constraints, project instructions, accepted decisions, actual outcome, and available development evidence: conversations, task/session records, tool results, diffs, checks, handoffs, corrections, and user feedback. Infer routine scope from context; ask only for a material unresolved choice. Missing history supports a limited retrospective, not a fabricated account.
 
+When the question reaches beyond the supplied work, read and follow [Recover development history](references/historical-evidence.md) while framing the inquiry. State which projects, sources and intervals the findings cover, including gaps and uncertain matches. Preserve enough context for a later inquiry to resume without counting the same event twice.
+
 Principles are required inputs; select other standards only for the cause being investigated. These references provide judgment, not authorization to execute implementation workflows.
 
 | Standard | Read when |
