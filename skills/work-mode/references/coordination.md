@@ -2,11 +2,19 @@
 
 Ordinary execution may stay with one agent. Use delegation only when permitted and when bounded ownership or an independent perspective improves the work. The explicitly selected [Autopilot](../playbooks/autopilot.md) playbook requires separate implementation and review agents and owns its assignment sequence. Host/project rules control availability, concurrency, models, and worker reuse; this reference grants no additional permission to spawn agents.
 
+## Protect overlapping work
+
+Before editing, check which files, generated outputs or staging area another assignment might change. Identify the starting revision, existing edits and who will integrate. A single agent can collide with another session. Disjoint work can stay in place when the shared state is safe.
+
+- When writes could overlap, prefer a separate worktree or an isolated copy based on the agreed revision. If the work depends on uncommitted changes, establish which changes belong in the baseline. A clean checkout can omit a prerequisite.
+- If isolation is unavailable, separate ownership by file or sequence the overlapping writes. Continue independent work. Leave an unresolved overlap untouched and tell the owner what must be reconciled.
+- Before integration, recheck the destination and staged changes for drift. Bring back only the intended patch. Preserve other edits, including hunks in the same file. Inspect the actual result and rerun affected checks if its inputs differ. A clean candidate alone cannot verify the combined checkout.
+
 ## Assign a bounded result
 
 Give a worker the relevant [working contract](context-and-handoff.md), a concrete question or result, owned files/responsibilities, dependencies, permitted side effects, and completion evidence. State that others may be working in the same project; preserve their changes and accommodate their interfaces. Share the actual settled decisions and exceptions, not just the intended conclusion. Identify the installed pack relative to the worker's working directory and list selected entrypoints and resources relative to that pack. Explicitly instruct the worker to read the entrypoints in full, follow them, and load only their required resources; keep paths relative in the brief. Naming a skill or relying on the parent's loaded context does not load it for a worker.
 
-Avoid concurrent ownership of the same mutable artifact. Use independent read-only investigation or isolated edits where practical. Identify who owns integration, the canonical record, and user decisions. Do not delegate a decision the user must make, duplicate valid verification without a reason, or create another review gate merely because a worker was used.
+Keep investigations read-only when possible. Identify who owns the canonical record and user decisions. Do not delegate a decision the user must make, duplicate valid verification without a reason, or create another review gate merely because a worker was used.
 
 ## Integrate and continue
 

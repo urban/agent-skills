@@ -2,7 +2,7 @@
 
 **Enter when:** implementation or repair is authorized, either as ticketed slices or a direct change. Use existing scope and settled decisions. Do not invent tickets to execute; if a material decision remains, resolve that part through [planning](planning.md) while continuing independent work.
 
-**Read:** project instructions, accepted contracts/targets and decisions, current code, relevant evidence, task/prerequisites when present and required project checks. Use [coordination](../references/coordination.md) for permitted delegation and [skill routing](../references/skill-routing.md) for expertise.
+**Read:** project instructions, accepted contracts/targets and decisions, current code, relevant evidence, task/prerequisites when present and required project checks. If other work could touch the same files or staging area, [protect overlapping work](../references/coordination.md#protect-overlapping-work) before editing, even when working alone. Use [coordination](../references/coordination.md) for permitted delegation and [skill routing](../references/skill-routing.md) for expertise.
 
 ## Implement, integrate and finish
 
