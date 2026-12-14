@@ -1,6 +1,6 @@
 ---
 name: why
-description: Investigate why an implementation or architecture took its present shape using decision records, history, discussions, and implementation evidence. Use for design rationale, alternatives, historical constraints, and tradeoffs; distinguish explicit reasons from inference and known unknowns.
+description: Investigate why an implementation or architecture took its present shape using decision records, history, discussions, and implementation evidence. Use for design rationale, alternatives, historical constraints and tradeoffs. Trace recorded intent through commit bodies and related sessions and distinguish it from inference.
 disable-model-invocation: true
 ---
 
@@ -18,6 +18,7 @@ Explain the decisions behind the system, beyond what its current mechanics alone
 
 ## Constraints
 
+- Stay within the authorized project, question and audience. Reuse supplied evidence and consult accessible history only to resolve a specific gap. Keep confidential source details local. Respect missing or restricted records.
 - Read-only: inspect records, source, and existing artifacts without changing files, posting messages, or updating decisions. Do not execute application code, tests, builds, services, or experiments to validate a rationale.
 - Do not present plausible benefits as recorded intent, commit chronology as causation, or inferred alternatives as options the authors actually considered.
 - Do not silently reopen settled decisions, recommend replacement architecture, or manufacture tradeoffs for every minor implementation choice.
@@ -29,7 +30,7 @@ Read and follow [Investigate design rationale](playbooks/investigate.md) for the
 
 ## Result
 
-Return the supported explanation of rationale and tradeoffs, useful analytical diagrams, source references, and known unknowns. When called by another skill, preserve the confidence and provenance of each finding so the caller can explain it accurately.
+Return the supported explanation of rationale and tradeoffs, useful analytical diagrams, source references, and known unknowns. When called by another skill, return the source and revision for each material reason where safe, its status at the time and any uncertainty. Leave judgments about process effectiveness to the caller.
 
 ## Gotchas
 

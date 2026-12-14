@@ -4,7 +4,7 @@ Adapt the existing plan instead of creating a second one. Use only sections rele
 
 ## Outcome and contract
 
-What the user or caller can do before/after; scope and exclusions; inputs/outputs, consequential failures and recovery; settled decisions and actual approval state. Link requirements and exact specialist results when relevant.
+What changes, what must keep working and what remains valid if later work is delayed? Identify genuine prerequisites, exclusions, consequential failures and recovery, decisions and actual approval state. Link requirements and exact specialist results when relevant.
 
 ## Capability and risk
 
@@ -12,4 +12,4 @@ Real now, becoming real, remaining simulated and existing seams. Ownership and a
 
 ## Delivery and evidence
 
-Integration owner, focused checks and their claims, applicable existing project gates (if any), and demonstration. Include human feedback or checkpoints only when explicitly required by the user or project. Name necessary owning-record updates. For UI changes, link Interface First's reviewed states, target/source revisions and module/review implications. Link tracker handoffs only when task creation is authorized; create no competing task list.
+Authorized destination and integration owner, focused checks and their claims, applicable existing project gates (if any), and demonstration. Carry applicable [review requirements](../SKILL.md#verification-review-and-integration) and their timing. Name necessary owning-record updates. For UI changes, link Interface First's reviewed states, target/source revisions and module/review implications. Link tracker handoffs only when task creation is authorized; create no competing task list.

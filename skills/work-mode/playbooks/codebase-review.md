@@ -2,7 +2,7 @@
 
 ## Entry conditions
 
-Use for source/contracts/tests/configuration quality, maintainability, simplification, or ease of future changes in a selected subsystem or whole project. The object is the existing codebase, not just a patch. If the request concerns a PR/diff, use patch-review guidance instead; a related architectural question does not authorize a broader audit.
+Use for source/contracts/tests/configuration quality, maintainability, simplification, or ease of future changes in a selected subsystem or whole project. The object is the existing codebase, not just a patch. If the request concerns a PR/diff, use [Change Review](change-review.md). For agreement across selected sources use [Reconciliation](reconciliation.md). Neither implies a broader audit.
 
 Work Mode owns this review methodology and its prioritized improvement report.
 

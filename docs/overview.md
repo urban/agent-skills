@@ -56,6 +56,53 @@ For an information gap, Work Mode's [research playbook](../skills/work-mode/play
 
 The selected entry skill remains responsible for the requested outcome. A specialist's result is one part of the work when the original request is broader. This composition happens through instructions and links; it does not require separate agents, chats, a network protocol, or a universal handoff format. There is no required pipeline through every skill: the entry point depends on the work at hand.
 
+## Review and integration
+
+A slice leaves the software in a valid state even if the next change is delayed. For example, a server can learn to accept both old and new request formats before clients switch. Each step has an observable result and its own checks. Several slices can share a task or PR.
+
+The implementer checks the actual change and reports what was exercised. An author may miss an assumption shared by the code and its tests. [Change Review](../skills/work-mode/playbooks/change-review.md) lets a separate reviewer work from the intended behavior, inspect callers and test a counterexample. [Autopilot](../skills/work-mode/playbooks/autopilot.md) requires that independent pass before local integration of each slice. Ordinary execution can finish with author verification where no other review is required.
+
+Human review serves a different purpose. A designer can choose between two proposed interactions in a local preview. A collaborator can resolve an API question asynchronously on a requested PR. A settled design can proceed through fidelity checks without another approval. [Execution](../skills/work-mode/playbooks/execute.md#reach-the-authorized-destination) respects the agreed destination, including a direct push when authorized. A published PR, an integrated change and a release are separate outcomes.
+
+### After integration
+
+A user can start a fresh review session without a lead agent. Try either request in a checkout with this pack.
+
+> Read `skills/work-mode/SKILL.md`. Review the last three commits on the default branch as one change. Identify what still fails at the tip. Report only.
+
+> Read `skills/work-mode/SKILL.md`. Reconcile the documented CLI options with the current parser and help output. Preserve intentional aliases and report unresolved differences.
+
+The first asks which regressions the change introduced. The second uses [Reconciliation](../skills/work-mode/playbooks/reconciliation.md) to check a promise across sources. An active coordinator can assign either task. A separately configured push event or scheduled job can also start one, supplying pinned revisions, scope and a place for results. The pack includes [instructions for these callers](../skills/work-mode/references/coordination.md#post-integration-checks) and installs no background process.
+
+## Learning from development
+
+Work Mode uses ordinary updates to explain which skills shaped the work and which corrections changed its direction. When commits are authorized, each [commit](../skills/work-mode/references/commits.md) keeps a coherent change together with the reason a future reader might otherwise miss.
+
+At completion or a blocked stop, the owner takes a [short retrospective](../skills/retrospective/playbooks/incremental.md) using the evidence at hand. Autopilot does this once per slice. If two reviewers spot the same stale generated file and a build confirms it, that is one mistake. A useful lesson might be to check generated output before the build. Routine success needs no extra report.
+
+For a broader question, select [Retrospective](../skills/retrospective/SKILL.md) directly or through Work Mode. A comprehensive investigation can focus on one assignment or use existing history across sessions.
+
+- “Review this project's client generation failures since the last release.” A [project retrospective](../skills/retrospective/playbooks/project.md) connects session decisions, commits, reviews and checks, counting repeated reports of the same incident once.
+- “Compare how the two projects I've selected verify public entrypoints.” A [process retrospective](../skills/retrospective/playbooks/process.md) tests whether the underlying cause is shared, preserves local exceptions and limits the answer to details suitable for its audience.
+
+Both can resume from a previous answer with known coverage. Missing sources stay visible. Neither requires a separate log.
+
+You can also ask, “Did the client freshness check help, and can we remove the manual reminder?” [Evaluate the change](../skills/retrospective/playbooks/evaluate.md) against work that could have produced stale output. [Compare the simpler procedure](../skills/retrospective/playbooks/simplify-guidance.md) on a stale client and a valid build. A quiet week without relevant changes tells you little about the protection.
+
+### Periodic retrospectives
+
+Use the same [periodic procedure](../skills/retrospective/playbooks/periodic.md) manually or from a host you configure separately. Choose the authorized projects, source access, time zone, first interval and private result destination. The host must be able to read any earlier result you want it to use. These examples assume paths relative to the installed pack root.
+
+**Weekly project example**
+
+> Read `retrospective/SKILL.md` in full from the installed pack, follow its guidance and load only the resources required for this periodic project retrospective. Review verification failures in the current project through the scheduled cutoff. On the first run cover the preceding seven days. Resume from known coverage thereafter. Return findings and gaps here. Make no edits.
+
+**Monthly process example**
+
+> Read `retrospective/SKILL.md` in full from the installed pack, follow its guidance and load only the resources required for this periodic process retrospective. Compare verification decisions across the projects explicitly listed in this assignment. Start with the previous calendar month, then resume through each monthly cutoff. Return sanitized findings here. Identify any gaps and leave proposed changes for their owners.
+
+Scheduling, access to additional projects and authorization to implement improvements are separate decisions.
+
 ## Selecting skills and loading guidance
 
 Skills in this pack require deliberate activation. A person selects an entry skill, or an already selected skill explicitly calls another skill when its expertise is needed. The frontmatter description helps identify a skill's purpose; the entrypoint explains its scope and links to the guidance it uses.

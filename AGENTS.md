@@ -51,4 +51,14 @@ Preserve unrelated metadata. Descriptions explain when a caller should select a 
 - Run `pnpm run check-frontmatter` after changing skills or their metadata. It checks YAML, names, and explicit-only policies in skill frontmatter and host configuration.
 - Run `pnpm run check-markdown-links` after changing Markdown files. It checks portable local links and local heading fragments across the library and documentation.
 - When a checker changes, run `pnpm run typecheck` and its focused tests (`pnpm run test:frontmatter` or `pnpm run test:markdown-links`).
-- Run affected executable helpers and their focused tests when their behavior changes. Assess instruction quality with proportionate behavioral evidence; static checks do not establish agent or host behavior.
+- Run affected executable helpers and their focused tests when their behavior changes.
+
+### Evaluating changes to agent behavior
+
+For a new playbook or a material change to guidance, identify the decision or action that should change, a failure an observer could detect, and a legitimate case that should remain unaffected. Choose the smallest representative assignment that could expose the difference.
+
+- Exercise the skill through the entrypoint a user would select. When testing routing, give the agent the task without naming the downstream step or revealing the expected answer.
+- Judge the actual actions, resulting work and evidence recoverable from ordinary execution. For example, to check whether an agent preserves a decision, try to recover its reason from the commit and session. Allow different wording.
+- State what ran, what happened and what remains unverified in the existing response or change record. Distinguish an author walkthrough from an observed run. A link check can establish reachability, and a file read can establish access. Neither establishes that the agent followed the guidance.
+
+Scale the exercise to the risk. Reuse relevant runs when available. If execution is unavailable or outside the authorization, report the gap and the closest useful evidence. This requires no new report, separate agent or permanent test harness.

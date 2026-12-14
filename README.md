@@ -8,6 +8,8 @@ A library of reusable instructions for working with coding agents, built around 
 
 - [Reuse before reinventing](skills/principle-reuse-before-reinventing/SKILL.md): inspect and exercise existing capabilities before adding another implementation; explain the unmet requirement when something new is justified.
 - [Layers all the way down](skills/principle-layers-all-the-way-down/SKILL.md): build useful specializations from supported primitives with explicit composition semantics and laws.
+- [Preserve optionality](skills/principle-preserve-optionality/SKILL.md) by sharing authoritative rules and keeping independent choices easy to change. Weigh the cost of keeping an option open against the work of changing direction later.
+- [Design for feedback](skills/principle-design-for-feedback/SKILL.md) by choosing evidence that exposes mistakes, preserving why decisions were made and checking whether changes to the process help.
 - [Correctness by construction](skills/principle-correctness-by-construction/SKILL.md): design states and transitions to preserve domain rules, and enforce each rule where it can be broken.
 - [Type system discipline](skills/principle-type-system-discipline/SKILL.md): represent valid states explicitly and let the compiler reject invalid combinations.
 - [Test capabilities](skills/principle-test-capabilities/SKILL.md): verify promised behavior at the closest public boundary using the relevant production code. Keep a permanent test only if it can catch an important regression that existing guarantees or checks would miss.
@@ -20,9 +22,9 @@ Work Mode and Architecture require reading every shared principle entrypoint in 
 
 [Work Mode](skills/work-mode/SKILL.md) is the coordinating skill for general development work. It recovers your intent, existing decisions, constraints, and authorization, then selects the playbook that fits the current task. It carries the requested outcome through completion and verification.
 
-Work Mode owns codebase review directly. For high-level information and prior art, it calls [Research](skills/research/SKILL.md). For selected test-first work, it calls [TDD](skills/tdd/SKILL.md) across programming languages and frameworks. For UI work, it can call [Interface First](skills/interface-first/SKILL.md); to learn from completed development work, it calls the standalone [Retrospective](skills/retrospective/SKILL.md) skill. Each specialist returns results for Work Mode to incorporate and continue, and can also be used directly for a focused assignment.
+The implementer verifies each change. A separate reviewer can inspect it before or after integration. Ask for human feedback when a choice needs judgment, such as picking between two prototypes. A PR gives collaborators a place to discuss the change asynchronously. You can also inspect it locally or authorize a direct push where the project permits one.
 
-Explicitly select the [Autopilot](skills/work-mode/playbooks/autopilot.md) playbook to build one slice at a time, with separate agents implementing and reviewing each slice. Work Mode sets a review limit, integrates and verifies accepted slices before dependent work starts, and keeps the integrated result available at handoff while removing temporary worktrees it created when safe and authorized. The loop requires permitted subagents and an active orchestrator. It does not provide unattended scheduling or restart recovery, monitor PRs, assess merge risk, merge into the default branch, or deploy.
+Select [Autopilot](skills/work-mode/playbooks/autopilot.md) to have a coordinator run one slice at a time with separate implementation and review agents. It verifies each accepted slice on a local integration branch before dependent work begins. Autopilot requires an active session with delegation available. See [review and integration](docs/overview.md#review-and-integration) for other ways to run checks.
 
 ## Repeatable playbooks
 
@@ -42,6 +44,8 @@ Playbooks turn recurring agent workflows into explicit procedures: when to enter
 | [Simplify Tests](skills/work-mode/playbooks/simplify-tests.md) | Remove redundant tests and keep focused regression evidence. When test evidence changes, Execution calls this after focused checks pass and before final verification. |
 | [Hill Climb](skills/work-mode/playbooks/hill-climb.md) | Explicitly opt in to bounded refactoring around an observable improvement and verified behavior. |
 | [Autopilot](skills/work-mode/playbooks/autopilot.md) | Coordinate successive slices through implementation, independent review, repair and verified integration. |
+| [Change Review](skills/work-mode/playbooks/change-review.md) | Find regressions in working changes, commits, ranges, branches or PRs, including work already integrated. |
+| [Reconciliation](skills/work-mode/playbooks/reconciliation.md) | Check where implementations, contracts or records should agree and preserve intentional differences. |
 | [Open PRs](skills/work-mode/playbooks/open-prs.md) | Open or update requested single or stacked GitHub PRs with correct bases and verification evidence. |
 | [Bounded prototyping](skills/work-mode/playbooks/bounded-prototyping.md) | Run a focused experiment to answer a specific uncertainty before committing to a choice. |
 | [Codebase review](skills/work-mode/playbooks/codebase-review.md) | Prioritize changes that make an existing codebase easier to change, and explain which risks the evidence supports or leaves open. |
@@ -62,7 +66,9 @@ Interface First owns UI design iteration and comparison with accepted designs.
 
 ### Retrospective
 
-[Retrospective](skills/retrospective/SKILL.md) is a standalone skill for learning from actual development work and improving tools, guidance, coordination, and execution. It returns a prioritized improvement backlog grounded in session evidence. Work Mode calls it through the routing playbook above when needed.
+Work Mode calls [Retrospective](skills/retrospective/SKILL.md) at completion or a blocked stop. It draws on the current session and surfaces a useful lesson when there is one. Autopilot does this once per slice. Ask for a [project retrospective](skills/retrospective/playbooks/project.md) to trace decisions across sessions or a [process retrospective](skills/retrospective/playbooks/process.md) to compare practices across projects you select.
+
+You can also [evaluate a change](skills/retrospective/playbooks/evaluate.md) or use a separately configured host to [run periodic retrospectives](docs/overview.md#periodic-retrospectives).
 
 ### Writing with Agents
 
@@ -99,6 +105,8 @@ flowchart TD
         Prototype[Bounded prototyping]
         Setup[Setup]
         ResearchRoute[Research routing]
+        Changes[Change Review]
+        Compare[Reconciliation]
         Review[Codebase review]
         RetroRoute[Retrospective routing]
     end
@@ -122,7 +130,11 @@ flowchart TD
     Plan -.->|Resolve a UI question and return| Design
     Execute -.->|Fill readiness gaps and return| Setup
     Execute -.->|Compare accepted UI and return| Fidelity
-    Execute --> Result[Integrated result and verification evidence]
+    Execute --> Result[Verified work at the agreed destination]
+    Need -->|Inspect a change| Changes
+    Need -->|Check agreement| Compare
+    Changes --> Findings[Findings and evidence]
+    Compare --> Findings
     Need -->|Improve existing code| Review
     Need -->|Learn from completed work| RetroRoute
     RetroRoute --> Retro
@@ -164,7 +176,7 @@ You can also try a skill directly from this checkout:
 
 For a goal that should proceed through reviewed slices:
 
-> Read `skills/work-mode/SKILL.md` and use its autopilot playbook to implement this approved goal. Have separate agents implement and review each slice, and build subsequent slices on the accepted integration revision. Leave the result for my review.
+> Read `skills/work-mode/SKILL.md` and implement this approved goal on autopilot. Leave the result locally for my review.
 
 Other skills supply focused guidance: [Vision](skills/vision/SKILL.md) helps define project commitments; [Architecture](skills/architecture/SKILL.md), [TypeScript](skills/typescript-best-practices/SKILL.md), and [Effect](skills/effect-best-practices/SKILL.md) guide technical decisions; [TDD](skills/tdd/SKILL.md) supports deliberately selected test-first work. Some skills can also use an optional external Project Hygiene skill when available.
 
