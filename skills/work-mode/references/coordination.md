@@ -25,3 +25,11 @@ Treat worker reports as evidence to assess. Inspect their results, reconcile ass
 For lifecycle transitions, carry forward accepted choices, authorization, rationale, artifacts, and evidence limits. State the next question/result and why this stage is needed. Continue a covered transition without another approval round; ask only when scope, authority, or a consequential unresolved choice changes. A design-only request ends at design; an authorized implementation request continues past a useful design or prototype milestone.
 
 Finish with the actual integrated state: completed result and verification, or a specific blocker/user decision with continuation context. Scheduling future work, opening a new chat, writing to a tracker, or publishing remains subject to the request and host policy.
+
+## Post-integration checks
+
+An inspection needs a caller. A user can request one run, a coordinator can assign a follow-up within the active task, or an authorized CI job on push or scheduled job can explicitly invoke Work Mode. A fresh non-author session can review changes directly. A standing coordinator is unnecessary. These instructions neither install triggers nor run after a session ends.
+
+- Choose [Change Review](../playbooks/change-review.md) for defects in landed changes or [Reconciliation](../playbooks/reconciliation.md) for a named agreement. Give the inspecting agent the repository, accepted behavior, pinned revisions or comparison targets, evidence, permissions and result destination. Default to reporting. Keep repair and publication within their own authority.
+- For a push use the event's before and after revisions. For periodic review pin the current tip and start at the last fully inspected revision for that branch and scope. Use a supplied baseline on the first run. On missing or divergent history, establish coverage before advancing. Never silently skip a gap.
+- Return findings, limits and actual coverage to the caller. When the caller maintains a checkpoint, advance it only after the requested coverage is complete and the result is retained. Track open findings separately. Reruns must preserve partial results and avoid duplicate findings or failure counts. A scheduled run needs durable state outside an ephemeral checkout.

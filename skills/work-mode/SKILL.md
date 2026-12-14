@@ -1,6 +1,6 @@
 ---
 name: work-mode
-description: Recover intent, decisions, constraints, and authorization from a prompt, conversation, or session evidence; select a playbook and carry scoped work through completion. Use for setup, research, brainstorming, specification, planning, task creation, execution, test simplification, explicitly selected autopilot or hill climbing, opening single or stacked PRs, bounded prototypes, codebase reviews, or retrospectives.
+description: Recover intent, decisions and authorization from requests or session evidence. Coordinate development through planning, execution, verification and authorized integration. Select for setup, research, brainstorming, specs, tasks, test simplification, explicit Autopilot or Hill Climb, PR opening, prototypes, change or codebase review, reconciliation and retrospectives.
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,8 @@ disable-model-invocation: true
 
 - Reconstruct the desired outcome before selecting a procedure. Preserve settled choices, their rationale, and existing authorization; ask only about consequential gaps the available context cannot resolve.
 - Enter at the current decision. A previous design, experiment, or review may already supply its prerequisites; do not restart discovery or require every lifecycle stage.
-- Carry authorized work through execution and verification, whether acting directly or coordinating permitted subagents. A plan or delegation is not completion of an implementation request.
+- Implement in the smallest coherent slices that can be understood, verified and integrated against their prerequisites. A slice must leave the system valid if later work is delayed. A slice by itself requires no dedicated ticket, branch, worktree or PR.
+- Carry authorized work through verification to the agreed destination. Preserve existing authority and limits when coordinating workers. A plan or delegation alone cannot complete implementation.
 - Keep evidence, interpretation, proposed choices, accepted decisions, implementation, and verification distinct. Preserve enough actual context for a fresh executor, rather than merely naming a skill or summarizing a conclusion.
 - Make [session evidence](references/context-and-handoff.md#make-session-evidence-useful) recoverable in normal updates. Identify the skills and playbooks actually applied, their purpose and consequential changes of direction.
 - As owner, run the [incremental retrospective](playbooks/retrospective.md#incremental-retrospective) once when meaningful development work completes or reaches a blocked stop. No separate prompt is needed. Autopilot owns this per slice. Workers and nested procedures return observations to the owner.
@@ -17,13 +18,19 @@ disable-model-invocation: true
 ## Constraints
 
 - Do not expand scope through a transition, create tickets automatically, or infer approval from silence, a saved artifact, passing checks, or prototype success.
-- Add human approval/checkpoint gates only when the user or explicit project requirements call for them. Keep a genuine unresolved prerequisite visible and block only its dependent work so independent authorized work can continue.
 - Do not ask again for approval already covering the work. Ask for a material unresolved decision or genuinely additional authorization; host and project permissions still apply.
-- Do not replace specialist workflows with a generic pipeline. Bounded high-level research uses `research`; selected test-first cycles use `tdd`; UI design iteration and fidelity assessment use `interface-first`; process retrospectives use `retrospective`. Work Mode owns specification, general setup, planning, task creation, execution, PR opening, codebase review and overall completion; decision records follow project conventions.
-- Open PRs only when requested, preserving the user's single-PR or stacked-PR choice. Opening ends with correctly opened PRs and verification evidence; it does not establish readiness to merge. PR monitoring, standalone adversarial review, merging/shipping, release/deployment and autonomous delivery beyond the selected slice loop are outside this capability. Do not append opening to investigations or other playbooks automatically.
-- Run the autopilot playbook only when explicitly selected for an authorized goal. It owns implementation, independent slice review and local integration through completion; ordinary execution does not acquire its review or delegation requirements. Merge-risk assessment remains a separately requested aid to human review, outside the loop.
-- Do not impose delegation, model, concurrency, worker-reuse, or scheduling policy over host/project rules. Ordinary execution may stay local; the selected autopilot playbook requires separate implementation and review agents. Missing or prohibited delegation blocks that loop rather than silently substituting author self-review.
+- Do not replace specialist workflows with a generic pipeline. Bounded high-level research uses `research`; selected test-first cycles use `tdd`; UI design iteration and fidelity assessment use `interface-first`; process retrospectives use `retrospective`. Work Mode owns specification, general setup, planning, task creation, execution, PR opening, change and codebase review, reconciliation and overall completion; decision records follow project conventions.
+- Select [Autopilot](playbooks/autopilot.md) only for an explicit instruction such as “implement this on autopilot” within Work Mode. It requires an active coordinator and permitted separate implementation and review agents. If unavailable, report the blocked requirement. Ordinary execution has no such dependency.
+- Respect host and project rules for delegation, models, concurrency and worker reuse. PR monitoring or merging, adversarial review, merge-risk assessment, release and deployment remain outside Work Mode.
 - Do not treat a source mention as access to its contents, a worker report as verified integration, or a missing tool as proof the underlying capability is absent.
+
+## Verification, review and integration
+
+- **Author verification.** The implementer inspects the actual diff against the intended behavior, exercises the affected paths and reports evidence and gaps. An author can repeat checks but cannot supply independent review of their own work.
+- **Independent review.** When selected or required, a non-author in a separate context uses [Change Review](playbooks/change-review.md) to look for defects and missed assumptions. Preserve the requested timing. Autopilot requires this before accepting each slice. Ordinary execution can recommend it for consequential uncertainty without creating a gate.
+- **Human judgment.** Seek review on request or where project rules require it. When evidence cannot settle a consequential choice, present the alternatives, recommendation and precise decision needed. For example, show a subjective prototype locally. Keep settled UI choices closed. Pause only work that depends on the answer.
+- **Collaboration.** A PR can invite asynchronous feedback or specialist help. Recommend one when useful. Open or update one only on request or when an explicit project requirement and publication authority both apply. Respect single versus stacked PRs. A request to inspect work before integration can be satisfied locally.
+- **Destination.** Prefer direct integration of verified, well-understood work when the user and project allow it. [Execution](playbooks/execute.md#reach-the-authorized-destination) distinguishes local work, a requested PR and an authorized direct push. Permission to edit, a favorable review or the absence of a PR requirement never grants permission to push.
 
 ## Requirements
 
@@ -44,13 +51,14 @@ Reuse full reads still available in the current context. Summaries and metadata 
 
 **Architecture**
 
+- [Correctness by Construction](../principle-correctness-by-construction/SKILL.md)
 - [Type System Discipline](../principle-type-system-discipline/SKILL.md)
 - [Test Capabilities](../principle-test-capabilities/SKILL.md)
 
 ## Workflow
 
 1. **Recover context.** Use [context intake](references/context-and-handoff.md) to establish outcome, scope, decisions/rationale, authorization, evidence, open questions, and the actual current state. Inspect sources to answer named questions. Continue independent work while a dependent decision is pending.
-2. **Choose the next work.** Use the table below, respecting an explicit playbook choice. If an implementation request is already executable, select execution; do not force brainstorming, planning, setup or ticket creation first. Read and follow selected specialist entrypoints through the relative pack links in [skill routing](references/skill-routing.md).
+2. **Choose the next work.** Use the table below, respecting an explicit playbook choice. For ready implementation work, use Autopilot when explicitly selected and ordinary execution otherwise. Skip unnecessary preparation. Read and follow selected specialist entrypoints through the relative pack links in [skill routing](references/skill-routing.md).
 3. **Execute and follow through.** Read only the selected playbook(s) and their required resources. Invoke specialists at the step that needs them using the [call-and-return instructions](references/skill-routing.md#call-and-return-within-a-playbook), consume the result, and resume the owning playbook. This need not create a separate agent or chat. Use [coordination](references/coordination.md) when handing off or delegating. Evaluate transitions against the recovered current outcome and authorization, including explicit scope changes: continue when already covered, propose genuinely new work otherwise. A completed playbook is a milestone when the user authorized a larger outcome.
 4. **Close accurately.** Verify the actual result against the selected scope. End at completion, a genuine blocker, or a user decision; state which one. Preserve continuation context in the existing project record or a concise handoff when another executor needs it.
 
@@ -63,7 +71,9 @@ Reuse full reads still available in the current context. Summaries and metadata 
 | Implement or repair authorized work, ticketed or direct   | [Execute](playbooks/execute.md)                                                              | Integrated result and focused verification                                  |
 | Simplify tests in a selected diff or suite                | [Simplify Tests](playbooks/simplify-tests.md)                                                | Smaller or clearer tests with evidence for consequential behavior             |
 | Explicitly iterate on a bounded refactoring goal          | [Hill Climb](playbooks/hill-climb.md)                                                        | Accepted improvements with checked behavior guardrails                       |
-| Explicitly coordinate slices through implementation and independent review | [Autopilot](playbooks/autopilot.md)                                      | Reviewed, verified slices integrated toward the authorized goal             |
+| Explicitly work on autopilot                              | [Autopilot](playbooks/autopilot.md)                                                          | Independently reviewed slices integrated on a local task branch             |
+| Review changes before or after integration                | [Change Review](playbooks/change-review.md)                                                  | Findings and verification gaps tied to the inspected changes                |
+| Check agreement across contracts, implementations or records | [Reconciliation](playbooks/reconciliation.md)                                             | Supported discrepancies, exceptions and verified repairs when authorized   |
 | Open or update requested single or stacked GitHub PRs    | [Open PRs](playbooks/open-prs.md)                                                            | Correctly based PRs, review package and actual verification evidence         |
 | Resolve an open-ended idea or unsettled design direction  | [Brainstorming](playbooks/brainstorming.md)                                                  | Reviewed direction, rationale, and explicit remaining decisions             |
 | Create or revise a product/feature spec or PRD            | [Specification](playbooks/specification.md)                                                  | Reviewed contract, observable acceptance, and readiness for a defined scope |
@@ -73,7 +83,7 @@ Reuse full reads still available in the current context. Summaries and metadata 
 | Preserve consequential decision rationale                 | [Context and handoff](references/context-and-handoff.md#preserve-rationale-where-it-belongs) | Accurate decision state and history in the project's owning record          |
 | Iterate on UI design or assess fidelity                   | [Specialist routing](references/skill-routing.md)                                            | Existing `interface-first` workflow                                         |
 
-Patch/PR review assesses a particular diff and its regressions; use the project's patch-review guidance directly. The selected autopilot assigns scoped independent slice review without introducing a standalone adversarial-review capability. Do not silently turn either into a codebase audit. Codebase review and retrospective may both be selected when requested, with one consolidated backlog.
+Consolidate shared causes into one backlog when several inquiries are requested. Keep investigations scoped to their selected questions.
 
 ## Gotchas
 
@@ -98,3 +108,4 @@ Patch/PR review assesses a particular diff and its regressions; use the project'
 - [Context and handoff](references/context-and-handoff.md): Read when: recovering session intent, resolving conflicting evidence, or preparing a fresh executor.
 - [Skill routing](references/skill-routing.md): Read when: locating specialist or review methodology, selecting technical expertise, or handling an unavailable skill.
 - [Coordination](references/coordination.md): Read when: deciding whether to delegate, assigning ownership, integrating work, or transitioning between executors.
+- [Post-integration checks](references/coordination.md#post-integration-checks) describes how to scope a manual, delegated or externally triggered inspection.

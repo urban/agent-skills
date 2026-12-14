@@ -56,6 +56,24 @@ For an information gap, Work Mode's [research playbook](../skills/work-mode/play
 
 The selected entry skill remains responsible for the requested outcome. A specialist's result is one part of the work when the original request is broader. This composition happens through instructions and links; it does not require separate agents, chats, a network protocol, or a universal handoff format. There is no required pipeline through every skill: the entry point depends on the work at hand.
 
+## Review and integration
+
+A slice leaves the software in a valid state even if the next change is delayed. For example, a server can learn to accept both old and new request formats before clients switch. Each step has an observable result and its own checks. Several slices can share a task or PR.
+
+The implementer checks the actual change and reports what was exercised. An author may miss an assumption shared by the code and its tests. [Change Review](../skills/work-mode/playbooks/change-review.md) lets a separate reviewer work from the intended behavior, inspect callers and test a counterexample. [Autopilot](../skills/work-mode/playbooks/autopilot.md) requires that independent pass before local integration of each slice. Ordinary execution can finish with author verification where no other review is required.
+
+Human review serves a different purpose. A designer can choose between two proposed interactions in a local preview. A collaborator can resolve an API question asynchronously on a requested PR. A settled design can proceed through fidelity checks without another approval. [Execution](../skills/work-mode/playbooks/execute.md#reach-the-authorized-destination) respects the agreed destination, including a direct push when authorized. A published PR, an integrated change and a release are separate outcomes.
+
+### After integration
+
+A user can start a fresh review session without a lead agent. Try either request in a checkout with this pack.
+
+> Read `skills/work-mode/SKILL.md`. Review the last three commits on the default branch as one change. Identify what still fails at the tip. Report only.
+
+> Read `skills/work-mode/SKILL.md`. Reconcile the documented CLI options with the current parser and help output. Preserve intentional aliases and report unresolved differences.
+
+The first asks which regressions the change introduced. The second uses [Reconciliation](../skills/work-mode/playbooks/reconciliation.md) to check a promise across sources. An active coordinator can assign either task. A separately configured push event or scheduled job can also start one, supplying pinned revisions, scope and a place for results. The pack includes [instructions for these callers](../skills/work-mode/references/coordination.md#post-integration-checks) and installs no background process.
+
 ## Learning from development
 
 Work Mode uses ordinary updates to explain which skills shaped the work and which corrections changed its direction. When commits are authorized, each [commit](../skills/work-mode/references/commits.md) keeps a coherent change together with the reason a future reader might otherwise miss.
