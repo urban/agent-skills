@@ -33,7 +33,24 @@ Distinguish a single occurrence from repeated reports. A review finding, an ensu
 - Make actual skill and playbook use visible in ordinary conversation, including purpose, material deviations and a reliable revision when available. Capture corrections, failed assumptions, material scope changes, deferrals and review outcomes where they affect decisions. Avoid narrating routine steps.
 - Work Mode calls a lightweight incremental retrospective at meaningful completion or blocked boundaries. Autopilot owns one pass per accepted or blocked slice, consolidating observations from workers. Stay within the current assignment. Routine success needs no report. Keep comprehensive investigation separately selectable.
 
-**Acceptance.** Trace a real decision from session to change. A trivial change can have a title alone. A correction yields one useful lesson despite several reviewers. Routine completion, blocked work and a nested repair produce no extra log, duplicate pass, required approval or unrelated edits.
+**Acceptance.** Use the cases below to check that ordinary development leaves useful evidence without adding a separate log, approval step or unrelated edits.
+
+## Increment 1.1 — Exercise the feedback loop
+
+Use [Work Mode](../skills/work-mode/SKILL.md) for ordinary development. Give the agent the assignment without prompting it to reflect. Check the existing session, actual output and authorized commits afterward. Include real acceptance criteria and withhold only the evaluation rubric. Select cases that exercise the change under investigation.
+
+| Assignment or event | Observable outcome |
+| --- | --- |
+| Correct a typo in a documented option | The correction stays small. A title can suffice. No retrospective report or approval step is imposed. |
+| Change a default for a compatibility reason | A later reader can recover the constraint and tradeoff from the session and commit body. |
+| The user corrects an assumption midway | The resulting work reflects the correction and preserves why it changed. |
+| A check reveals an unexpected failure | The owner connects the observation to a changed decision and a useful preventive action where supported. |
+| Reviewers independently flag the same defect | The owner preserves their evidence and treats the defect as one event. |
+| A prerequisite blocks part of the work | The owner reports the precise gap, finishes independent work and avoids claiming success for the blocked part. |
+| A nested procedure repairs a defect | Observations return to the owner for one assessment. The repair does not start a second retrospective. |
+| The user asks for a comprehensive retrospective | The full investigation and prioritized result remain available. |
+
+**Acceptance.** Look for an unprompted lesson in a consequential case and an unobtrusive finish in a routine case. A quiet finish alone leaves invocation unknown. Distinguish observed actions from a walkthrough or a direct request for reflection. Try recovering one decision and its supporting evidence from the available history without relying on the author's memory. Use the gaps to guide Increment 2.
 
 ## Increment 2 — Recover project and process history
 

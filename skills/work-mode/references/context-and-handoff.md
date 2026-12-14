@@ -23,6 +23,8 @@ Read available previous conversations through supported history tools or supplie
 
 Use ordinary progress updates, worker returns and the closing response. When a skill or playbook first guides the work, name it and the decision it informs. Include its installed revision or pack version once if reliably known. A release date or the current tip of a source repository cannot identify what an earlier session used. Distinguish guidance actually applied from a suggestion, a catalog entry or a required background read. When a material step changes or is skipped, explain why and what evidence remains missing. For example, “The project permits only read-only access here, so I compared the saved results. I could not reproduce the failure.”
 
+For a quiet step such as an incremental retrospective, use an existing update to connect the step to any consequential finding. If the host already shows the invocation, avoid repeating it. When there is no lesson, finish without adding a completion message just to prove the step ran.
+
 When the direction changes, preserve the smallest useful explanation while the evidence is available.
 
 - State which consequential choice was made and why, including a correction that changed the approach, a material scope change or an explicit deferral.

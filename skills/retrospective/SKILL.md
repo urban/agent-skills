@@ -10,6 +10,7 @@ disable-model-invocation: true
 - For a comprehensive retrospective, discover and read every available `principle-*` skill and its bundled instructional resources in full using the procedure below.
 - Separate observed friction, causal hypotheses, and expected benefits. Use recorded timings/counts when available; measured speed claims require measurements.
 - When proposing changes, make subtraction explicit and name obsolete instructions, duplicate gates, workarounds, handoffs, or misleading examples to remove, their supported replacement, and useful practices to preserve.
+- When judging a safeguard, distinguish availability, selection, use and effect. A file read shows access. Look for a decision or action that applied the guidance and an outcome that tested it. If the record is silent, leave use unknown. Call a step skipped only with evidence it was applicable and omitted. A run with no opportunity to catch the problem leaves effectiveness unknown.
 - Prefer structural prevention for objective recurring mistakes. Use prose for contextual judgment rather than adding another reminder by default.
 
 ## Constraints
