@@ -12,6 +12,8 @@ Fold a supported lesson into the normal response if useful. Otherwise continue q
 
 ### Entry conditions
 
+For one occurrence of a recurring inquiry, pass the caller's scope, cutoff, prior coverage, limits and permitted destination to Retrospective. Follow its [periodic procedure](../../retrospective/playbooks/periodic.md) within the comprehensive call below. This path does not create or reschedule a job.
+
 Use when asked to understand how actual development work was performed and identify improvements to its execution, coordination, tools, guidance, or feedback. Inputs can include conversation, task/session records, tool results, diffs, checks, handoffs, corrections, and user feedback. Source code alone cannot establish a process history.
 
 For a historical question, pass the project or authorized project set, audience, intervals, relevant sources and known gaps alongside the goal, actual result, settled choices, reasons and permissions. Ask which causes recur, which exceptions should remain and who can prevent the next failure. Follow [Retrospective's scope selection](../../retrospective/SKILL.md#choose-the-scope) during the call below. Use its applicable project or process procedure and required resources. For a question about effectiveness, identify the change and what it was expected to improve. Ask for the [evaluation](../../retrospective/playbooks/evaluate.md) within that inquiry, including cases it missed or hindered. Incorporate its coverage and safe findings into one prioritized result. Return remaining authorized work to the caller.

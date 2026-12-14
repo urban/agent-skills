@@ -66,6 +66,8 @@ Interface First owns UI design iteration and comparison with accepted designs.
 
 Work Mode calls [Retrospective](skills/retrospective/SKILL.md) at completion or a blocked stop. It draws on the current session and surfaces a useful lesson when there is one. Autopilot does this once per slice. Ask for a [project retrospective](skills/retrospective/playbooks/project.md) to trace decisions across sessions or a [process retrospective](skills/retrospective/playbooks/process.md) to compare practices across projects you select.
 
+You can also [evaluate a change](skills/retrospective/playbooks/evaluate.md) or use a separately configured host to [run periodic retrospectives](docs/overview.md#periodic-retrospectives).
+
 ### Writing with Agents
 
 [Writing with Agents](skills/writing-with-agents/SKILL.md) helps develop and revise notes and drafts. It covers [outlining](skills/writing-with-agents/playbooks/outlining.md), [atomicity](skills/writing-with-agents/principles/atomicity.md), [refactoring notes](skills/writing-with-agents/playbooks/refactoring-notes.md), and [plain writing](skills/writing-with-agents/principles/plain-writing.md) following ISO 24495-1:2023. [Progressive disclosure](skills/writing-with-agents/principles/progressive-disclosure.md) guides executive briefs and business proposals from high-level context and the main point into supporting detail.

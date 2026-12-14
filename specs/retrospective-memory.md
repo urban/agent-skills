@@ -66,12 +66,12 @@ Check whether relevant guidance existed, was actually available and used, and af
 
 ## Increment 3 — Evaluate changes over time
 
-Compare opportunities for recurrence, useful catches, misses and false alarms. Replay a known failure and a legitimate case when authorized. Evaluate whether simpler guidance works as well. Retain, narrow or retire practices on evidence. A period without exposure leaves effectiveness unknown.
+Use [intervention evaluation](../skills/retrospective/playbooks/evaluate.md) to compare opportunities for recurrence, useful catches, misses and false alarms. Replay a known failure and a legitimate case when authorized. [Compare simpler guidance](../skills/retrospective/playbooks/simplify-guidance.md) under equivalent conditions. Retain, narrow or retire practices on evidence. A period without exposure leaves effectiveness unknown.
 
-Separately configured jobs may later invoke the same investigations, for example weekly within a project or monthly across participating projects. Recover coverage from existing reports or history. Keep partial windows visible. Scheduling grants no authority to change shared guidance.
+The [periodic procedure](../skills/retrospective/playbooks/periodic.md) supports the same investigations manually or through separately configured jobs, for example weekly within a project or monthly across participating projects. Recover coverage from existing reports or history. Keep partial windows visible. Scheduling grants no authority to change shared guidance.
 
 **Acceptance.** Repeating an investigation over overlapping evidence does not inflate counts. A missed interval remains visible. Distinguish prevention from lack of exposure, and identify when a safeguard obstructs valid work.
 
 ## Where to resume
 
-Use the [project retrospective](../skills/retrospective/playbooks/project.md) to trace decisions through [existing history](../skills/retrospective/references/historical-evidence.md). Use the [process retrospective](../skills/retrospective/playbooks/process.md) when comparing practices across authorized projects. Before evaluating an intervention in Increment 3, establish when the guidance reached agents and which later assignments gave it a chance to help.
+Use the [project retrospective](../skills/retrospective/playbooks/project.md) to trace decisions through [existing history](../skills/retrospective/references/historical-evidence.md). Use the [process retrospective](../skills/retrospective/playbooks/process.md) when comparing practices across authorized projects. For the next assessment, identify a specific safeguard and when it reached agents. Compare the later assignments that gave it a chance to help. [Periodic examples](../docs/overview.md#periodic-retrospectives) show how to repeat the inquiry when a caller is configured.

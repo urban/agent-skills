@@ -71,6 +71,20 @@ Both can resume from a previous answer with known coverage. Missing sources stay
 
 You can also ask, “Did the client freshness check help, and can we remove the manual reminder?” [Evaluate the change](../skills/retrospective/playbooks/evaluate.md) against work that could have produced stale output. [Compare the simpler procedure](../skills/retrospective/playbooks/simplify-guidance.md) on a stale client and a valid build. A quiet week without relevant changes tells you little about the protection.
 
+### Periodic retrospectives
+
+Use the same [periodic procedure](../skills/retrospective/playbooks/periodic.md) manually or from a host you configure separately. Choose the authorized projects, source access, time zone, first interval and private result destination. The host must be able to read any earlier result you want it to use. These examples assume paths relative to the installed pack root.
+
+**Weekly project example**
+
+> Read `retrospective/SKILL.md` in full from the installed pack, follow its guidance and load only the resources required for this periodic project retrospective. Review verification failures in the current project through the scheduled cutoff. On the first run cover the preceding seven days. Resume from known coverage thereafter. Return findings and gaps here. Make no edits.
+
+**Monthly process example**
+
+> Read `retrospective/SKILL.md` in full from the installed pack, follow its guidance and load only the resources required for this periodic process retrospective. Compare verification decisions across the projects explicitly listed in this assignment. Start with the previous calendar month, then resume through each monthly cutoff. Return sanitized findings here. Identify any gaps and leave proposed changes for their owners.
+
+Scheduling, access to additional projects and authorization to implement improvements are separate decisions.
+
 ## Selecting skills and loading guidance
 
 Skills in this pack require deliberate activation. A person selects an entry skill, or an already selected skill explicitly calls another skill when its expertise is needed. The frontmatter description helps identify a skill's purpose; the entrypoint explains its scope and links to the guidance it uses.

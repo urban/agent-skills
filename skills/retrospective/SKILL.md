@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: Learn from development evidence. Select a short pass on current work, a comprehensive investigation, a project retrospective across sessions or a process retrospective comparing authorized projects. Evaluate changes to tools, skills and working practices against subsequent results.
+description: Learn from development evidence. Select a short pass on current work, a comprehensive investigation, a project retrospective across sessions or a process retrospective comparing authorized projects. Evaluate process changes or resume a periodic inquiry from prior coverage.
 disable-model-invocation: true
 ---
 
@@ -26,6 +26,8 @@ disable-model-invocation: true
 - **Comprehensive.** Use the requirements, workflow and deliverables below for a requested retrospective unless a short pass was selected. For one assignment, use its existing evidence. For a broader inquiry, select one of the following procedures by the question. Apply it while framing the work and explaining causes, then finish the same workflow once.
   - **Project.** For history across sessions or changes in one project, read and follow the [project retrospective](playbooks/project.md).
   - **Process.** For a comparison across authorized projects, read and follow the [process retrospective](playbooks/process.md). Never widen a single-project inquiry just because the practice might be shared.
+
+For a periodic inquiry or retry, read and follow [Run a periodic retrospective](playbooks/periodic.md) to establish coverage and return one result through the selected comprehensive procedure. The caller controls scheduling.
 
 When asked whether a change helped or a practice still earns its cost, follow [Did the change help?](playbooks/evaluate.md) within the comprehensive workflow. Include its [guidance comparison](playbooks/simplify-guidance.md) for a proposed simplification or removal. Incorporate the conclusion into the same ranked result. Routine incremental passes stay within the current assignment.
 
