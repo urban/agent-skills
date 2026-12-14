@@ -1,5 +1,47 @@
 # @urban/agent-skills
 
+## 1.3.0
+
+### Minor Changes
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`be89c86`](https://github.com/urban/agent-skills/commit/be89c86cafbf88ef4fe89fe7ffe74fa7758537b3) Thanks [@urban](https://github.com/urban)! - Add Design for Feedback to the shared principles used by Work Mode and Architecture. It helps agents choose evidence that can reveal a mistake and assess whether a safeguard improves later work.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`22bdd05`](https://github.com/urban/agent-skills/commit/22bdd05cc0f9c996ff15efb98e7faaf5520524d4) Thanks [@urban](https://github.com/urban)! - Retrospective can resume from earlier coverage and correlate available conversations, Git history, reviews and checks. It distinguishes repeated reports from new occurrences and identifies gaps without keeping a separate log.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`2540cf2`](https://github.com/urban/agent-skills/commit/2540cf2dabf2d1dcbad85327dbd4d42e92937ea8) Thanks [@urban](https://github.com/urban)! - Work Mode now reflects on completed or blocked development work using evidence already in the session. Autopilot consolidates observations once per slice. Request a comprehensive retrospective for a wider investigation and ranked improvements.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`f58483d`](https://github.com/urban/agent-skills/commit/f58483db6cf02be0da699a45768c2db01d3a701e) Thanks [@urban](https://github.com/urban)! - Run a periodic project or process retrospective manually or from a separately configured host. Each run can recover previous coverage, revisit missed intervals and reconcile repeated findings without creating a separate log.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`c723505`](https://github.com/urban/agent-skills/commit/c723505ad3df21c06110c3e3853ec40605440d22) Thanks [@urban](https://github.com/urban)! - Add Preserve Optionality as a shared development principle. It helps agents decide which commitments to share and which choices to keep local so future changes stay manageable.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`2c2c225`](https://github.com/urban/agent-skills/commit/2c2c2258976e8ff394950ab26bf641d1597f403a) Thanks [@urban](https://github.com/urban)! - Use a project retrospective to investigate recurring issues across sessions or a process retrospective to compare authorized projects. Both preserve deliberate exceptions and qualify findings when history is incomplete.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`ba61076`](https://github.com/urban/agent-skills/commit/ba610767a8baa6bbf63c9126530f29dbedad2b8c) Thanks [@urban](https://github.com/urban)! - Retrospective can assess whether a change helped by comparing opportunities, useful catches, missed errors and interference with valid work. Work Mode preserves the intent and evidence needed to revisit process changes.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`928a8a9`](https://github.com/urban/agent-skills/commit/928a8a90f186ecc3cc0fd07c944b7d84dfbfe5b4) Thanks [@urban](https://github.com/urban)! - Retrospective can compare current guidance with a shorter alternative using failure cases and legitimate exceptions. It identifies which protections to keep and what evidence would justify removing a step.
+
+- [#6](https://github.com/urban/agent-skills/pull/6) [`846c30b`](https://github.com/urban/agent-skills/commit/846c30bcb2cc9f88b2a7146e513fa9c46157ed26) Thanks [@urban](https://github.com/urban)! - Add two Work Mode playbooks. Simplify Tests runs after focused checks pass and before final verification when test evidence changes. It removes redundant tests and keeps focused regression coverage. Hill Climb is an opt-in loop for bounded refactoring that accepts improvements against a baseline while checking existing behavior.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`032f2d3`](https://github.com/urban/agent-skills/commit/032f2d39aeaa2438b06ed1b2537165836f91d550) Thanks [@urban](https://github.com/urban)! - Add Change Review and Reconciliation to Work Mode. Autopilot reuses independent review for each slice. Execution separates author verification, optional human feedback and authorized integration. Retrospective connects recurring failures across runs to preventive checks and improvements to guidance.
+
+### Patch Changes
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`a5770f5`](https://github.com/urban/agent-skills/commit/a5770f59749ea2c39594393cbf3d984dabb4b1e9) Thanks [@urban](https://github.com/urban)! - Work Mode now groups authorized commits by coherent outcomes and preserves decisions a future maintainer cannot infer from the diff. Routine corrections can still use a title alone.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`7820383`](https://github.com/urban/agent-skills/commit/78203832e1f05f010e688cb43fe28f7fbc5c1a47) Thanks [@urban](https://github.com/urban)! - Work Mode explains consequential departures from a playbook. The short retrospective uses that evidence to distinguish a safeguard that missed a problem from one the agent never reached.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`1bcb639`](https://github.com/urban/agent-skills/commit/1bcb6390c5f5ead39b51241258a6eea2f4b8e69c) Thanks [@urban](https://github.com/urban)! - Work Mode checks for overlapping edits before implementation, isolates competing writes where practical and verifies the combined result. Independent changes can stay in the existing checkout.
+
+- [#6](https://github.com/urban/agent-skills/pull/6) [`ba40bb2`](https://github.com/urban/agent-skills/commit/ba40bb27a995a370ea8e210d8826297e6f5daab7) Thanks [@urban](https://github.com/urban)! - Use an objective voice for project documentation in Writing with Agents. Vision now applies this guidance to drafts and revisions, keeping the reasons and limits behind decisions without repeatedly naming the owner.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`d897311`](https://github.com/urban/agent-skills/commit/d897311bcfa87762ec434829e5762585b0367f7c) Thanks [@urban](https://github.com/urban)! - Remove obsolete guidance for maintaining a separate failure log. Retrospective uses existing development history to identify recurring problems.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`3d06cd6`](https://github.com/urban/agent-skills/commit/3d06cd6aa6499a99ee1efe6d21a5b43368e9bed4) Thanks [@urban](https://github.com/urban)! - Retrospective distinguishes missing evidence from a skipped step or a safeguard that failed. Work Mode keeps routine retrospectives quiet and ties useful lessons to ordinary updates.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`f2ffdc4`](https://github.com/urban/agent-skills/commit/f2ffdc4b5ab24245b1a7daa774a1dd8b71d53bc6) Thanks [@urban](https://github.com/urban)! - Work Mode now identifies the guidance that shaped a decision and preserves important corrections, review outcomes and verification evidence in ordinary session updates and handoffs.
+
+- [#8](https://github.com/urban/agent-skills/pull/8) [`b181ffc`](https://github.com/urban/agent-skills/commit/b181ffc73d5fafe13b926c441c01daa12e895fc7) Thanks [@urban](https://github.com/urban)! - Why can trace a design choice through commit bodies, session corrections and later revisions. A project retrospective can use it to resolve disputed intent while keeping proposals, adopted decisions and observed effects distinct.
+
 ## 1.2.0
 
 ### Minor Changes
