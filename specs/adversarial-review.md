@@ -20,7 +20,7 @@ Settled decisions and constraints:
 
 The [Work Mode entrypoint](../skills/work-mode/SKILL.md) currently excludes adversarial review from its PR-opening capability. Its [codebase review playbook](../skills/work-mode/playbooks/codebase-review.md) examines existing code quality and ease of change; it explicitly distinguishes that work from reviewing a particular PR or diff. Preserve that boundary rather than quietly replacing a codebase audit with patch review.
 
-The existing [Correctness by Construction draft and handoff](correctness-by-construction-draft-handoff.md) also originated in discussion of independent review. It records a separate proposed principle and integration work. Reuse relevant rationale without treating that draft, its proposed integrations, or this spec as accepted review policy.
+The [Correctness by Construction principle](../skills/principle-correctness-by-construction/SKILL.md) grew out of the discussion of independent review. Its guidance on guarantees, assumptions and counterexamples can inform a future review design. Adversarial review policy remains undecided.
 
 The future review capability's location and integration points are undecided. The choice to keep PR lifecycle playbooks inside Work Mode does not settle whether adversarial review should be another playbook or a focused sibling skill.
 
