@@ -47,9 +47,9 @@ Playbooks turn recurring agent workflows into explicit procedures: when to enter
 | [Change Review](skills/work-mode/playbooks/change-review.md) | Find regressions in working changes, commits, ranges, branches or PRs, including work already integrated. |
 | [Reconciliation](skills/work-mode/playbooks/reconciliation.md) | Check where implementations, contracts or records should agree and preserve intentional differences. |
 | [Open PRs](skills/work-mode/playbooks/open-prs.md) | Open or update requested single or stacked GitHub PRs with correct bases and verification evidence. |
-| [Bounded prototyping](skills/work-mode/playbooks/bounded-prototyping.md) | Run a focused experiment to answer a specific uncertainty before committing to a choice. |
+| [Prototyping](skills/work-mode/playbooks/prototyping.md) | Run a focused experiment to answer a specific uncertainty before committing to a choice. |
 | [Codebase review](skills/work-mode/playbooks/codebase-review.md) | Prioritize changes that make an existing codebase easier to change, and explain which risks the evidence supports or leaves open. |
-| [Retrospective routing](skills/work-mode/playbooks/retrospective.md) | Gather completed-work context, call Retrospective, and incorporate its findings. |
+| [Retrospective](skills/work-mode/playbooks/retrospective.md) | Gather completed-work context, call Retrospective, and incorporate its findings. |
 
 ### Interface First playbooks
 
@@ -102,13 +102,13 @@ flowchart TD
         Plan[Planning]
         Execute[Execution]
         Tasks[Create tasks]
-        Prototype[Bounded prototyping]
+        Prototype[Prototyping]
         Setup[Setup]
         ResearchRoute[Research routing]
         Changes[Change Review]
         Compare[Reconciliation]
         Review[Codebase review]
-        RetroRoute[Retrospective routing]
+        RetroRoute[Retrospective]
     end
     subgraph InterfaceFirst[Interface First]
         Design[UI design iteration]

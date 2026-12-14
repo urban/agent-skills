@@ -31,5 +31,5 @@ Recommendations are grounded in the available work evidence, with observations s
 ### Conditional transitions
 
 - A requested structural inquiry adds [codebase review](codebase-review.md) to the same backlog; do not turn process analysis into an automatic audit.
-- Investigate uncertain causes/remedies with a [bounded experiment](bounded-prototyping.md) when warranted and authorized.
+- Investigate uncertain causes/remedies with a [bounded experiment](prototyping.md) when warranted and authorized.
 - Implement improvements only within existing authorization. Shared skills, project guidance, code/tooling, or coordination practices may have different owners and permissions; recommendations do not authorize editing all of them. No automatic tickets, new acceptance gates, or policy changes follow a retrospective.
