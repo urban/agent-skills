@@ -14,7 +14,7 @@ Name the outcome in the title. A title alone can cover an obvious correction. Fo
 
 - Explain the problem, constraint or observed failure that motivated this choice. Preserve a real tradeoff, rejected alternative or condition for reconsideration when it matters.
 - Link an existing decision record when it owns the rationale. Follow [project conventions](context-and-handoff.md#preserve-rationale-where-it-belongs) for lasting architectural decisions. Avoid copying the record or inventing history.
-- For process improvements, connect the observed pattern and evidence to the proposed remedy. Explain what to look for on the next comparable assignment, including valid work the remedy could obstruct.
+- For process improvements, explain the observed problem, the evidence behind it and why the change should help. Identify a comparable future decision, the result that would challenge the remedy and a legitimate case it must preserve. Link the original incident when safe. Keep rollout or adoption claims separate from the commit date.
 
 Use ordinary prose. Omit private conversation details, secrets and speculative claims. Keep the reason discoverable in the final history when a squash or other consolidation is authorized.
 
