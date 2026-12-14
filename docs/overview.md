@@ -69,6 +69,8 @@ For a broader question, select [Retrospective](../skills/retrospective/SKILL.md)
 
 Both can resume from a previous answer with known coverage. Missing sources stay visible. Neither requires a separate log.
 
+You can also ask, “Did the client freshness check help, and can we remove the manual reminder?” [Evaluate the change](../skills/retrospective/playbooks/evaluate.md) against work that could have produced stale output. [Compare the simpler procedure](../skills/retrospective/playbooks/simplify-guidance.md) on a stale client and a valid build. A quiet week without relevant changes tells you little about the protection.
+
 ## Selecting skills and loading guidance
 
 Skills in this pack require deliberate activation. A person selects an entry skill, or an already selected skill explicitly calls another skill when its expertise is needed. The frontmatter description helps identify a skill's purpose; the entrypoint explains its scope and links to the guidance it uses.

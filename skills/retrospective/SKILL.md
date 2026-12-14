@@ -27,7 +27,7 @@ disable-model-invocation: true
   - **Project.** For history across sessions or changes in one project, read and follow the [project retrospective](playbooks/project.md).
   - **Process.** For a comparison across authorized projects, read and follow the [process retrospective](playbooks/process.md). Never widen a single-project inquiry just because the practice might be shared.
 
-When the inquiry asks whether a previous change helped, read and follow [Did the change help?](playbooks/evaluate.md) within the comprehensive workflow. Use it for the specific intervention and incorporate its conclusion into the same ranked result. Routine incremental passes stay within the current assignment.
+When asked whether a change helped or a practice still earns its cost, follow [Did the change help?](playbooks/evaluate.md) within the comprehensive workflow. Include its [guidance comparison](playbooks/simplify-guidance.md) for a proposed simplification or removal. Incorporate the conclusion into the same ranked result. Routine incremental passes stay within the current assignment.
 
 ## Requirements
 

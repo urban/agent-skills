@@ -27,6 +27,8 @@ Include counts only when the cases can be distinguished. Give the relevant denom
 
 When a replay would resolve a consequential uncertainty and execution is authorized, exercise the real boundary on a known failure and a legitimate case. Hold inputs and relevant conditions steady. Compare the former and current behavior when available. Verify that the failure is caught for the intended reason and that valid work succeeds. Keep side effects isolated and report untested cases. A replay shows what can happen under those conditions. It cannot establish how often it happened in practice.
 
+When considering a simpler alternative or removal, follow [Can the guidance be simpler?](simplify-guidance.md) for the comparison. Reuse the evidence above. Return the decision here without repeating the investigation.
+
 ## Decide and return
 
 Recommend keeping a useful protection, narrowing one that obstructs valid work, repairing access or the mechanism when it misses, or retiring a redundant practice when the underlying guarantee survives. For mixed results, give the conditions where each conclusion holds. Preserve required controls and existing authority.
