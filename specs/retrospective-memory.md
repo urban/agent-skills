@@ -74,4 +74,4 @@ Separately configured jobs may later invoke the same investigations, for example
 
 ## Where to resume
 
-Try Increment 1 on real development work before settling historical discovery and scheduling. Can a later agent explain a decision, recover which guidance shaped it, and identify what would show the change helped? Use the observed gaps to choose the next improvement.
+Use the [project retrospective](../skills/retrospective/playbooks/project.md) to trace decisions through [existing history](../skills/retrospective/references/historical-evidence.md). Use the [process retrospective](../skills/retrospective/playbooks/process.md) when comparing practices across authorized projects. Before evaluating an intervention in Increment 3, establish when the guidance reached agents and which later assignments gave it a chance to help.
