@@ -4,7 +4,7 @@ Apply this only to permitted delegation. Keep a quick check with the current age
 
 ## Set the budget
 
-Use **Balanced** by default. Carry the user's budget across the run, applying narrower instructions where given. For example, “Economy overall, Thorough for review” changes only the review column choice. Honor explicit model and effort choices over presets and keep hard spending, time and review limits intact. Presets express preferences and cannot guarantee token or subscription usage.
+Use **Balanced** by default. Carry the user's budget across the run, applying narrower instructions where given. For example, “Economy overall, Thorough for review” applies Thorough only to review assignments. Honor explicit model and effort choices over presets and keep hard spending, time and review limits intact. Presets express preferences and cannot guarantee token or subscription usage.
 
 Use the following Codex starting points where supported. Luna means `gpt-6-luna`, Sol `gpt-6.2-sol`, Astra `gpt-6.3-astra` and Terra `gpt-6.1-terra`.
 
@@ -21,7 +21,7 @@ Use the brief's ambiguity, scope, tradeoffs, cost of error and available proof t
 
 ## Separate assessment from dispatch
 
-Reuse a classification from planning while its assumptions hold. Apply obvious rows directly. When a batch contains mixed or uncertain work, a wrong choice would cause substantial rework, or the user requests separate assessment, use one permitted read-only advisor for the batch. This costs a handoff but keeps the dispatcher from having to resolve difficult classifications itself.
+Reuse a classification from planning while its assumptions hold. Apply obvious rows directly. Use one permitted read-only advisor for the batch when the user requests separate assessment or when unresolved classifications justify the extra handoff because a poor choice could cause substantial rework. A mix of already classified tasks needs no extra assessment on its own.
 
 - Start the advisor directly on Sol medium under the same user and host constraints. Never invoke another advisor to select it. If optional advice is unavailable, use the table directly.
 - Supply the [assignment brief](coordination.md#assign-a-bounded-result), this reference, budgets, available options and relevant evidence. Ask for a model and effort per assignment, the uncertainty driving each choice and what would merit reassessment. Forbid edits, delegation and acceptance decisions.
