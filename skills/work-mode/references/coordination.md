@@ -12,6 +12,8 @@ Before editing, check which files, generated outputs or staging area another ass
 
 ## Assign a bounded result
 
+Before dispatch, follow [model routing](model-routing.md) for the bounded assignment. Reuse settled choices or request a separate assessment where useful. Keep review independent and preserve the owning procedure’s limits across reassignments.
+
 Give a worker the relevant [working contract](context-and-handoff.md), a concrete question or result, owned files/responsibilities, dependencies, permitted side effects, and completion evidence. State that others may be working in the same project; preserve their changes and accommodate their interfaces. Share the actual settled decisions and exceptions, not just the intended conclusion. Identify the installed pack relative to the worker's working directory and list selected entrypoints and resources relative to that pack. Explicitly instruct the worker to read the entrypoints in full, follow them, and load only their required resources; keep paths relative in the brief. Naming a skill or relying on the parent's loaded context does not load it for a worker.
 
 Keep investigations read-only when possible. Identify who owns the canonical record and user decisions. Do not delegate a decision the user must make, duplicate valid verification without a reason, or create another review gate merely because a worker was used.
