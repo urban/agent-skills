@@ -1,5 +1,11 @@
 # @urban/agent-skills
 
+## 1.4.0
+
+### Minor Changes
+
+- [#11](https://github.com/urban/agent-skills/pull/11) [`b1c6aaa`](https://github.com/urban/agent-skills/commit/b1c6aaa42e60bb37a2977868d483c3f2a77e71e4) Thanks [@urban](https://github.com/urban)! - Work Mode now matches delegated tasks to Codex models and reasoning levels. Choose Economy, Balanced or Thorough for the whole run or for specific assignments, and request a separate routing assessment for uncertain work.
+
 ## 1.3.1
 
 ### Patch Changes
