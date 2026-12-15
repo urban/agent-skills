@@ -35,6 +35,8 @@ Each [playbook](skills/work-mode/playbooks/) describes how to approach a recurri
 
 When explicitly requested, **Autopilot** coordinates separate implementation and review agents. It verifies each change on a local integration branch before dependent work begins. The agent host must support delegation.
 
+[Model routing](skills/work-mode/references/model-routing.md) defaults to Balanced where the host allows model selection. Try “Use Work Mode on Autopilot with Economy for implementation and Thorough for review. Ask a separate routing advisor to classify uncertain tasks.”
+
 ## Specialist skills
 
 Work Mode can call a specialist for a specific question, incorporate the result, and resume the original task. Developers can also invoke any specialist directly.
