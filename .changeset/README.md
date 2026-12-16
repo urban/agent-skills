@@ -8,7 +8,7 @@ The package is private; releases are Git tags and GitHub releases.
 
 ## Record a change
 
-Use Node.js 22.6 or newer and pnpm 12.21.0 (pinned in `package.json`), then run:
+Use Node.js 22.6 or newer and the pnpm version pinned in `package.json`, then run:
 
 ```sh
 pnpm install --frozen-lockfile
