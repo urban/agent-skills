@@ -1,5 +1,13 @@
 # @urban/agent-skills
 
+## 1.4.1
+
+### Patch Changes
+
+- [#14](https://github.com/urban/agent-skills/pull/14) [`d0bae87`](https://github.com/urban/agent-skills/commit/d0bae87b9ca3af36ed5be3835556f16c79ea9583) Thanks [@urban](https://github.com/urban)! - Work Mode’s Brainstorming playbook now groups independent questions into small batches. It asks pivotal questions on their own and adapts follow-ups to details you’ve already shared.
+
+  The repository now pins pnpm 12.29.0 for contributors.
+
 ## 1.4.0
 
 ### Minor Changes
