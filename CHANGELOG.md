@@ -1,5 +1,13 @@
 # @urban/agent-skills
 
+## 1.4.2
+
+### Patch Changes
+
+- [#16](https://github.com/urban/agent-skills/pull/16) [`09d4f99`](https://github.com/urban/agent-skills/commit/09d4f99d46b1a25d52195320444f48ec1ca53825) Thanks [@urban](https://github.com/urban)! - Vision now saves the accepted vision only to `VISION.md` in the project root. It updates the existing file or creates it if missing.
+
+- [#16](https://github.com/urban/agent-skills/pull/16) [`0123f55`](https://github.com/urban/agent-skills/commit/0123f55a472356236b40e5ddada11aa2581af32b) Thanks [@urban](https://github.com/urban)! - Work Mode integrates verified changes locally into your starting branch unless you name another one. Each Autopilot implementer gets a dedicated Git worktree. Ordinary work stays in place unless you request a worktree or edits could overlap.
+
 ## 1.4.1
 
 ### Patch Changes
