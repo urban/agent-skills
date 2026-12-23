@@ -4,11 +4,12 @@ Ordinary execution may stay with one agent. Use delegation only when permitted a
 
 ## Protect overlapping work
 
-Before editing, check which files, generated outputs or staging area another assignment might change. Identify the starting revision, existing edits and who will integrate. A single agent can collide with another session. Disjoint work can stay in place when the shared state is safe.
+In Git, record the original checkout, branch and revision at task start, before switching branches or dispatching workers. Use the existing checkout of the [destination branch](../SKILL.md#verification-review-and-integration) when available. Carry that target across handoffs unless the user changes it. If the task started on a detached HEAD and no target is known, ask which branch to use before branch-dependent work.
 
-- When writes could overlap, prefer a separate worktree or an isolated copy based on the agreed revision. If the work depends on uncommitted changes, establish which changes belong in the baseline. A clean checkout can omit a prerequisite.
-- If isolation is unavailable, separate ownership by file or sequence the overlapping writes. Continue independent work. Leave an unresolved overlap untouched and tell the owner what must be reconciled.
-- Before integration, recheck the destination and staged changes for drift. Bring back only the intended patch. Preserve other edits, including hunks in the same file. Inspect the actual result and rerun affected checks if its inputs differ. A clean candidate alone cannot verify the combined checkout.
+Check for existing edits and possible overlap in files, generated outputs and the Git index, even across sessions. Follow the [worktree rule](../SKILL.md#rules).
+
+- In a shared checkout, assign disjoint ownership or sequence writes to prevent collisions. If a worktree is unavailable, use this fallback only when isolation is optional and the remaining work is safe. Otherwise report the blocker and continue independent work.
+- For isolated work, prepare a distinct worktree for each implementer at the agreed revision. Use a unique temporary branch or detached HEAD. Identify any required uncommitted changes and carry only those into the baseline. Record the path and ownership. Give the worker its path and base revision and have it verify both before editing. Keep its writes and checks in that worktree.
 
 ## Assign a bounded result
 
@@ -22,11 +23,17 @@ Keep investigations read-only when possible. Identify who owns the canonical rec
 
 Ask workers to return [session evidence](context-and-handoff.md#make-session-evidence-useful) relevant to the assignment, including applied guidance, corrections and checks that changed a conclusion. Carry consequential findings into the owning conversation once, preserving who verified what and any unresolved decision.
 
-Treat worker reports as evidence to assess. Inspect their results, reconcile assumptions and conflicts against the recovered contract, and run the focused integration checks needed for the claim. The coordinator owns the original requested outcome, including work between assignments and final verification. A worker blocked on one dependency does not block independent work.
+The coordinator owns integration. Inspect each returned revision or patch and its evidence against the assignment. Respect required reviews and [delivery limits](../playbooks/execute.md#reach-the-authorized-destination).
+
+For in-place work, inspect the combined diff directly. Bring isolated changes back to the recorded destination one at a time. Before each integration, recheck the branch, tip, index and local edits. Reconcile drift and preserve unrelated changes, including hunks in the same file. Verify the combined result and renew affected checks and required review when inputs change. Continue independent work if a worker is blocked.
 
 For lifecycle transitions, carry forward accepted choices, authorization, rationale, artifacts, and evidence limits. State the next question/result and why this stage is needed. Continue a covered transition without another approval round; ask only when scope, authority, or a consequential unresolved choice changes. A design-only request ends at design; an authorized implementation request continues past a useful design or prototype milestone.
 
 Finish with the actual integrated state: completed result and verification, or a specific blocker/user decision with continuation context. Scheduling future work, opening a new chat, writing to a tracker, or publishing remains subject to the request and host policy.
+
+## Worktree cleanup
+
+The coordinator owns cleanup, including at a partial handoff. Keep the destination checkout and pre-existing worktrees. When authorized, remove only temporary worktrees created for this task. First confirm nobody is using them, needed commits will remain reachable, evidence is preserved and no edits would be lost. Report retained temporary paths and reasons.
 
 ## Post-integration checks
 
