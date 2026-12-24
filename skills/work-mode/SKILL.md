@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 - Reconstruct the desired outcome before selecting a procedure. Preserve settled choices, their rationale, and existing authorization; ask only about consequential gaps the available context cannot resolve.
 - Enter at the current decision. A previous design, experiment, or review may already supply its prerequisites; do not restart discovery or require every lifecycle stage.
-- Implement in the smallest coherent slices that can be understood, verified and integrated against their prerequisites. A slice must leave the system valid if later work is delayed. A slice by itself requires no dedicated ticket, branch, worktree or PR.
+- Give each slice one review question a person can answer in one sitting from the change and its evidence. If they could accept one part and reject another, separate those decisions. Choose the smallest coherent change you can verify and integrate against its prerequisites. Leave the system valid if later work is delayed. A slice by itself requires no dedicated ticket, branch, worktree, PR or human checkpoint.
 - Give each implementation agent a dedicated [Git worktree](references/coordination.md#protect-overlapping-work) in Autopilot or when the user explicitly requests one. Otherwise work in place by default and prefer separate worktrees when edits could overlap. Read-only reviewers can inspect the assigned checkout.
 - Carry authorized work through verification to the agreed destination. Preserve existing authority and limits when coordinating workers. A plan or delegation alone cannot complete implementation.
 - Before dispatching permitted subagents, use [model routing](references/model-routing.md) to match each assignment to a model and reasoning effort within the user’s budget.
