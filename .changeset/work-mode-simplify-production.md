@@ -2,4 +2,4 @@
 "@urban/agent-skills": patch
 ---
 
-Work Mode makes one pass over changed production code for safe simplifications before final verification. It preserves required guards and recovery paths, reruns affected checks after edits and leaves clear code alone.
+Work Mode gardens the affected capability on every implementation slice. It revisits tests when guarantees change, removes unused code and dependencies, and checks that the remaining safeguards still catch consequential failures. Reviews flag the same opportunities.
