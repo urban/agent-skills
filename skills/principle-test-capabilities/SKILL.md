@@ -11,8 +11,8 @@ disable-model-invocation: true
 - Test what a capability promises through the closest public boundary that owns the behavior. Keep its relevant production composition real and control genuine external dependencies.
 - Assert caller-observable outcomes: values, failures, readable state, messages, protocol requests, or resource lifecycle. Derive expectations independently from the implementation.
 - Choose substitutes by the semantics the claim depends on, including persistence, ordering, concurrency, retries, and cleanup. Keep inexpensive, deterministic internal collaborators real.
-- Keep the routine suite small and fast. Keep a test in the suite only if it can catch a realistic, consequential regression not already covered by enforced types, static checks, dependency guarantees, or existing tests. Weigh that benefit against setup, execution, diagnosis, and maintenance cost rather than counts or coverage targets.
-- Prefer a focused example when it answers the question. Weigh [formal verification and property-based testing](#verification-choices) independently when choosing evidence.
+- Aim for the smallest maintainable suite that protects consequential behavior. Judge [the value of a test](#the-value-of-a-test) by the protection it adds. Test counts and coverage targets alone cannot establish that value.
+- Prefer a focused example when it answers the question. Weigh [verification choices](#verification-choices) against the remaining risk.
 - Match each claim to what was actually exercised. A defect reproduction must fail because of the intended behavior gap; setup failures establish only a broken check. State unverified behavior and evidence limits explicitly.
 - Keep scenario-defining inputs, actions, and expectations visible together. Construct valid domain values through production constructors or parsers; generate invalid categories deliberately.
 
@@ -32,20 +32,31 @@ A capability is behavior offered to consumers, such as placing an order or loadi
 
 Applies to observable contracts, production composition, test fidelity, evidence selection, and readable scenarios. Test-runner APIs, red-green-refactor workflow, CI orchestration, coverage thresholds, and benchmarking are outside this principle.
 
+## The value of a test
+
+A permanent test earns its place when it catches a plausible, consequential regression that other safeguards would miss. Use these questions when adding, reviewing or keeping a test. No written checklist is needed.
+
+- **Purpose.** What observable behavior does a caller rely on?
+- **Consequence.** What would go wrong for that caller if it broke?
+- **Sensitivity.** What realistic mistake would make this test fail?
+- **Resilience.** Would it still pass after a behavior-preserving refactor?
+- **Uniqueness.** Without this test, which failure could escape the remaining guarantees and checks?
+- **Cost.** Could a simpler design prevent the mistake? Could an existing check catch it more cheaply or make failures easier to diagnose?
+
 ## Verification choices
 
-- **Formal verification.** Could a reachable state, competing event order or failure to make progress break a consequential promise that examples leave uncertain? A bounded model can expose such a path before code exists.
-- **Property-based testing.** Could varied inputs or histories break a named law at an executable boundary? Use independent expectations and a bounded generator when examples leave meaningful gaps. A design may identify a useful property for later implementation.
+- **Architecture, types and schemas.** Which failures are impossible on every affected path? Credit enforced constraints and dependency guarantees only where they apply. An internal type can rule out invalid states while a parser still needs to reject malformed input.
+- **Formal verification.** Could a reachable state, event ordering or failure to progress break a promise? Credit only the checked claim within its assumptions and bounds. Verify that the model still matches production and retain checks for ways the implementation could diverge.
+- **Property-based testing.** Could varied inputs or histories break a law at an executable boundary? A property can replace examples when it exercises the relevant cases and independently detects the defect. Keep deterministic replay for consequential cases sampling could miss.
+- **Runtime evidence.** Examples and integration checks cover the paths and wiring they exercise. Traces can reveal a failure or confirm a reproduction. An unobserved path may still be reachable.
 
-Either, both or neither may fit. In one or two sentences, name both methods and tie each choice to the specific risk it covers or why a simpler check suffices. Counts and pass results alone leave the reason unclear. Distinguish checks run or reused from checks proposed, deferred or blocked. If blocked, name the missing evidence.
+Consider formal verification and property-based testing independently. In one or two sentences, explain why each fits the risk or why a simpler check suffices. Distinguish checks run or reused from checks proposed, deferred or blocked. If blocked, name the missing evidence.
 
 ## Patterns
 
-Judge each test against two changes: breaking the promised behavior must fail it; rearranging internals while preserving that behavior must leave it passing.
+Choose the cheapest reliable check that exposes the failure. If a practical reproduction is unavailable, name the missing proof and use the closest useful check. TDD owns the ordering of a selected failing-first cycle.
 
-Choose the cheapest existing executable evidence that can expose the consequential failure. If a practical reproduction is unavailable, name the missing proof and use the closest useful check; an expensive harness is justified by the risk it covers, not by a desire to label the work tested. TDD owns the ordering of a selected failing-first cycle; this principle judges the evidence without imposing that cycle on every change.
-
-Verification does not automatically justify a permanent CI test. A temporary reproducer, script, or observed runtime check can supply task evidence; retain new test code only when it meets the rule above, and report the proof and any remaining gap. Apply the same bar to review requests: name the missed regression and why existing enforcement misses it. No new permanent test is a valid outcome. Do not weaken an existing test to hide a failure.
+A temporary reproducer, script or runtime observation can verify a change without adding a permanent test. Report the evidence and remaining gaps. When requesting a test in review, name the regression and why existing safeguards miss it. Never weaken a test to hide a failure.
 
 Exercise domain rules and application orchestration through their real composition. In an effect system, supply controlled external capabilities while retaining the relevant production layers, failure handling, scopes, and cancellation behavior. Broaden to an adapter, runtime, API, CLI, UI, or deployed journey when a named guarantee belongs there.
 

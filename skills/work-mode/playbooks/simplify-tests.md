@@ -2,17 +2,23 @@
 
 ## Entry conditions
 
-Use for an explicitly requested cleanup of a selected suite or diff, or when [Execute](execute.md#verify-and-finish) calls this pass on an integrated test change with passing focused checks. Read the project instructions, accepted behavior, starting revision or test baseline, current diff and nearby tests, and the relevant check commands and results. In Execute, keep the pass within the changed behavior and its evidence. A standalone request supplies its own scope.
+Use for an explicitly requested cleanup of a suite or diff, or when called by [Execute](execute.md#verify-and-finish). Read the project instructions, accepted behavior, baseline, current diff, affected guarantees, nearby tests and check results. Stay within the selected scope, including existing tests of the affected behavior even when their files are unchanged.
 
 Read the complete [Test Capabilities](../../principle-test-capabilities/SKILL.md) entrypoint and follow its guidance on retention, public boundaries, and evidence. Reuse a full read still in context. Read only the supporting resources needed for the decision.
 
 ## Procedure
 
 1. **Start from working evidence.** Reuse the caller's passing focused results or establish a focused baseline for standalone cleanup. If a consequential behavior already fails or cannot be exercised, keep the affected evidence and return the failure or verification gap. Continue independent cleanup whose evidence can be checked.
-2. **Trace the scenarios in scope to their purpose.** Read the actual assertions and what they exercise. Name the consequential caller-visible regression each new or materially rewritten scenario catches and why the existing evidence misses it. For a removal, identify the surviving check or enforced guarantee that catches the same regression, or show why the scenario establishes no consequential claim under the current contract. Keep distinct risks visible even when they share similar setup.
-3. **Simplify the suite.** Keep the clearest existing scenario where it already supplies the evidence. Otherwise consolidate overlapping scenarios, strengthen an existing check, or retain the smallest focused regression test. Remove task-only reproducers once their evidence is captured. Simplify fixtures and helpers where they obscure the setup or assertion. If a test appears mis-specified or reveals a production defect, return that finding to the caller for diagnosis. Never make a failing check pass by dropping or weakening a required assertion.
-4. **Verify the result.** Rerun affected focused checks on the resulting suite. When redundancy is uncertain for a consequential case, exercise the retained check against the original defect or a small, reversible behavioral break if practical. Keep the evidence if equivalence remains unclear. Stop when every retained addition has a distinct purpose and consequential behavior still has evidence. In standalone use, run the applicable completion checks and project gates. In Execute, return the changes and observed results so the caller can finish final verification.
+2. **Compare the protections.** Read the assertions, including individual table rows. Apply [the value questions](../../principle-test-capabilities/SKILL.md#the-value-of-a-test) to each candidate. For overlapping tests, what plausible bug would one catch that the other misses? Ask in both directions. Similar setup or line coverage can hide different boundaries, event orders or failure paths.
+3. **Choose the smallest useful change.**
+   - **Unique.** Keep distinct protection. If a guarantee weakened, strengthen an existing check or add a focused case for the gap.
+   - **Repeated across layers.** Keep each layer that catches a distinct failure, such as incorrect wiring.
+   - **Duplicate or subsumed.** Keep the clearest reliable equivalent or the stronger check that covers every consequential claim.
+   - **Structurally guaranteed or obsolete.** Confirm what now prevents the failure or which promise was retired before removing the case.
+   - **Vacuous or tied to internals.** If a test misses the intended break or fails on harmless refactors, rewrite it at the public boundary or remove it if its purpose is already covered.
+4. **Challenge proposed removals.** Identify what will still catch or prevent each relevant regression after all cuts. Two duplicates cannot justify deleting each other. When uncertain, challenge the surviving checks with the original defect or a small reversible fault in isolation if practical. Keep the case if doubt remains. Return suspected defects or incorrect expectations for diagnosis. Never drop or weaken a required assertion to get a pass.
+5. **Verify the result.** Remove temporary reproducers after capturing evidence and clean up unused fixtures and helpers. Rerun affected checks on the final suite. In standalone use, run applicable completion checks and project gates. In Execute, return changes and observed results for final verification.
 
 ## Result
 
-Report meaningful removals or consolidations, the regression each retained addition covers, and the checks and limits. A diff with zero new permanent tests is complete when existing evidence covers the change. A justified regression test stays even if it is the only addition.
+Report meaningful removals or consolidations and what makes them safe, the distinct regression each retained addition covers, checks run and remaining gaps. No additions or removals are required when existing checks suffice.
