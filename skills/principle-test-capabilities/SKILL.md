@@ -12,7 +12,7 @@ disable-model-invocation: true
 - Assert caller-observable outcomes: values, failures, readable state, messages, protocol requests, or resource lifecycle. Derive expectations independently from the implementation.
 - Choose substitutes by the semantics the claim depends on, including persistence, ordering, concurrency, retries, and cleanup. Keep inexpensive, deterministic internal collaborators real.
 - Keep the routine suite small and fast. Keep a test in the suite only if it can catch a realistic, consequential regression not already covered by enforced types, static checks, dependency guarantees, or existing tests. Weigh that benefit against setup, execution, diagnosis, and maintenance cost rather than counts or coverage targets.
-- Prefer a focused example when it answers the question. Use a property when a named law needs broader input or transition coverage, with independent expectations and bounded execution cost.
+- Prefer a focused example when it answers the question. Weigh [formal verification and property-based testing](#verification-choices) independently when choosing evidence.
 - Match each claim to what was actually exercised. A defect reproduction must fail because of the intended behavior gap; setup failures establish only a broken check. State unverified behavior and evidence limits explicitly.
 - Keep scenario-defining inputs, actions, and expectations visible together. Construct valid domain values through production constructors or parsers; generate invalid categories deliberately.
 
@@ -31,6 +31,13 @@ disable-model-invocation: true
 A capability is behavior offered to consumers, such as placing an order or loading configuration. Its public boundary is a supported consumer interface, not every exported symbol or necessarily the entire application. A pure domain operation can be a capability; no particular language, effect system, service shape, or layer count is required.
 
 Applies to observable contracts, production composition, test fidelity, evidence selection, and readable scenarios. Test-runner APIs, red-green-refactor workflow, CI orchestration, coverage thresholds, and benchmarking are outside this principle.
+
+## Verification choices
+
+- **Formal verification.** Could a reachable state, competing event order or failure to make progress break a consequential promise that examples leave uncertain? A bounded model can expose such a path before code exists.
+- **Property-based testing.** Could varied inputs or histories break a named law at an executable boundary? Use independent expectations and a bounded generator when examples leave meaningful gaps. A design may identify a useful property for later implementation.
+
+Either, both or neither may fit. In one or two sentences, name both methods and tie each choice to the specific risk it covers or why a simpler check suffices. Counts and pass results alone leave the reason unclear. Distinguish checks run or reused from checks proposed, deferred or blocked. If blocked, name the missing evidence.
 
 ## Patterns
 

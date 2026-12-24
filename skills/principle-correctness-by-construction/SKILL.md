@@ -30,6 +30,7 @@ Use these companions only for the named decision. Read each selected complete `S
 
 - For valid variants, semantic value distinctions, authoritative boundary schemas, and compile-time rejection, read [Type System Discipline](../principle-type-system-discipline/SKILL.md). It owns those representation contracts.
 - For capability contracts, module seams, persistence, transactions, or resource owners, read [Architecture](../architecture/SKILL.md). It owns placement and coordination of the enforcement.
+- For a consequential ordering or progress question that examples cannot settle, read [Formal Verification](../formal-verification/SKILL.md). It owns bounded searches, counterexamples and checking correspondence with the implementation.
 - For executable evidence, production composition, and substitute fidelity, read [Test Capabilities](../principle-test-capabilities/SKILL.md). It owns how tests support behavioral claims.
 
 ## Gotchas

@@ -1,6 +1,6 @@
 ---
 name: interface-first
-description: Iterate on UI design and assess or repair fidelity using the actual application interface, matched comparisons and scoped feedback. Use for visual or interaction exploration/refinement, accepted-target review, and the UI review readiness needed for that work, directly or within another workflow.
+description: Design and refine UI flows, check interaction promises with statecharts before implementation, and assess or repair fidelity against accepted targets. Use for interaction or visual decisions, matched comparisons, and the UI review readiness needed for that work.
 disable-model-invocation: true
 ---
 
@@ -9,6 +9,7 @@ disable-model-invocation: true
 - Inspect and operate the existing interface before creating a variant or separate component. Try supported states, styles, configuration and compositions; name the unmet requirement that justifies an addition. Build proposals from actual application components/styles/compositions, with controlled dependencies through existing seams.
 - Use the [UI contract](references/workflow-contract.md) for semantic ownership and runnable review coverage, the [review contract](references/review-contract.md) for matched evidence and scoped feedback, and [design records](references/design-records.md) for accepted targets and relevant rationale. Read affected entries and deeper links for the current question, not the whole project catalog.
 - Preserve settled choices, surrounding behavior and unrelated edits. Associate feedback and approval with exact units/states and reconstructable source revisions. Keep proposed design, accepted target, implementation, verification and human acceptance distinct.
+- When scoping each UI assignment, consider formal verification and property-based testing, including for purely visual changes. Read [Test Capabilities](../principle-test-capabilities/SKILL.md#verification-choices) in full, follow its guidance and read only resources needed for the decision. Briefly explain each choice to use or skip in the result, or return the reasons to the caller. A future test can stay a proposal during design.
 - Before choosing a new variant, wrapper, component or review tool, read [Reuse Before Reinventing](../principle-reuse-before-reinventing/SKILL.md) in full and follow its guidance. Resolve this and other pack links relative to the file containing them; report missing guidance and its effect instead of assuming a hidden catalog entry is unavailable.
 - Read applicable [local principles](#references) for the decision. Use project visual guidance and owning decisions with them; explain consequential tradeoffs rather than scoring principles.
 
@@ -27,7 +28,8 @@ Recover the requested UI outcome or question, affected units/states, current imp
 
 ## Workflow
 
-1. **Scope the UI assignment.** Identify design iteration, fidelity assessment/repair, or review readiness below. Preserve the exact approval state and the caller's expected result. A focused refinement does not reopen the surrounding design.
+1. **Scope the UI assignment.** Identify design iteration, behavior design, fidelity assessment/repair, or review readiness below. Preserve the exact approval state and the caller's expected result. A focused refinement does not reopen the surrounding design.
+   For a statechart, pre-code flow or behavior-only question, go directly to [Design a stateful flow](playbooks/statecharts.md), then return through step 4. Use available UI and label any missing baseline. A behavior proposal can precede runnable UI.
 2. **Operate the actual interface.** Resolve launch/readiness and affected source/review paths. Fill missing prerequisites through [review readiness](references/review-readiness.md) only to the required depth. Report unavailable access and continue useful independent work; do not claim inspected behavior that was not operated.
 3. **Run the selected procedure.** Read [design iteration](playbooks/design.md) for exploration/refinement and matched feedback; read [fidelity](playbooks/fidelity.md) for comparison with an accepted target and report or scoped repair. UI review preparation follows [review readiness](references/review-readiness.md), returning gaps when broader setup is needed. Compose only the relevant parts.
 4. **Preserve and return.** Reconcile affected target/map/decision records within authorization. Return the actual UI result, approval state, source/revision/artifact references, evidence, simulations/limits, unresolved choices and implications. The caller consumes it and resumes planning, integration or other authorized work; specialist completion is intermediate when the user requested more.

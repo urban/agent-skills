@@ -28,6 +28,7 @@ disable-model-invocation: true
 
 ## Verification, review and integration
 
+- **Choose evidence.** For each design, specification, plan, implementation or review, explicitly consider formal verification and property-based testing before selecting checks. Apply the [verification choices](../principle-test-capabilities/SKILL.md#verification-choices) from the required Test Capabilities reading, even for small changes. In the user-facing result, briefly explain why each was used or skipped. Consolidate specialist decisions once per outcome and revisit them when the risk or evidence changes.
 - **Author verification.** The implementer inspects the actual diff against the intended behavior, exercises the affected paths and reports evidence and gaps. An author can repeat checks but cannot supply independent review of their own work.
 - **Independent review.** When selected or required, a non-author in a separate context uses [Change Review](playbooks/change-review.md) to look for defects and missed assumptions. Preserve the requested timing. Autopilot requires this before accepting each slice. Ordinary execution can recommend it for consequential uncertainty without creating a gate.
 - **Human judgment.** Seek review on request or where project rules require it. When evidence cannot settle a consequential choice, present the alternatives, recommendation and precise decision needed. For example, show a subjective prototype locally. Keep settled UI choices closed. Pause only work that depends on the answer.
@@ -84,6 +85,7 @@ Reuse full reads still available in the current context. Summaries and metadata 
 | Learn from how actual work was performed                  | [Retrospective](playbooks/retrospective.md)                                                  | Evidence-backed process improvements through `retrospective`                |
 | Preserve consequential decision rationale                 | [Context and handoff](references/context-and-handoff.md#preserve-rationale-where-it-belongs) | Accurate decision state and history in the project's owning record          |
 | Iterate on UI design or assess fidelity                   | [Specialist routing](references/skill-routing.md)                                            | Existing `interface-first` workflow                                         |
+| Check a state machine, verify a promise or investigate model drift | [Specialist routing](references/skill-routing.md)                                    | Scoped model results, counterexamples and applicable implementation evidence |
 
 Consolidate shared causes into one backlog when several inquiries are requested. Keep investigations scoped to their selected questions.
 

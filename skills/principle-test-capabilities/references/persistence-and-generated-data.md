@@ -36,6 +36,12 @@ Generating from a schema and checking the same schema usually tests the generato
 
 Generate valid values directly. Generate invalid categories deliberately when testing rejection. Avoid filtering arbitrary values until only a tiny fraction survive, because shrinking and coverage both degrade.
 
+For stateful laws, start from a reachable state and generate commands or event schedules. Preserve relationships such as which request a response belongs to, including during shrinking. Exercise both accepted operations and relevant stale, duplicate or rejected events. Check observable consequences after each meaningful step so a later success cannot hide a transient violation. An independent model can predict observations. Reusing the same reducer to compute both sides cannot expose its mistakes.
+
+For a counterexample from a model checker, replay that exact ordering deterministically. Use generation for the remaining uncertainty, such as different identities, payloads or longer histories. Confirm the triggering situation actually occurs. A passing sample of mostly ignored commands says little about recovery. Keep a minimized regression when it protects a distinct failure that random sampling could miss.
+
+For Effect v4 generation and replay, read [Effect Best Practices](../../effect-best-practices/SKILL.md) in full, follow it and use the [testing topic](../../effect-best-practices/topics/testing.md#effect-property-checks) and only the other resources needed for the law.
+
 Bound runs, discards, collection/sequence complexity, shrinking, and expensive resources to the confidence question; do not introduce a model-based harness or expand run counts merely to appear thorough. Recreate mutable fixtures and any independent model for every evaluation, including shrinking. Keep failures replayable through the runner's seed/token and reported counterexample, since replay formats may change. Generated checks provide evidence over sampled cases, not proof over every value or schedule.
 
 Colocate a domain-specific arbitrary near the domain module when that placement matches repository organization and multiple tests reuse it. Do not export test-only generators from the production public package surface solely for convenience; use a test-support entrypoint or local test module when appropriate.
