@@ -1,14 +1,14 @@
-# Check a flow before and after implementation
+# Formal verification for stateful flows
 
-Suppose you open preview A, switch to B and receive A's response late. What should appear while B is loading? What if A arrives after B? A screenshot of the finished preview can miss a moment when the app shows the wrong document.
+Formal verification uses mathematical methods to check whether a design or implementation satisfies a precise requirement. It’s especially useful when correctness depends on the order of events, as with overlapping requests, retries or cancellations.
 
-Interface First and Work Mode consider formal verification and property-based testing separately and briefly explain both choices in their response. You can expect an explanation like “I model-checked late replies because they can overwrite a newer selection. I deferred property-based testing until there’s a preview implementation to exercise.”
+During design, Interface First can use [Formal Verification](../skills/formal-verification/SKILL.md) to check every reachable state in a finite model. If a rule fails, the checker shows the sequence of events that broke it. Work Mode can replay that sequence against the implementation and use property-based tests to explore cases beyond the model’s bounds.
 
 ## During design
 
 > Use Interface First to design the preview switcher. It should clear the old preview immediately. People can switch again while a document is loading. Show me what they see when replies arrive out of order and what still needs a decision.
 
-[Interface First](../skills/interface-first/playbooks/statecharts.md) pairs the views with a statechart. Here is a projection of the two-request example. A late response has no visible effect in either B state.
+[Interface First](../skills/interface-first/playbooks/statecharts.md) maps the preview states and transitions in a statechart. Once the user selects document B, a late response for A must leave the preview unchanged, whether B is still loading or already visible.
 
 ```mermaid
 stateDiagram-v2
