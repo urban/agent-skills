@@ -36,9 +36,9 @@ The first two rules held in all seven reachable states of the original model wit
 
 > Use Work Mode to implement the accepted switcher. Replay the problematic orders against the real preview, then exercise longer bursts with Effect. Keep any assumptions about the network visible.
 
-[Work Mode](../skills/work-mode/playbooks/execute.md) can reuse the checked design. The [Effect property example](../skills/effect-best-practices/topics/testing.md#generate-overlapping-requests) observes the preview after each delivery. In a trial with a deliberately broken callback that accepted stale replies after a third selection, the two-request model still passed. The generated test reduced the failure to three opens and a reply from the first request.
+[Work Mode](../skills/work-mode/playbooks/execute.md) can turn the checked design into [preview tests](../skills/effect-best-practices/topics/testing.md#generate-overlapping-requests). A focused example verifies that A disappears as soon as B opens. An Effect property test varies the order of replies in longer bursts and checks the preview after each delivery.
 
-To reproduce the trial, use a scratch directory with Effect 4.1.7, `@effect/vitest` 4.1.7 and Vitest 5.1.2. Save the linked property example as `preview.test.ts` beside this `preview.ts` fixture.
+To try both tests, use a scratch directory with Effect 4.1.7, `@effect/vitest` 4.1.7 and Vitest 5.1.2. Save the linked example as `preview.test.ts` beside this `preview.ts` fixture.
 
 ```ts
 export function makePreview() {
@@ -57,6 +57,9 @@ export function makePreview() {
 }
 ```
 
-Run `vitest run preview.test.ts` with the project's runner. In the scratch copy, replace the guard with `request === selected || selected > 2` and rerun. The test should fail and print the shrunk requests and a replay token. Restore the guard and check that it passes.
+Run `vitest run preview.test.ts` with the project's runner. Both tests should pass. Try each change separately in the scratch copy, rerun the tests and restore the fixture after each trial.
+
+1. Remove `text = undefined;` from `open()`. Only the focused example should fail. The property opens every document before the first reply, so it never starts a request with A visible.
+2. Replace the guard with `request === selected || selected > 2`. Only the property should fail. With the supplied seed, Effect reduces the failure to three opens and a reply from the first request. This exceeds the model’s two-request bound. The failure includes a replay token.
 
 For a focused assessment, try “Use Formal Verification to check whether our model still matches the preview after the transport refactor. Report findings only.” For a serializer or migration with many possible inputs, ask for the [property-based check](../skills/principle-test-capabilities/references/persistence-and-generated-data.md#property-based-testing) directly. A statechart adds little when event order cannot change the outcome.
