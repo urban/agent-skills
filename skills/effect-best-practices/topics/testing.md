@@ -25,6 +25,16 @@ import { assert, it } from "@effect/vitest"
 import { Arbitrary, Effect, Schema } from "effect"
 import { makePreview } from "./preview.ts"
 
+it("clears the visible preview as soon as another document opens", () => {
+  const view = makePreview()
+  const deliverA = view.open()
+  deliverA("A")
+  assert.strictEqual(view.current(), "A")
+
+  view.open()
+  assert.isUndefined(view.current())
+})
+
 const burst = Arbitrary.schema(
   Schema.Array(Schema.Struct({ order: Schema.Int, text: Schema.String })).check(
     Schema.isMinLength(2), Schema.isMaxLength(6)
@@ -51,7 +61,9 @@ it.effect("only the latest preview can supply the displayed text", () =>
 )
 ```
 
-The index keeps payloads distinguishable during shrinking. Generating an order for each request preserves a valid callback per delivery. This samples replies after all opens, with no failed or repeated deliveries. It cannot establish behavior for every schedule or the underlying transport. For an effectful owner, return a scoped Effect from the property that exercises its production layers.
+The first test makes A visible before opening B. The property opens every document before any replies arrive, so it cannot catch a failure to clear an existing preview.
+
+The index keeps payloads distinguishable during shrinking. Generating an order for each request preserves a valid callback per delivery. The property samples one successful reply per request. It cannot establish behavior for every schedule or the underlying transport. For an effectful owner, return a scoped Effect from the property that exercises its production layers.
 
 ## Supply the external edge, exercise the production capability
 
