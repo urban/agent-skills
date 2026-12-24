@@ -25,6 +25,8 @@ Protocol fixtures should encode the external specification or a known raw exchan
 
 ## When a design model supplies evidence
 
+For a guarded transition, ask what would catch a wrong guard. A machine may centralize the rule that only the current request can publish a preview. Checking its reachable transitions against that independent rule can catch a missing identity check and replace repeated examples within the checked bounds. Keep a production check if the adapter could pass the wrong request ID or publish outside the machine.
+
 If the claim relies on a model, read the complete [Correctness by Construction](../../principle-correctness-by-construction/SKILL.md) entrypoint (reuse a full read still in context), follow its guidance on assumptions and correspondence, and load only resources needed for the claim. A passing model does not show that production writes are atomic or that cancellation stops a remote effect. If a consequential gap remains, use the smallest check through the production composition that owns the guarantee. For example, use controlled responses to replay an old request finishing last through the production capability that decides which result to accept. Keep a check only if it meets the same retention bar as any other test.
 
 ## Tests usually not worth retaining

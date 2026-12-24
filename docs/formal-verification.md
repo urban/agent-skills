@@ -2,7 +2,9 @@
 
 Formal verification uses mathematical methods to check whether a design or implementation satisfies a precise requirement. It’s especially useful when correctness depends on the order of events, as with overlapping requests, retries or cancellations.
 
-During design, Interface First can use [Formal Verification](../skills/formal-verification/SKILL.md) to check every reachable state in a finite model. If a rule fails, the checker shows the sequence of events that broke it. Work Mode can replay that sequence against the implementation and use property-based tests to explore cases beyond the model’s bounds.
+Start with the state machine that owns the behavior. Its guards can prevent invalid transitions by construction. When you need to know whether *any* allowed sequence can break a rule, [Formal Verification](../skills/formal-verification/SKILL.md) can check an executable statechart directly if the available tools support it. A separate model helps when the chart leaves out something consequential, such as replies still in flight.
+
+If a rule fails, the checker shows the sequence of events that broke it. Work Mode can replay that sequence against the implementation and use property-based tests to explore cases beyond the model’s bounds.
 
 ## During design
 

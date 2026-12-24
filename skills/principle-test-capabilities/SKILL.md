@@ -46,7 +46,7 @@ A permanent test earns its place when it catches a plausible, consequential regr
 ## Verification choices
 
 - **Architecture, types and schemas.** Which failures are impossible on every affected path? Credit enforced constraints and dependency guarantees only where they apply. An internal type can rule out invalid states while a parser still needs to reject malformed input.
-- **Formal verification.** Could a reachable state, event ordering or failure to progress break a promise? Credit only the checked claim within its assumptions and bounds. Verify that the model still matches production and retain checks for ways the implementation could diverge.
+- **State machines and formal verification.** A chart describes allowed behavior. An executable machine enforces its guards on the paths it controls. Checking a stated property over the reachable states of that machine can supply formal evidence directly. Credit only what was checked within its assumptions and bounds. Keep evidence for bypasses, external effects and divergence between model and code.
 - **Property-based testing.** Could varied inputs or histories break a law at an executable boundary? A property can replace examples when it exercises the relevant cases and independently detects the defect. Keep deterministic replay for consequential cases sampling could miss.
 - **Runtime evidence.** Examples and integration checks cover the paths and wiring they exercise. Traces can reveal a failure or confirm a reproduction. An unobserved path may still be reachable.
 
