@@ -64,6 +64,8 @@ The implementer checks the actual change and reports what was exercised. An auth
 
 Human review serves a different purpose. A designer can choose between two proposed interactions in a local preview. A collaborator can resolve an API question asynchronously on a requested PR. A settled design can proceed through fidelity checks without another approval. [Execution](../skills/work-mode/playbooks/execute.md#reach-the-authorized-destination) respects the agreed destination, including a direct push when authorized. A published PR, an integrated change and a release are separate outcomes.
 
+To focus your attention on one decision, try “Use Work Mode on Autopilot. Show me the server compatibility change before integrating it. Keep the work local.” The [review inbox](../skills/work-mode/playbooks/autopilot.md#human-review-inbox) shows the task ID, revisions, evidence and open question at that checkpoint. If a repair changes how the server treats old clients, Autopilot shows the difference and asks you to decide again on that point.
+
 ### After integration
 
 A user can start a fresh review session without a lead agent. Try either request in a checkout with this pack.

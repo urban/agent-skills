@@ -10,9 +10,48 @@ If a property is the right check, follow the shared [property-based guidance](..
 
 ## Effect property checks
 
-Check the installed v4 `Arbitrary` documentation/source before adapting the [API reference](https://effect.website/docs/v4/api/effect/Arbitrary). Derive domain inputs with `Arbitrary.schema` and use `Arbitrary.checkEffect` for pure or effectful application laws. Assert its `Passed` result through the test runner: `Falsified`, `Exhausted`, and `ReplayMismatch` must not silently pass merely because the Effect completed. Preserve failure diagnostics and replay information.
+Check the installed v4 `Arbitrary` documentation/source before adapting the [Schema to Arbitrary guide](https://effect.website/docs/v4/schema/arbitrary) or [API reference](https://effect.website/docs/v4/api/effect/Arbitrary). `Arbitrary.schema` generates the decoded `Type`. For raw wire inputs or deliberate rejection cases, choose a generator for that input domain. Sample uncertain generators to check that relevant cases can occur.
+
+Use `Arbitrary.checkEffect` for pure or effectful application laws. Assert its `Passed` result through the test runner. `Falsified`, `Exhausted` and `ReplayMismatch` must fail the check even though the Effect completed. Preserve the shrunk input and replay token for falsifications. Rerun the same generator and property with `{ replay: result.replay }` before changing them. A token can stop working after a generator or version change.
 
 Acquire and release a fresh stateful service composition inside each property evaluation, including shrinking. The runner inherits provided services and does not rebuild layers or reset mutable state between cases. Control time and external responses, treat generated values as immutable, and enable concurrent cases only when their state and outcomes are independent.
+
+### Generate overlapping requests
+
+This example extends the [two-request model](../../formal-verification/references/tla-ts.md#two-overlapping-previews) to longer bursts. It assumes a public `makePreview()` whose `open()` clears the view and returns that request's delivery callback. `current()` reads the displayed text. Import the actual capability and adapt the seam to its public contract. The example uses Effect 4.1.7.
+
+```ts
+import { assert, it } from "@effect/vitest"
+import { Arbitrary, Effect, Schema } from "effect"
+import { makePreview } from "./preview.ts"
+
+const burst = Arbitrary.schema(
+  Schema.Array(Schema.Struct({ order: Schema.Int, text: Schema.String })).check(
+    Schema.isMinLength(2), Schema.isMaxLength(6)
+  )
+)
+
+it.effect("only the latest preview can supply the displayed text", () =>
+  Effect.gen(function*() {
+    const result = yield* Arbitrary.checkEffect(burst, (requests) => {
+      const view = makePreview()
+      const replies = requests.map(({ order, text }, index) => ({
+        order, index, payload: String(index) + "/" + text, deliver: view.open()
+      }))
+      let expected: string | undefined
+      for (const reply of replies.toSorted((a, b) => a.order - b.order)) {
+        reply.deliver(reply.payload)
+        if (reply.index === requests.length - 1) expected = reply.payload
+        if (view.current() !== expected) return false
+      }
+      return true
+    }, { runs: 100, seed: 42 })
+    assert.strictEqual(result._tag, "Passed", Arbitrary.formatCheckFailure(result))
+  })
+)
+```
+
+The index keeps payloads distinguishable during shrinking. Generating an order for each request preserves a valid callback per delivery. This samples replies after all opens, with no failed or repeated deliveries. It cannot establish behavior for every schedule or the underlying transport. For an effectful owner, return a scoped Effect from the property that exercises its production layers.
 
 ## Supply the external edge, exercise the production capability
 

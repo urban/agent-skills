@@ -46,6 +46,7 @@ Read only the reference owning the current question:
 ## Workflow
 
 1. Confirm the selected behavior and choose the smallest existing executable reproduction. If a practical red-green path is unavailable, use the closest useful check and state the limit; do not manufacture a harness to satisfy the mode.
+   Apply the [verification choices](../principle-test-capabilities/SKILL.md#verification-choices) from the required reading. A model trace can inform the failing test. In the result, briefly explain why you used or skipped formal verification and property-based testing. Cover the assignment once across all cycles.
 2. Run `RED`: write one focused example or property and confirm it fails because of the intended missing or broken behavior. For a property, capture the counterexample/replay information and confirm it violates the selected law. Fix setup noise before proceeding.
 3. Run `GREEN`: implement the smallest change satisfying that behavior while preserving neighboring contracts.
 4. Run `REFACTOR`: improve structure after green and rerun the relevant check after meaningful changes.

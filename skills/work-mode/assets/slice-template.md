@@ -4,7 +4,7 @@ Adapt the existing plan instead of creating a second one. Use only sections rele
 
 ## Outcome and contract
 
-What changes, what must keep working and what remains valid if later work is delayed? Identify genuine prerequisites, exclusions, consequential failures and recovery, decisions and actual approval state. Link requirements and exact specialist results when relevant.
+Pair the outcome with its [review question](../SKILL.md#rules). What changes, what must keep working and what remains valid if later work is delayed? Identify genuine prerequisites, exclusions, consequential failures and recovery, decisions and actual approval state. Link requirements and exact specialist results when relevant.
 
 ## Capability and risk
 

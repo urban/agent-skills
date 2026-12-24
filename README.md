@@ -45,6 +45,8 @@ Work Mode can call a specialist for a specific question, incorporate the result,
 
 [Architecture](skills/architecture/SKILL.md) guides system design. [TypeScript](skills/typescript-best-practices/SKILL.md) and [Effect](skills/effect-best-practices/SKILL.md) cover implementation practices. [TDD](skills/tdd/SKILL.md) guides test-first development.
 
+[Formal Verification](skills/formal-verification/SKILL.md) checks state machines before implementation and tests whether the code still honors the design. See [a worked example with Interface First, TLA-TS and Effect](docs/formal-verification.md).
+
 ### Design and research
 
 [Interface First](skills/interface-first/SKILL.md) helps refine interfaces and compare implementations with approved designs. [Research](skills/research/SKILL.md) investigates prior art and compares approaches using cited sources.

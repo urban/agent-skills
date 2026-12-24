@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 - Reconstruct the desired outcome before selecting a procedure. Preserve settled choices, their rationale, and existing authorization; ask only about consequential gaps the available context cannot resolve.
 - Enter at the current decision. A previous design, experiment, or review may already supply its prerequisites; do not restart discovery or require every lifecycle stage.
-- Implement in the smallest coherent slices that can be understood, verified and integrated against their prerequisites. A slice must leave the system valid if later work is delayed. A slice by itself requires no dedicated ticket, branch, worktree or PR.
+- Give each slice one review question a person can answer in one sitting from the change and its evidence. If they could accept one part and reject another, separate those decisions. Choose the smallest coherent change you can verify and integrate against its prerequisites. Leave the system valid if later work is delayed. A slice by itself requires no dedicated ticket, branch, worktree, PR or human checkpoint.
 - Give each implementation agent a dedicated [Git worktree](references/coordination.md#protect-overlapping-work) in Autopilot or when the user explicitly requests one. Otherwise work in place by default and prefer separate worktrees when edits could overlap. Read-only reviewers can inspect the assigned checkout.
 - Carry authorized work through verification to the agreed destination. Preserve existing authority and limits when coordinating workers. A plan or delegation alone cannot complete implementation.
 - Before dispatching permitted subagents, use [model routing](references/model-routing.md) to match each assignment to a model and reasoning effort within the user’s budget.
@@ -28,6 +28,7 @@ disable-model-invocation: true
 
 ## Verification, review and integration
 
+- **Choose evidence.** For each design, specification, plan, implementation or review, explicitly consider formal verification and property-based testing before selecting checks. Apply the [verification choices](../principle-test-capabilities/SKILL.md#verification-choices) from the required Test Capabilities reading, even for small changes. In the user-facing result, briefly explain why each was used or skipped. Consolidate specialist decisions once per outcome and revisit them when the risk or evidence changes.
 - **Author verification.** The implementer inspects the actual diff against the intended behavior, exercises the affected paths and reports evidence and gaps. An author can repeat checks but cannot supply independent review of their own work.
 - **Independent review.** When selected or required, a non-author in a separate context uses [Change Review](playbooks/change-review.md) to look for defects and missed assumptions. Preserve the requested timing. Autopilot requires this before accepting each slice. Ordinary execution can recommend it for consequential uncertainty without creating a gate.
 - **Human judgment.** Seek review on request or where project rules require it. When evidence cannot settle a consequential choice, present the alternatives, recommendation and precise decision needed. For example, show a subjective prototype locally. Keep settled UI choices closed. Pause only work that depends on the answer.
@@ -76,7 +77,7 @@ Reuse full reads still available in the current context. Summaries and metadata 
 | Explicitly work on autopilot                              | [Autopilot](playbooks/autopilot.md)                                                          | Independently reviewed slices integrated into the selected local branch    |
 | Review changes before or after integration                | [Change Review](playbooks/change-review.md)                                                  | Findings and verification gaps tied to the inspected changes                |
 | Check agreement across contracts, implementations or records | [Reconciliation](playbooks/reconciliation.md)                                             | Supported discrepancies, exceptions and verified repairs when authorized   |
-| Open or update requested single or stacked GitHub PRs    | [Open PRs](playbooks/open-prs.md)                                                            | Correctly based PRs, review package and actual verification evidence         |
+| Draft a PR description locally, open or update single or stacked GitHub PRs | [Open PRs](playbooks/open-prs.md) | Review package and evidence, published only when authorized |
 | Resolve an open-ended idea or unsettled design direction  | [Brainstorming](playbooks/brainstorming.md)                                                  | Reviewed direction, rationale, and explicit remaining decisions             |
 | Create or revise a product/feature spec or PRD            | [Specification](playbooks/specification.md)                                                  | Reviewed contract, observable acceptance, and readiness for a defined scope |
 | Obtain evidence about a specific uncertain choice         | [Prototyping](playbooks/prototyping.md)                                                      | Inspectable findings with limits and decision implications                  |
@@ -84,6 +85,7 @@ Reuse full reads still available in the current context. Summaries and metadata 
 | Learn from how actual work was performed                  | [Retrospective](playbooks/retrospective.md)                                                  | Evidence-backed process improvements through `retrospective`                |
 | Preserve consequential decision rationale                 | [Context and handoff](references/context-and-handoff.md#preserve-rationale-where-it-belongs) | Accurate decision state and history in the project's owning record          |
 | Iterate on UI design or assess fidelity                   | [Specialist routing](references/skill-routing.md)                                            | Existing `interface-first` workflow                                         |
+| Check a state machine, verify a promise or investigate model drift | [Specialist routing](references/skill-routing.md)                                    | Scoped model results, counterexamples and applicable implementation evidence |
 
 Consolidate shared causes into one backlog when several inquiries are requested. Keep investigations scoped to their selected questions.
 
