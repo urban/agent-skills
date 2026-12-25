@@ -1,6 +1,6 @@
 {
   "name": "@urban/agent-skills",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "private": true,
   "description": "Reusable agent skills for principled development and repeatable workflows",
   "license": "MIT",
