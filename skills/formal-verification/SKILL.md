@@ -12,7 +12,7 @@ Start with one promise a user or caller depends on. Give a concrete example of t
 
 - Recover the intended outcome, existing design or code revision, decisions and reasons, relevant checks, edit authority and the question to settle. Distinguish an accepted promise from a proposed one. Check competing proposals separately when the result could resolve a choice.
 - When choosing evidence, read [Test Capabilities](../principle-test-capabilities/SKILL.md#verification-choices) in full, follow it and read only supporting resources needed for the assignment. Consider formal verification and property-based testing independently. Combine them when event order and real inputs pose distinct risks. Return a brief reason for using or skipping each to the user or calling workflow.
-- Prefer the project's existing checker and models. For TypeScript, prefer [TLA-TS](references/tla-ts.md) where it covers the behavior. Use a supported code-level verifier or proof assistant if the claim requires a proof beyond finite bounds. State any gap if only a bounded or sampled check is available.
+- Prefer checking the project's statechart or transition code directly. Reuse a current check that settles the promise. Build a separate model only for a gap such as an unmodeled actor, delivery assumption or interleaving. For TypeScript, prefer [TLA-TS](references/tla-ts.md) when a separate model is needed and it covers the behavior. Use a supported code-level verifier or proof assistant for proofs beyond finite bounds.
 - Keep a human-readable path from each promise to the action or observation that would break it. Explain results in the caller's terms, including assumptions, exclusions, reproduction and the decision they affect.
 
 ## Workflow

@@ -20,6 +20,8 @@ These principles guide decisions across the library, from choosing an architectu
 
 Work Mode starts from the current state of the project, the intended outcome, and the decisions already made. It preserves the reasons behind those decisions and stays within the scope the developer authorized.
 
+[Gardening](skills/work-mode/playbooks/gardening.md) happens on every implementation slice. Work Mode looks for code and tests the change makes redundant, follows removals to unused dependencies, and strengthens checks where protection would otherwise be lost. Reviews flag the same issues without editing.
+
 ### Playbooks
 
 Each [playbook](skills/work-mode/playbooks/) describes how to approach a recurring task and what evidence shows it’s complete. Work Mode can go straight to reviewing a patch or pause during planning to test an uncertain assumption with a prototype.
