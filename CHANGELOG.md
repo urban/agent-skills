@@ -1,5 +1,25 @@
 # @urban/agent-skills
 
+## 1.5.0
+
+### Minor Changes
+
+- [#18](https://github.com/urban/agent-skills/pull/18) [`93551d5`](https://github.com/urban/agent-skills/commit/93551d534540c389c06f788503ac7d864c59a4c6) Thanks [@urban](https://github.com/urban)! - Add Formal Verification for bounded model checking and implementation checks. Interface First can now check statecharts before coding. Work Mode carries counterexamples into planning, implementation and review, with examples for TLA-TS and Effect v4 property testing. Both workflows briefly explain why they use or skip each method.
+
+### Patch Changes
+
+- [#20](https://github.com/urban/agent-skills/pull/20) [`2276857`](https://github.com/urban/agent-skills/commit/227685761a288a81145bf7f10643b6013135b243) Thanks [@urban](https://github.com/urban)! - Interface First checks the running UI when you ask whether its behavior matches an accepted statechart. You can still design a flow before the UI exists.
+
+- [#20](https://github.com/urban/agent-skills/pull/20) [`d7e305f`](https://github.com/urban/agent-skills/commit/d7e305f5a9d755583249544b627e4bd4c213af65) Thanks [@urban](https://github.com/urban)! - The Effect example now tests that switching documents clears the previous preview immediately. The walkthrough shows how to reproduce that failure and a stale reply appearing after a later selection.
+
+- [#18](https://github.com/urban/agent-skills/pull/18) [`343d0c1`](https://github.com/urban/agent-skills/commit/343d0c184962ede411ca635757a7432ce954061b) Thanks [@urban](https://github.com/urban)! - Autopilot shows pending human decisions at the agreed checkpoint, with task IDs, exact comparisons, evidence and gaps. If a revision changes a decision, it brings back just that question.
+
+- [#18](https://github.com/urban/agent-skills/pull/18) [`84625bf`](https://github.com/urban/agent-skills/commit/84625bfe8e8005a31ee9364bdfd0421c77143deb) Thanks [@urban](https://github.com/urban)! - Work Mode checks the actual diff against the planned decisions. PR descriptions show where to start reading and which checks cover each change, even when several decisions share a single PR. You can request a local description without publishing.
+
+- [#18](https://github.com/urban/agent-skills/pull/18) [`eb47d46`](https://github.com/urban/agent-skills/commit/eb47d46b5cd46899f9fbd27edf0406a3db55e08c) Thanks [@urban](https://github.com/urban)! - Work Mode frames each slice around one question a reviewer can answer from the change and its evidence. Independent decisions can be reviewed separately while a fix stays with its callers and regression checks.
+
+- [#18](https://github.com/urban/agent-skills/pull/18) [`dbb8513`](https://github.com/urban/agent-skills/commit/dbb85136c4a78c7202a2b9f485008a338b09703d) Thanks [@urban](https://github.com/urban)! - Work Mode gardens the affected capability on every implementation slice. It revisits tests when guarantees change, removes unused code and dependencies, and checks that the remaining safeguards still catch consequential failures. Reviews flag the same opportunities. For stateful behavior, agents can check an existing state machine directly before building a separate model.
+
 ## 1.4.2
 
 ### Patch Changes
